@@ -8,8 +8,8 @@ import 'package:bhumi_manthan/views/screens/bottom_tab_screens/favorites_screen/
 import '../../../models/similar_properties_model.dart';
 
 class PropertyDetailsScreenController extends GetxController {
-  final idOrSlug = (Get.arguments['id']).toString();
-  final isLoading = true.obs;
+  final idOrSlug = (Get.arguments?['id'])?.toString();
+  final isLoading = false.obs;
   final _api = ApiServices();
 
   final addedToCompare = false.obs;
@@ -109,6 +109,7 @@ class PropertyDetailsScreenController extends GetxController {
   }
 
   Future<void> refreshData() async {
+    if (idOrSlug == null) return;
     isLoading(true);
     await _getData();
     isLoading(false);

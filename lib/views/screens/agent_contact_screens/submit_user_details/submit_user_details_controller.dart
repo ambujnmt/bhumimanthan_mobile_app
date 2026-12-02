@@ -3,6 +3,8 @@ import 'package:bhumi_manthan/models/agent_number_model.dart';
 import 'package:bhumi_manthan/utils/app_imports.dart';
 import 'package:bhumi_manthan/views/screens/property_details_screen/property_details_screen_controller.dart';
 
+import '../../broker_seller_details_screen/broker_seller_details_screen_controller.dart';
+
 class SubmitUserDetailsController extends GetxController {
   final payload = Get.arguments as Map?;
 
@@ -43,12 +45,13 @@ class SubmitUserDetailsController extends GetxController {
       phoneController.text,
       otpController.text,
     );
-    AppLoader.close();
+    await AppLoader.close();
     if (otpToken == null) return;
     _getAgentNumber(otpToken);
   }
 
   Future<void> _getAgentNumber(String otpToken) async {
+    AppLoader.show();
     final res = await _api.post(
       '/leads',
       payload: {
@@ -63,6 +66,7 @@ class SubmitUserDetailsController extends GetxController {
       showErrorToast: true,
       skipLocation: true,
     );
+    await AppLoader.close();
     if (!res.success) return;
     final agent = JsonParser.tryParse(
       res.data['lead'],
@@ -72,8 +76,13 @@ class SubmitUserDetailsController extends GetxController {
       AppToast.error('Something went wrong, Please try again.');
       return;
     }
-    findController<PropertyDetailsScreenController>()?.agentNumber.value =
+    findController<PropertyDetailsScreenController>(
+      tag: payload?['property_id']?.toString(),
+    )?.agentNumber.value = agent.phone;
+
+    findController<BrokerSellerDetailsScreenController>()?.agentNumber.value =
         agent.phone;
+
     Get.offNamed(AppRoutes.agentContactDetailsScreen, arguments: agent);
   }
 

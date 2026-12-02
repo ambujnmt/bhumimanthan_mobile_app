@@ -26,7 +26,10 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    _con = Get.find<PropertyDetailsScreenController>();
+    _con = Get.put<PropertyDetailsScreenController>(
+      PropertyDetailsScreenController(),
+      tag: Get.arguments['id'].toString(),
+    );
   }
 
   @override
@@ -37,7 +40,7 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
               appBar: CustomAppbar(title: 'Details'),
               body: AppLoader.widget(),
             )
-          : _con.data.value == null
+          : _con.idOrSlug == null || _con.data.value == null
           ? Scaffold(
               appBar: CustomAppbar(title: 'Details'),
               body: AppRefreshIndicator(

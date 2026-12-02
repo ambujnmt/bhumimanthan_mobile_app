@@ -35,7 +35,6 @@ import '../views/screens/auth_screens/splash_screen/splash_screen.dart';
 import '../views/screens/edit_profile_screen/edit_profile_screen.dart';
 import '../views/screens/network_image_view_screen/network_image_view_screen.dart';
 import '../views/screens/property_details_screen/property_details_screen.dart';
-import '../views/screens/property_details_screen/property_details_screen_binding.dart';
 import '../views/screens/enquiry_screen/property_enquiry_screen_controller.dart';
 import '../views/screens/search_results_screen/search_results_screen.dart';
 
@@ -57,7 +56,7 @@ class AppPages {
       name: AppRoutes.propertyDetailsScreen,
       page: () => PropertyDetailsScreen(),
       preventDuplicates: false,
-      binding: PropertyDetailsScreenBinding(),
+      // binding: PropertyDetailsScreenBinding(),
     ),
 
     GetPage(

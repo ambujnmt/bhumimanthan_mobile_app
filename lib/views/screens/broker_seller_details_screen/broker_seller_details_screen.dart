@@ -1,6 +1,5 @@
 import 'package:bhumi_manthan/utils/app_imports.dart';
-
-import '../../../models/agent_data_model.dart';
+import 'package:bhumi_manthan/views/screens/broker_seller_details_screen/broker_seller_details_screen_controller.dart';
 
 class BrokerSellerDetailsScreen extends StatefulWidget {
   const BrokerSellerDetailsScreen({super.key});
@@ -12,60 +11,33 @@ class BrokerSellerDetailsScreen extends StatefulWidget {
 
 class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
   final sc = ScrollController();
-
-  String? agentKey;
-
-  final isLoading = false.obs;
-
-  final data = Rxn<AgentDataModel>();
-
-  Future<void> _getData() async {
-    final res = await ApiServices().get('/agents/$agentKey');
-    if (!res.success) return;
-    data.value = JsonParser.tryParse(
-      res.data['data'],
-      (json) => AgentDataModel.fromJson(json),
-    );
-  }
-
-  Future<void> refreshData() async {
-    isLoading(true);
-    await _getData();
-    isLoading(false);
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    agentKey = Get.arguments?['id']?.toString();
-    if (agentKey == null) return;
-    refreshData();
-  }
-
+  final _con = Get.put(BrokerSellerDetailsScreenController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppbar(scrollController: sc, title: ''),
-      body: Obx(() {
-        if (isLoading.value) return AppLoader.widget();
-        if (data.value == null) return ApiErrorWidget();
-        return ListView(
-          controller: sc,
-          children: [
-            _profileHeader(),
-            _experienceRatingAverage(),
-            // _listedProperties(),
-            _ratingSummary(),
-            _reviews(),
-            heightSpace100,
-          ],
-        );
-      }),
+      body: _con.agentKey == null
+          ? ApiErrorWidget()
+          : Obx(() {
+              if (_con.isLoading.value) return AppLoader.widget();
+              if (_con.data.value == null) return ApiErrorWidget();
+              return ListView(
+                controller: sc,
+                children: [
+                  _profileHeader(),
+                  _experienceRatingAverage(),
+                  // _listedProperties(),
+                  _ratingSummary(),
+                  _reviews(),
+                  heightSpace100,
+                ],
+              );
+            }),
     );
   }
 
   Widget _profileHeader() {
-    final agent = data.value!.agent!;
+    final agent = _con.data.value!.agent!;
     return Column(
       children: [
         heightSpace10,
@@ -104,13 +76,39 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
             CustomText.kText(agent.cities.first, color: Colors.blueGrey),
           ],
         ),
+        heightSpace10,
+        Obx(
+          () => CustomText.kText(
+            _con.agentNumber.value == null
+                ? maskPhone(_con.data.value?.agent?.phone)
+                : _con.agentNumber.value ?? '',
+            weight: FontWeight.bold,
+            color: Colors.blueGrey,
+          ),
+        ),
+        heightSpace10,
         Padding(
           padding: const EdgeInsets.all(AppDimentions.defaultScreenPadding),
-          child: CustomButton(
-            width: 230,
-            text: 'View Number',
-            onTap: () =>
-                Get.toNamed(AppRoutes.submitUserDetails, arguments: {'id': 1}),
+          child: Obx(
+            () => _con.agentNumber.value == null
+                ? CustomButton(
+                    width: 230,
+                    text: 'Get Number',
+                    onTap: () => Get.toNamed(
+                      AppRoutes.submitUserDetails,
+                      arguments: {
+                        'lead_type': 'profile',
+                        'source': 'get_number',
+                        'agent_id': _con.data.value!.agent!.id,
+                        'agent_name': _con.data.value!.agent!.name,
+                      },
+                    ),
+                  )
+                : CustomButton(
+                    width: 230,
+                    text: 'Call Now',
+                    onTap: () => makePhoneCall(_con.agentNumber.value),
+                  ),
           ),
         ),
       ],
@@ -118,7 +116,7 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
   }
 
   Widget _experienceRatingAverage() {
-    final agent = data.value!.agent!;
+    final agent = _con.data.value!.agent!;
     return Container(
       color: Colors.white,
       margin: const EdgeInsets.only(top: 8),
@@ -245,8 +243,8 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
   // }
 
   Widget _ratingSummary() {
-    final agent = data.value!.agent;
-    final rating = data.value!.ratingBreakdown;
+    final agent = _con.data.value!.agent;
+    final rating = _con.data.value!.ratingBreakdown;
     return _section(
       'Rating Summary',
       Column(
@@ -315,7 +313,7 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
   }
 
   Widget _reviews() {
-    final reviews = data.value!.reviews;
+    final reviews = _con.data.value!.reviews;
     return _section(
       'Customer Reviews',
       Column(

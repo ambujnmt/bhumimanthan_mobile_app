@@ -94,9 +94,9 @@ double scrollProgressOpacity(
   return (offset / maxOffset).clamp(0.0, 1.0);
 }
 
-T? findController<T>() {
-  if (Get.isRegistered<T>()) {
-    return Get.find<T>();
+T? findController<T>({String? tag}) {
+  if (Get.isRegistered<T>(tag: tag)) {
+    return Get.find<T>(tag: tag);
   }
   debugPrint('controller not registered.');
   return null;

@@ -25,19 +25,10 @@ class AgentDataModel {
       myReview: _parseMap(json['my_review'], AgentReviewModel.fromJson),
     );
   }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'agent': agent?.toJson(),
-      'rating_breakdown': ratingBreakdown?.toJson(),
-      'properties': properties.map((e) => e.toJson()).toList(),
-      'reviews': reviews.map((e) => e.toJson()).toList(),
-      'my_review': myReview?.toJson(),
-    };
-  }
 }
 
 class AgentProfileModel {
+  final int id;
   final String? key;
   final String? name;
   final String? type;
@@ -53,6 +44,7 @@ class AgentProfileModel {
 
   const AgentProfileModel({
     this.key,
+    required this.id,
     this.name,
     this.type,
     this.phone,
@@ -68,6 +60,7 @@ class AgentProfileModel {
 
   factory AgentProfileModel.fromJson(Map<String, dynamic> json) {
     return AgentProfileModel(
+      id: json['id'],
       key: json['key']?.toString(),
       name: json['name']?.toString(),
       type: json['type']?.toString(),
@@ -82,23 +75,6 @@ class AgentProfileModel {
       ratingAvg: (json['rating_avg'] as num?)?.toDouble(),
       ratingCount: (json['rating_count'] as num?)?.toInt(),
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'key': key,
-      'name': name,
-      'type': type,
-      'phone': phone,
-      'experience': experience,
-      'image': image,
-      'verified': verified,
-      'cities': cities,
-      'properties_count': propertiesCount,
-      'distance_km': distanceKm,
-      'rating_avg': ratingAvg,
-      'rating_count': ratingCount,
-    };
   }
 }
 
@@ -157,16 +133,6 @@ class AgentReviewModel {
       userName: json['user_name']?.toString(),
       updatedAt: DateTime.tryParse(json['updated_at']?.toString() ?? ''),
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'rating': rating,
-      'review': review,
-      'user_name': userName,
-      'updated_at': updatedAt?.toIso8601String(),
-    };
   }
 }
 
