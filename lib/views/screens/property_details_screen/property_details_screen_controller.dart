@@ -17,6 +17,8 @@ class PropertyDetailsScreenController extends GetxController {
 
   final data = Rxn<PropertyDetailsModel>();
 
+  final agentNumber = Rxn<String>();
+
   List<SimilarPropertyModel> similarItems = <SimilarPropertyModel>[];
 
   Future<void> _getData() async {

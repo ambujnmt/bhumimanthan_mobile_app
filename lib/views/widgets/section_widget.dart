@@ -32,9 +32,9 @@ class SectionWidget extends StatelessWidget {
               Expanded(
                 child: CustomText.kText(
                   title,
-                  size: 18,
+                  size: 17,
                   family: CustomFonts.outfit,
-                  weight: titleWeight ?? FontWeight.w800,
+                  weight: titleWeight ?? FontWeight.w700,
                 ),
               ),
               if (onViewAll != null)

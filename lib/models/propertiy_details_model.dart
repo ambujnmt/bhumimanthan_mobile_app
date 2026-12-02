@@ -50,6 +50,7 @@ class PropertyDetailsModel {
   final Creator creator;
   final bool isCompared;
   final String createdAt;
+  final int createdBy;
 
   const PropertyDetailsModel({
     required this.id,
@@ -103,6 +104,7 @@ class PropertyDetailsModel {
     required this.isCompared,
     required this.creator,
     required this.createdAt,
+    required this.createdBy,
   });
 
   factory PropertyDetailsModel.fromJson(Map<String, dynamic> json) {
@@ -162,63 +164,8 @@ class PropertyDetailsModel {
       isCompared: json['is_compared'] ?? false,
       creator: Creator.fromJson(json['creator']),
       createdAt: json['created_at'] ?? '',
+      createdBy: json['created_by'],
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'property_id': propertyId,
-      'title': title,
-      'slug': slug,
-      'property_type': propertyType,
-      'listing_type': listingType,
-      'configuration': configuration,
-      'status': status,
-      'is_active': isActive,
-      'is_featured': isFeatured,
-      'is_luxury': isLuxury,
-      'badge': badge,
-      'price': price,
-      'price_per_sqft': pricePerSqft,
-      'location': location,
-      'city': city,
-      'state': state,
-      'description': description,
-      'super_area': superArea,
-      'bedrooms': bedrooms,
-      'bathrooms': bathrooms,
-      'parking': parking,
-      'floor': floor,
-      'total_floors': totalFloors,
-      'facing': facing,
-      'furnishing': furnishing,
-      'age_of_property': ageOfProperty,
-      'ownership': ownership,
-      'balconies': balconies,
-      'project': project,
-      'agent_name': agentName,
-      'agent_type': agentType,
-      'agent_experience': agentExperience,
-      'agent_image': agentImage,
-      'agent_phone': agentPhone,
-      'agent_verified': agentVerified,
-      'main_image': mainImage,
-      'image_2': image2,
-      'image_3': image3,
-      'gallery_images': galleryImages,
-      'floor_plan_image': floorPlanImage,
-      'location_image': locationImage,
-      'amenities': amenities,
-      'latitude': latitude,
-      'longitude': longitude,
-      'rapid_metro_distance': rapidMetroDistance,
-      'school_distance': schoolDistance,
-      'hospital_distance': hospitalDistance,
-      'is_compared': isCompared,
-      'creator': creator.toJson(),
-      'created_at': createdAt,
-    };
   }
 }
 
@@ -230,9 +177,5 @@ class Creator {
 
   factory Creator.fromJson(Map json) {
     return Creator(id: json['id'], name: json['name'], role: json['role']);
-  }
-
-  Map toJson() {
-    return {'id': id, 'name': name, 'role': role};
   }
 }

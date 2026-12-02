@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../utils/app_imports.dart';
 
@@ -147,5 +148,27 @@ Future<void> copyToClipboard(dynamic text, {String? message}) async {
     AppToast.success(message ?? 'Copied to clipboard.');
   } catch (e) {
     AppToast.error('Can\'t copy');
+  }
+}
+
+String maskPhone(String? phone) {
+  if (phone == null) return '';
+  if (phone.length <= 4) return phone;
+
+  return '${'*' * (phone.length - 4)}${phone.substring(phone.length - 4)}';
+}
+
+Future<void> makePhoneCall(String? phoneNumber) async {
+  try {
+    final Uri phoneUri = Uri(scheme: 'tel', path: phoneNumber!.trim());
+
+    final launched = await launchUrl(phoneUri);
+
+    if (!launched) {
+      debugPrint('Could not open the phone dialer.');
+    }
+  } catch (e) {
+    debugPrint('Error making phone call: $e');
+    AppToast.error('Can\'t make phone call');
   }
 }

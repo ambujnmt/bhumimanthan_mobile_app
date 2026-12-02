@@ -1,69 +1,80 @@
+import 'package:bhumi_manthan/controllers/auth_controller.dart';
+import 'package:bhumi_manthan/models/agent_number_model.dart';
 import 'package:bhumi_manthan/utils/app_imports.dart';
+import 'package:bhumi_manthan/views/screens/property_details_screen/property_details_screen_controller.dart';
 
 class SubmitUserDetailsController extends GetxController {
+  final payload = Get.arguments as Map?;
+
   final user = UserController.user.value;
 
   final _api = ApiServices();
 
-  String? agentId;
-
-  final otpSent = false.obs;
-
-  final isLoading = false.obs;
-  final isSubmitting = false.obs;
+  final otp = Rxn<String>();
 
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final phoneController = TextEditingController();
-  bool phoneReadOnly = false;
+  final messageController = TextEditingController();
+
+  final otpController = TextEditingController();
 
   final nameError = ''.obs;
   final emailError = ''.obs;
   final phoneError = ''.obs;
+  final otpError = ''.obs;
 
-  Future<void> _getData() async {
-    final res = await _api.get('endPoint');
-    if (!res.success) return;
-  }
-
-  Future<void> onSend() async {
+  Future<void> onSubmit() async {
     if (!_validateForm()) return;
     closeKeyboard();
-
-    isSubmitting(true);
-    final success = await _sendOtp();
-    isSubmitting(false);
-    // if (!success || !isClosed) return;
-    // Get.toNamed(
-    //   AppRoutes.otpInputScreen,
-    //   arguments: OtpInputArguments(
-    //     waitDuration: Duration(seconds: 5),
-    //     value: phoneController.text,
-    //     onResend: () async {
-    //       AppLoader.show();
-    //       final success = await _sendOtp();
-    //       AppLoader.close();
-    //       return success;
-    //     },
-    //     onVerify: (otp) {},
-    //   ),
-    // );
-    otpSent(true);
+    AppLoader.show();
+    otp.value = await AuthController.sendPhoneOtp(phoneController.text);
+    AppLoader.close();
   }
 
-  Future<bool> _sendOtp() async {
+  Future<void> verifyOtp() async {
+    if (otpController.text.isEmpty) {
+      otpError('Please enter valid otp');
+      return;
+    }
+    closeKeyboard();
+    AppLoader.show();
+    final otpToken = await AuthController.verifyPhoneOtp(
+      phoneController.text,
+      otpController.text,
+    );
+    AppLoader.close();
+    if (otpToken == null) return;
+    _getAgentNumber(otpToken);
+  }
+
+  Future<void> _getAgentNumber(String otpToken) async {
     final res = await _api.post(
-      '/enquiry',
+      '/leads',
       payload: {
-        // "property": property.slug,
-        // "name": nameController.text,
-        // "phone": phoneController.text,
-        // "email": emailController.text,
-        // 'subscribe': consent.value,
+        if (payload != null) ...payload ?? {},
+        'user_id': user!.id,
+        "name": nameController.text,
+        "email": emailController.text,
+        "phone": phoneController.text,
+        "phone_verification_token": otpToken,
+        "message": messageController.text,
       },
       showErrorToast: true,
+      skipLocation: true,
     );
-    return res.success;
+    if (!res.success) return;
+    final agent = JsonParser.tryParse(
+      res.data['lead'],
+      (json) => AgentNumerModel.fromJson(json),
+    );
+    if (agent == null) {
+      AppToast.error('Something went wrong, Please try again.');
+      return;
+    }
+    findController<PropertyDetailsScreenController>()?.agentNumber.value =
+        agent.phone;
+    Get.offNamed(AppRoutes.agentContactDetailsScreen, arguments: agent);
   }
 
   bool _validateForm() {
@@ -83,7 +94,7 @@ class SubmitUserDetailsController extends GetxController {
     // Email (Optional)
     final email = emailController.text.trim();
 
-    if (email.isNotEmpty && !GetUtils.isEmail(email)) {
+    if (!GetUtils.isEmail(email)) {
       emailError.value = 'Please enter a valid email address';
       isValid = false;
     } else {
@@ -103,23 +114,9 @@ class SubmitUserDetailsController extends GetxController {
     return isValid;
   }
 
-  Future<void> refreshData() async {
-    isLoading(true);
-    await _getData();
-    isLoading(false);
-  }
-
   @override
   void onInit() {
     super.onInit();
     nameController.text = user?.name ?? '';
-    // phoneController.text = user?.phone ?? '';
-    // if (phoneController.text.isNotEmpty) {
-    //   phoneReadOnly = true;
-    // }
-    final args = Get.arguments as Map<String, dynamic>?;
-    agentId = args?['id']?.toString();
-    if (agentId == null) return;
-    refreshData();
   }
 }

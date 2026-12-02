@@ -18,151 +18,147 @@ class _SubmitUserDetailsState extends State<SubmitUserDetails> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
     return Scaffold(
-      appBar: CustomAppbar(scrollController: sc, title: 'Contact Agent/Seller'),
-      body: _con.agentId == null
+      appBar: CustomAppbar(scrollController: sc, title: 'Get Number'),
+      body: _con.payload == null
           ? ApiErrorWidget()
-          : Obx(
-              () => AppFadeAnimatedSwitcher(
-                child: _con.isLoading.value
-                    ? AppLoader.widget()
-                    : IgnorePointer(
-                        ignoring: _con.isSubmitting.value,
-                        child: ListView(
-                          controller: sc,
-                          padding: EdgeInsets.all(
-                            AppDimentions.defaultScreenPadding,
+          : AppFadeAnimatedSwitcher(
+              child: ListView(
+                controller: sc,
+                padding: EdgeInsets.all(AppDimentions.defaultScreenPadding),
+                children: [
+                  Text(
+                    'Interested in this property?',
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Share your details get agent/seller contact details.',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 22),
+
+                  // Compact property preview
+                  // _buildPropertyCard(theme),
+                  const SizedBox(height: 28),
+
+                  Obx(
+                    () => _con.otp.value != null
+                        ? Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Verify Your Number',
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                'Enter verification code to verify you phone number.',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                              heightSpace40,
+                              CustomPinput(
+                                length: 6,
+                                controller: _con.otpController,
+                                errorText: _con.otpError,
+                                onChanged: (p0) => _con.otpError(''),
+                              ),
+
+                              // heightSpace40,
+                              // Center(
+                              //   child: TextButton(
+                              //     onPressed: () {},
+                              //     child: CustomText.kText(
+                              //       'Resend OTP',
+                              //     ),
+                              //   ),
+                              // ),
+                              heightSpace40,
+                              Center(
+                                child: CustomText.kText(
+                                  'Otp: ${_con.otp.value ?? ''}',
+                                ),
+                              ),
+                              heightSpace10,
+                              CustomButton(
+                                text: 'Verify OTP',
+                                onTap: () => _con.verifyOtp(),
+                              ),
+                            ],
+                          )
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Your Details',
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                'Your details will be shared with the agent or seller.',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+
+                              AppTextfield(
+                                isRequired: true,
+                                controller: _con.nameController,
+                                capitalization: TextCapitalization.words,
+                                inputAction: TextInputAction.next,
+                                hintText: 'Enter your full name',
+                                label: 'Your Name',
+                                errorText: _con.nameError,
+                              ),
+
+                              AppTextfield(
+                                isRequired: true,
+                                hintText: 'Enter email address',
+                                controller: _con.emailController,
+                                inputType: TextInputType.emailAddress,
+                                inputAction: TextInputAction.next,
+                                label: 'Email',
+                                errorText: _con.emailError,
+                              ),
+
+                              AppTextfield(
+                                isRequired: true,
+                                hintText: '10-digit mobile number',
+                                controller: _con.phoneController,
+                                inputType: TextInputType.phone,
+                                inputAction: TextInputAction.next,
+                                label: 'Mobile',
+                                errorText: _con.phoneError,
+                              ),
+
+                              AppTextfield(
+                                label: 'Message (Optional)',
+                                controller: _con.messageController,
+                                inputAction: TextInputAction.next,
+                                hintText: 'Type a message',
+                                minLines: 3,
+                                maxLines: 5,
+                              ),
+
+                              heightSpace20,
+                              CustomButton(
+                                text: 'Submit Details',
+                                onTap: () => _con.onSubmit(),
+                              ),
+                            ],
                           ),
-                          children: [
-                            Text(
-                              'Interested in this property?',
-                              style: theme.textTheme.headlineSmall?.copyWith(
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              'Share your details get agent/seller contact details.',
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                            const SizedBox(height: 22),
-
-                            // Compact property preview
-                            // _buildPropertyCard(theme),
-                            const SizedBox(height: 28),
-
-                            Obx(
-                              () => _con.otpSent.value
-                                  ? Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          'Verify Your Number',
-                                          style: theme.textTheme.titleLarge
-                                              ?.copyWith(
-                                                fontWeight: FontWeight.w700,
-                                              ),
-                                        ),
-                                        Text(
-                                          'Enter verification code to verify you phone number.',
-                                          style: theme.textTheme.bodySmall
-                                              ?.copyWith(
-                                                color: theme
-                                                    .colorScheme
-                                                    .onSurfaceVariant,
-                                              ),
-                                        ),
-                                        heightSpace40,
-                                        CustomPinput(length: 6),
-                                        // heightSpace40,
-                                        // Center(
-                                        //   child: TextButton(
-                                        //     onPressed: () {},
-                                        //     child: CustomText.kText(
-                                        //       'Resend OTP',
-                                        //     ),
-                                        //   ),
-                                        // ),
-                                        heightSpace40,
-                                        CustomButton(
-                                          text: 'Submit Details',
-                                          onTap: () => _con.onSend(),
-                                          showLoader: _con.isSubmitting,
-                                        ),
-                                      ],
-                                    )
-                                  : Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          'Your Details',
-                                          style: theme.textTheme.titleLarge
-                                              ?.copyWith(
-                                                fontWeight: FontWeight.w700,
-                                              ),
-                                        ),
-                                        Text(
-                                          'Your details will be shared with the agent or seller.',
-                                          style: theme.textTheme.bodySmall
-                                              ?.copyWith(
-                                                color: theme
-                                                    .colorScheme
-                                                    .onSurfaceVariant,
-                                              ),
-                                        ),
-                                        const SizedBox(height: 16),
-
-                                        AppTextfield(
-                                          readOnly: _con.otpSent.value,
-                                          isRequired: true,
-                                          controller: _con.nameController,
-                                          capitalization:
-                                              TextCapitalization.words,
-                                          inputAction: TextInputAction.next,
-                                          hintText: 'Enter your full name',
-                                          label: 'Your Name',
-                                          errorText: _con.nameError,
-                                        ),
-
-                                        AppTextfield(
-                                          readOnly: _con.otpSent.value,
-                                          hintText:
-                                              'Enter a valid email address',
-                                          controller: _con.emailController,
-                                          inputType: TextInputType.emailAddress,
-                                          inputAction: TextInputAction.next,
-                                          label: 'Email (Optional)',
-                                          errorText: _con.emailError,
-                                        ),
-
-                                        AppTextfield(
-                                          readOnly: _con.otpSent.value,
-                                          isRequired: true,
-                                          hintText: '10-digit mobile number',
-                                          controller: _con.phoneController,
-                                          inputType: TextInputType.phone,
-                                          inputAction: TextInputAction.next,
-                                          label: 'Mobile',
-                                          errorText: _con.phoneError,
-                                        ),
-                                        heightSpace20,
-                                        CustomButton(
-                                          text: 'Submit Details',
-                                          onTap: () => _con.onSend(),
-                                          showLoader: _con.isSubmitting,
-                                        ),
-                                      ],
-                                    ),
-                            ),
-                            heightSpace100,
-                          ],
-                        ),
-                      ),
+                  ),
+                  heightSpace100,
+                ],
               ),
             ),
     );

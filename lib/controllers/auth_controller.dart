@@ -95,4 +95,24 @@ class AuthController {
     UserStorage.clearUserToken();
     UserStorage.clearUserData();
   }
+
+  static Future<String?> sendPhoneOtp(String phone) async {
+    final res = await _api.post(
+      '/otp/phone/send',
+      payload: {"phone": phone},
+      showErrorToast: true,
+    );
+    if (!res.success) return null;
+    return res.data['data']['debug_otp'];
+  }
+
+  static Future<String?> verifyPhoneOtp(String phone, String otp) async {
+    final res = await _api.post(
+      '/otp/phone/verify',
+      payload: {'phone': phone, 'otp': otp},
+      showErrorToast: true,
+    );
+    if (!res.success) return null;
+    return res.data['data']['verification_token'];
+  }
 }

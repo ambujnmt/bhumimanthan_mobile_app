@@ -38,15 +38,60 @@ class PdsSellerWidget extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CustomText.kText(
-                        con.data.value!.agentName,
-                        size: 18,
-                        weight: FontWeight.bold,
+                      Row(
+                        children: [
+                          Flexible(
+                            child: CustomText.kText(
+                              con.data.value?.agentName ??
+                                  con.data.value!.creator.name,
+                              size: 16,
+                              weight: FontWeight.bold,
+                            ),
+                          ),
+                          if (con.data.value!.agentVerified) ...[
+                            widthSpace7,
+                            AppContainer(
+                              borderRadius: 100,
+                              hideShadow: true,
+                              borderColor: transparent,
+                              color: green.withValues(alpha: .15),
+                              padding: EdgeInsets.symmetric(
+                                vertical: AppDimentions.screenPaddingXXS,
+                                horizontal: AppDimentions.screenPaddingXS,
+                              ),
+                              child: CustomText.kText(
+                                'Verified',
+                                color: green,
+                                size: 12,
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
-                      CustomText.kText(
-                        '${con.data.value!.agentVerified ? ' Certified Property Consultant' : 'Not verified'} · ${con.data.value!.agentExperience} of experience',
-                        size: 14,
-                        color: AppColors.subtitle,
+                      heightSpace4,
+                      if (con.data.value?.agentName != null &&
+                          con.data.value?.agentPhone != null)
+                        CustomText.kText(
+                          '${con.data.value!.agentType} · ${con.data.value!.agentExperience} experience',
+                          size: 14,
+                          color: AppColors.subtitle,
+                        )
+                      else if (con.data.value?.creator.role == 'super_admin')
+                        CustomText.kText(
+                          'Admin',
+                          size: 14,
+                          color: AppColors.subtitle,
+                        ),
+                      heightSpace10,
+                      Obx(
+                        () => CustomText.kText(
+                          con.agentNumber.value == null
+                              ? maskPhone(con.data.value!.agentPhone)
+                              : con.agentNumber.value ?? 'Number Unavailable',
+                          size: 14,
+                          color: AppColors.subtitle,
+                          weight: FontWeight.bold,
+                        ),
                       ),
                     ],
                   ),
@@ -55,11 +100,29 @@ class PdsSellerWidget extends StatelessWidget {
             ),
           ),
           heightSpace15,
-          CustomButton(
-            text: 'View Number',
-            onTap: () =>
-                Get.toNamed(AppRoutes.submitUserDetails, arguments: {'id': 2}),
-          ),
+          if (con.data.value?.agentPhone != null)
+            Obx(
+              () => con.agentNumber.value == null
+                  ? CustomButton(
+                      text: 'Get Number',
+                      onTap: () => Get.toNamed(
+                        AppRoutes.submitUserDetails,
+                        arguments: {
+                          'lead_type': 'property',
+                          'source': 'property_detail',
+                          'property_id': con.data.value!.id,
+                          'agent_id': con.data.value!.createdBy,
+                          'agent_name':
+                              con.data.value?.agentName ??
+                              con.data.value!.creator.name,
+                        },
+                      ),
+                    )
+                  : CustomButton(
+                      text: 'Call Now',
+                      onTap: () => makePhoneCall(con.agentNumber.value),
+                    ),
+            ),
         ],
       ),
     );
