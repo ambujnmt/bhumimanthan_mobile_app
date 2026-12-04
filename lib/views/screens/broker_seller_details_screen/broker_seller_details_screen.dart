@@ -80,7 +80,7 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
         Obx(
           () => CustomText.kText(
             _con.agentNumber.value == null
-                ? maskPhone(_con.data.value?.agent?.phone)
+                ? _con.data.value?.agent?.phone ?? 'Unavailable'
                 : _con.agentNumber.value ?? '',
             weight: FontWeight.bold,
             color: Colors.blueGrey,

@@ -86,7 +86,7 @@ class PdsSellerWidget extends StatelessWidget {
                       Obx(
                         () => CustomText.kText(
                           con.agentNumber.value == null
-                              ? maskPhone(con.data.value!.agentPhone)
+                              ? con.data.value!.agentPhone
                               : con.agentNumber.value ?? 'Number Unavailable',
                           size: 14,
                           color: AppColors.subtitle,
@@ -108,13 +108,9 @@ class PdsSellerWidget extends StatelessWidget {
                       onTap: () => Get.toNamed(
                         AppRoutes.submitUserDetails,
                         arguments: {
-                          'lead_type': 'property',
+                          'lead_type': 'property_get_number',
                           'source': 'property_detail',
                           'property_id': con.data.value!.id,
-                          'agent_id': con.data.value!.createdBy,
-                          'agent_name':
-                              con.data.value?.agentName ??
-                              con.data.value!.creator.name,
                         },
                       ),
                     )

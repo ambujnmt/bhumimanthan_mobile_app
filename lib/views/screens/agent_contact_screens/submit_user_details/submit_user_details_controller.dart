@@ -4,6 +4,7 @@ import 'package:bhumi_manthan/utils/app_imports.dart';
 import 'package:bhumi_manthan/views/screens/property_details_screen/property_details_screen_controller.dart';
 
 import '../../broker_seller_details_screen/broker_seller_details_screen_controller.dart';
+import '../agent_contact_details_screen.dart';
 
 class SubmitUserDetailsController extends GetxController {
   final payload = Get.arguments as Map?;
@@ -68,22 +69,23 @@ class SubmitUserDetailsController extends GetxController {
     );
     await AppLoader.close();
     if (!res.success) return;
-    final agent = JsonParser.tryParse(
-      res.data['lead'],
-      (json) => AgentNumerModel.fromJson(json),
+    final data = JsonParser.tryParse(
+      res.data,
+      (json) => AgentNumberModel.fromJson(json),
     );
-    if (agent == null) {
+    if (data == null || data.agent == null) {
       AppToast.error('Something went wrong, Please try again.');
       return;
     }
+    final agent = data.agent;
     findController<PropertyDetailsScreenController>(
       tag: payload?['property_id']?.toString(),
-    )?.agentNumber.value = agent.phone;
+    )?.agentNumber.value = agent!.phone;
 
     findController<BrokerSellerDetailsScreenController>()?.agentNumber.value =
-        agent.phone;
+        agent!.phone;
 
-    Get.offNamed(AppRoutes.agentContactDetailsScreen, arguments: agent);
+    Get.off(() => AgentContactDetailsScreen(data: data));
   }
 
   bool _validateForm() {

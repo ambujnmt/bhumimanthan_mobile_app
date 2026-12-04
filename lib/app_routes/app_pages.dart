@@ -16,7 +16,6 @@ import 'package:bhumi_manthan/views/screens/chat_screens/user_to_agent_chat_scre
 import 'package:bhumi_manthan/views/screens/contact_us/contact_us.dart';
 import 'package:bhumi_manthan/views/screens/event_details_screen/event_details_screen.dart';
 import 'package:bhumi_manthan/views/screens/events_screen/events_screen.dart';
-import 'package:bhumi_manthan/views/screens/agent_contact_screens/agent_contact_details_screen.dart';
 import 'package:bhumi_manthan/views/screens/notifications_screen/notifications_screen.dart';
 import 'package:bhumi_manthan/views/screens/privacy_policy/privacy_policy.dart';
 import 'package:bhumi_manthan/views/screens/project_details_screen/project_details_screen.dart';
@@ -127,10 +126,10 @@ class AppPages {
       page: () => BrokerSellerDetailsScreen(),
     ),
     GetPage(name: AppRoutes.submitUserDetails, page: () => SubmitUserDetails()),
-    GetPage(
-      name: AppRoutes.agentContactDetailsScreen,
-      page: () => AgentContactDetailsScreen(),
-    ),
+    // GetPage(
+    //   name: AppRoutes.agentContactDetailsScreen,
+    //   page: () => AgentContactDetailsScreen(),
+    // ),
     GetPage(
       name: AppRoutes.eventDetailsScreen,
       page: () => EventDetailsScreen(),

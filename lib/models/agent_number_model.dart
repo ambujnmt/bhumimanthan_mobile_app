@@ -1,21 +1,41 @@
-class AgentNumerModel {
-  final String? leadType;
-  final String? source;
-  final int? propertyId;
-  final int? projectId;
-  final int? agentId;
-  final String? agentName;
-  final int? userId;
-  final String? name;
-  final String? email;
-  final String? phone;
-  final String? message;
-  final String? status;
-  final DateTime? updatedAt;
-  final DateTime? createdAt;
-  final int? id;
+class AgentNumberModel {
+  LeadModel? lead;
+  AgentNumberDetailsModel? agent;
 
-  AgentNumerModel({
+  AgentNumberModel({this.lead, this.agent});
+
+  factory AgentNumberModel.fromJson(Map<String, dynamic> json) {
+    return AgentNumberModel(
+      lead: json['lead'] != null ? LeadModel.fromJson(json['lead']) : null,
+      agent: json['agent'] != null
+          ? AgentNumberDetailsModel.fromJson(json['agent'])
+          : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {'lead': lead?.toJson(), 'agent': agent?.toJson()};
+  }
+}
+
+class LeadModel {
+  String? leadType;
+  String? source;
+  int? propertyId;
+  int? projectId;
+  int? agentId;
+  String? agentName;
+  int? userId;
+  String? name;
+  String? email;
+  String? phone;
+  String? message;
+  String? status;
+  DateTime? updatedAt;
+  DateTime? createdAt;
+  int? id;
+
+  LeadModel({
     this.leadType,
     this.source,
     this.propertyId,
@@ -33,8 +53,8 @@ class AgentNumerModel {
     this.id,
   });
 
-  factory AgentNumerModel.fromJson(Map<String, dynamic> json) {
-    return AgentNumerModel(
+  factory LeadModel.fromJson(Map<String, dynamic> json) {
+    return LeadModel(
       leadType: json['lead_type'],
       source: json['source'],
       propertyId: json['property_id'],
@@ -51,5 +71,69 @@ class AgentNumerModel {
       createdAt: DateTime.tryParse(json['created_at'] ?? ''),
       id: json['id'],
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'lead_type': leadType,
+      'source': source,
+      'property_id': propertyId,
+      'project_id': projectId,
+      'agent_id': agentId,
+      'agent_name': agentName,
+      'user_id': userId,
+      'name': name,
+      'email': email,
+      'phone': phone,
+      'message': message,
+      'status': status,
+      'updated_at': updatedAt?.toIso8601String(),
+      'created_at': createdAt?.toIso8601String(),
+      'id': id,
+    };
+  }
+}
+
+class AgentNumberDetailsModel {
+  String? name;
+  String? type;
+  String? role;
+  String? phone;
+  String? experience;
+  bool? verified;
+  String? contactOf;
+
+  AgentNumberDetailsModel({
+    this.name,
+    this.type,
+    this.role,
+    this.phone,
+    this.experience,
+    this.verified,
+    this.contactOf,
+  });
+
+  factory AgentNumberDetailsModel.fromJson(Map<String, dynamic> json) {
+    return AgentNumberDetailsModel(
+      name: json['name'],
+      type: json['type'],
+      role: json['role'],
+      phone: json['phone'],
+      experience: json['experience'],
+      verified: json['verified'],
+      contactOf: json['contact_of'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'type': type,
+      'role': role,
+      'phone': phone,
+      'experience': experience,
+      'verified': verified,
+      'contact_of': contactOf,
+    };
   }
 }
