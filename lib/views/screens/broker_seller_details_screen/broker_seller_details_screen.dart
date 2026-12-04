@@ -26,7 +26,6 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
                 children: [
                   _profileHeader(),
                   _experienceRatingAverage(),
-                  // _listedProperties(),
                   _ratingSummary(),
                   _reviews(),
                   heightSpace100,
@@ -165,83 +164,6 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
     );
   }
 
-  // Widget _listedProperties() {
-  //   final items = data.value!.properties;
-  //   return SectionWidget(
-  //     title: 'Listed Properties (${items.length})',
-  //     content: Padding(
-  //       padding: const EdgeInsets.symmetric(
-  //         horizontal: AppDimentions.defaultScreenPadding,
-  //       ),
-  //       child: Column(
-  //         spacing: 10,
-  //         children: items
-  //             .take(5)
-  //             .map(
-  //               (i) => _propertyItem(
-  //                 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400',
-  //                 'Luxury Independent Villa',
-  //                 'Dwarka, New Delhi',
-  //                 '₹2.5 Cr',
-  //               ),
-  //             )
-  //             .toList(),
-  //       ),
-  //     ),
-  //   );
-  // }
-
-  // Widget _propertyItem(
-  //   String image,
-  //   String name,
-  //   String location,
-  //   String price,
-  // ) {
-  //   return Row(
-  //     children: [
-  //       ClipRRect(
-  //         borderRadius: BorderRadius.circular(10),
-  //         child: AppNetworkImage(
-  //           imgUrl: image,
-  //           height: 75,
-  //           width: 90,
-  //           fit: BoxFit.cover,
-  //         ),
-  //       ),
-  //       const SizedBox(width: 12),
-  //       Expanded(
-  //         child: Column(
-  //           crossAxisAlignment: CrossAxisAlignment.start,
-  //           children: [
-  //             Text(
-  //               name,
-  //               maxLines: 1,
-  //               overflow: TextOverflow.ellipsis,
-  //               style: const TextStyle(
-  //                 fontWeight: FontWeight.w600,
-  //                 fontSize: 13,
-  //               ),
-  //             ),
-  //             const SizedBox(height: 5),
-  //             Text(
-  //               location,
-  //               style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
-  //             ),
-  //             const SizedBox(height: 5),
-  //             Text(
-  //               price,
-  //               style: const TextStyle(
-  //                 fontWeight: FontWeight.bold,
-  //                 fontSize: 13,
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //     ],
-  //   );
-  // }
-
   Widget _ratingSummary() {
     final agent = _con.data.value!.agent;
     final rating = _con.data.value!.ratingBreakdown;
@@ -339,7 +261,11 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
       children: [
         Row(
           children: [
-            CircleAvatar(radius: 22, child: Icon(Icons.person_outline)),
+            CircleAvatar(
+              radius: 22,
+              backgroundColor: AppColors.primary.withValues(alpha: .1),
+              child: Icon(Icons.person_outline, color: AppColors.primary),
+            ),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
@@ -347,6 +273,7 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
                 children: [
                   Text(
                     name,
+                    maxLines: 1,
                     style: const TextStyle(
                       fontWeight: FontWeight.w600,
                       fontSize: 13,
@@ -370,7 +297,7 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
             ),
             Text(
               date,
-              style: TextStyle(color: Colors.grey.shade500, fontSize: 10),
+              style: TextStyle(color: Colors.grey.shade500, fontSize: 12),
             ),
           ],
         ),
