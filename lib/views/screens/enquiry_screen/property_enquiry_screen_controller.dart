@@ -1,26 +1,50 @@
+import 'package:bhumi_manthan/controllers/auth_controller.dart';
 import 'package:bhumi_manthan/models/propertiy_details_model.dart';
 
 import '../../../utils/app_imports.dart';
 
 class PropertyEnquiryScreenController extends GetxController {
+  final user = UserController.user.value;
+
   late final PropertyDetailsModel property;
 
-  final isLoading = false.obs;
+  final otp = Rxn<String>();
 
   final nameController = TextEditingController();
   final phoneController = TextEditingController();
   final emailController = TextEditingController();
+  final otpController = TextEditingController();
 
   final consent = false.obs;
 
   final nameError = ''.obs;
   final phoneError = ''.obs;
   final emailError = ''.obs;
+  final otpError = ''.obs;
 
-  Future<void> onSend() async {
+  Future<void> onSendOtp() async {
     if (!_validateForm()) return;
     closeKeyboard();
-    isLoading(true);
+    AppLoader.show();
+    otp.value = await AuthController.sendPhoneOtp(phoneController.text);
+    AppLoader.close();
+  }
+
+  Future<void> verifyOtp() async {
+    if (otpController.text.length < 6) {
+      otpError('Please enter valid otp.');
+      return;
+    }
+    closeKeyboard();
+    AppLoader.show();
+    final otpToken = await AuthController.verifyPhoneOtp(
+      phoneController.text,
+      otpController.text,
+    );
+    await AppLoader.close();
+    if (otpToken == null) return;
+    AppLoader.show();
+
     final res = await ApiServices().post(
       '/enquiry',
       payload: {
@@ -29,10 +53,11 @@ class PropertyEnquiryScreenController extends GetxController {
         "phone": phoneController.text,
         "email": emailController.text,
         'subscribe': consent.value,
+        'phone_verification_token': otpToken,
       },
       showErrorToast: true,
     );
-    isLoading(false);
+    AppLoader.close();
     if (!res.success) return;
     Get.offNamed(AppRoutes.enquirySuccessScreen, arguments: {'data': property});
   }
@@ -78,8 +103,10 @@ class PropertyEnquiryScreenController extends GetxController {
   void onInit() {
     super.onInit();
     final args = Get.arguments as Map<String, dynamic>;
-
     property = args['data'] as PropertyDetailsModel;
+    nameController.text = user?.name ?? '';
+    emailController.text = user?.email ?? '';
+    phoneController.text = user?.phone ?? '';
   }
 }
 
