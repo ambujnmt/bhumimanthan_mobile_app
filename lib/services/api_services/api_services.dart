@@ -174,9 +174,12 @@ class ApiServices {
     final Uri? uri,
     final bool showErrorToast = false,
     final http.Client? client,
+    final bool skipLocation = false,
   }) async {
     try {
-      final location = LocationController.currentLocation.value;
+      final location = skipLocation
+          ? null
+          : LocationController.currentLocation.value;
 
       final finalQueries = {
         if (location != null) ...{

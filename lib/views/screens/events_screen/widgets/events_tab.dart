@@ -18,7 +18,7 @@ class _EventsTabState extends State<EventsTab>
   final events = Rxn<List<EventsModel>>();
 
   Future<void> _getData() async {
-    final res = await _api.get('/events');
+    final res = await _api.get('/events', skipLocation: true);
     if (!res.success) return;
     events.value = _parseFromResponse(res.data['data']['events']);
   }
