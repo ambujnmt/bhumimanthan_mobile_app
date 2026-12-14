@@ -1,6 +1,8 @@
 import 'package:bhumi_manthan/utils/app_imports.dart';
 import 'package:bhumi_manthan/views/screens/broker_seller_details_screen/broker_seller_details_screen_controller.dart';
 
+import 'widgets/rate_and_review_widget.dart';
+
 class BrokerSellerDetailsScreen extends StatefulWidget {
   const BrokerSellerDetailsScreen({super.key});
 
@@ -26,6 +28,7 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
                 children: [
                   _profileHeader(),
                   _experienceRatingAverage(),
+                  RateAndReviewWidget(),
                   _ratingSummary(),
                   _reviews(),
                   heightSpace100,
@@ -46,7 +49,9 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
           shape: BoxShape.circle,
           clip: Clip.hardEdge,
           padding: EdgeInsets.zero,
-          child: AppNetworkImage(imgUrl: agent.image, fit: BoxFit.cover),
+          child: agent.image == null
+              ? Icon(Icons.person_outline, size: 45, color: grey.shade700)
+              : AppNetworkImage(imgUrl: agent.image, fit: BoxFit.cover),
         ),
         const SizedBox(height: 12),
         CustomText.kText(agent.name ?? '', size: 21, weight: FontWeight.w600),
@@ -91,6 +96,7 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
           child: Obx(
             () => _con.agentNumber.value == null
                 ? CustomButton(
+                    height: 42,
                     width: 230,
                     text: 'Get Number',
                     onTap: () => Get.toNamed(
@@ -104,6 +110,7 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
                     ),
                   )
                 : CustomButton(
+                    height: 42,
                     width: 230,
                     text: 'Call Now',
                     onTap: () => makePhoneCall(_con.agentNumber.value),
@@ -318,17 +325,18 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
   }
 
   Widget _section(String title, Widget child) {
-    return Container(
-      width: double.infinity,
+    return AppContainer(
+      borderRadius: 0,
+      borderColor: transparent,
       margin: const EdgeInsets.only(top: 8),
-      padding: const EdgeInsets.all(18),
-      color: Colors.white,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          CustomText.kText(
             title,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            size: 16,
+            align: TextAlign.center,
+            weight: FontWeight.bold,
           ),
           const SizedBox(height: 16),
           child,

@@ -7,9 +7,9 @@ class BrokerSellerDetailsScreenController extends GetxController {
 
   final isLoading = false.obs;
 
-  final data = Rxn<AgentDataModel>();
-
   final agentNumber = Rxn<String>();
+
+  final data = Rxn<AgentDataModel>();
 
   Future<void> _getData() async {
     final res = await ApiServices().get('/agents/$agentKey');
@@ -22,6 +22,7 @@ class BrokerSellerDetailsScreenController extends GetxController {
 
   Future<void> refreshData() async {
     isLoading(true);
+    data.value = null;
     await _getData();
     isLoading(false);
   }

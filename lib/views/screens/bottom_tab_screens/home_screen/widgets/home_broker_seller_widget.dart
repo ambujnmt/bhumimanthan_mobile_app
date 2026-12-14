@@ -35,10 +35,10 @@ class HomeBrokerSellerSlider extends StatelessWidget {
                     padding: EdgeInsets.zero,
                     child: item.image == null
                         ? Center(
-                            child: Image.asset(
-                              Images.userIcon,
-                              height: 42,
-                              width: 42,
+                            child: Icon(
+                              Icons.person_outline,
+                              size: 42,
+                              color: grey.shade700,
                             ),
                           )
                         : AppNetworkImage(

@@ -46,9 +46,11 @@ class SearchScreenController extends GetxController {
       _getSearchData();
     }
 
-    cities.value = (jsonData!['data']['cities'] as List)
-        .map((json) => json['name'].toString())
-        .toList();
+    cities.value = JsonParser.parseList<String>(
+      jsonData?['data']['cities'].take(10).toList(),
+      (d) => d['name'],
+    );
+
     tabs.value = (jsonData!['data']['tabs'] as List)
         .map(
           (json) => SearchTab(
@@ -240,7 +242,7 @@ class SearchScreenController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    textNode.requestFocus();
+    // textNode.requestFocus();
     jsonData = SearchStorage.getData();
     refreshData();
     startListening();

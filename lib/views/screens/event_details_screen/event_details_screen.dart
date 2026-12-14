@@ -151,7 +151,11 @@ class _EventDetailsContent extends StatelessWidget {
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Icon(Icons.check_circle_outline, size: 20),
+                              const Icon(
+                                Icons.check_circle_outline,
+                                size: 20,
+                                color: green,
+                              ),
                               const SizedBox(width: 8),
                               Expanded(child: Text(highlight)),
                             ],

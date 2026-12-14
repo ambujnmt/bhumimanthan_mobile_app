@@ -94,8 +94,15 @@ class _PrjctdsPanelWidgetState extends State<PrjctdsPanelWidget> {
             ],
           ),
         ),
-
-        const SizedBox(height: 28),
+        const SizedBox(height: 15),
+        CustomButton(
+          text: 'Enquiry',
+          onTap: () => Get.toNamed(
+            AppRoutes.propertyEnquiryScreen,
+            arguments: {'data': _con.data.value},
+          ),
+        ),
+        const SizedBox(height: 20),
 
         _sectionTitle(context, 'Project Overview'),
         const SizedBox(height: 16),
@@ -177,11 +184,6 @@ class _PrjctdsPanelWidgetState extends State<PrjctdsPanelWidget> {
         _detailRow(context, 'Builder', project.builderName),
         _detailRow(context, 'City', project.city),
         _detailRow(context, 'State', project.state),
-        _detailRow(
-          context,
-          'Coordinates',
-          '${project.latitude}, ${project.longitude}',
-        ),
         heightSpace100,
       ],
     );
