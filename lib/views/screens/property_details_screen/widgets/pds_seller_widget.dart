@@ -107,10 +107,10 @@ class PdsSellerWidget extends StatelessWidget {
                       text: 'Get Number',
                       onTap: () => Get.toNamed(
                         AppRoutes.submitUserDetails,
-                        arguments: {
+                        parameters: {
                           'lead_type': 'property_get_number',
                           'source': 'property_detail',
-                          'property_id': con.data.value!.id,
+                          'property_id': con.data.value!.id.toString(),
                         },
                       ),
                     )

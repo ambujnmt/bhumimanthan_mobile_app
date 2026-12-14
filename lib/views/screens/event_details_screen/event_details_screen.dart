@@ -79,22 +79,8 @@ class _EventDetailsContent extends StatelessWidget {
                 ),
 
                 const SizedBox(height: 16),
-
-                _InfoTile(
-                  icon: Icons.calendar_month,
-                  title: 'Date',
-                  value: _formatDateRange(event.eventDate, event.endDate),
-                ),
-
-                _InfoTile(
-                  icon: Icons.access_time,
-                  title: 'Time',
-                  value: _formatTimeRange(event.startTime, event.endTime),
-                ),
-
                 _InfoTile(
                   icon: Icons.location_on_outlined,
-                  title: 'Location',
                   value: [
                     event.location,
                     event.address,
@@ -102,23 +88,38 @@ class _EventDetailsContent extends StatelessWidget {
                     event.state,
                   ].whereType<String>().where((e) => e.isNotEmpty).join(', '),
                 ),
-
-                if (event.organizerName != null)
-                  _InfoTile(
-                    icon: Icons.person_outline,
-                    title: 'Organizer',
-                    value: event.organizerName!,
-                  ),
-
-                if (event.brandName != null)
-                  _InfoTile(
-                    icon: Icons.business_outlined,
-                    title: 'Brand',
-                    value: event.brandName!,
-                  ),
-
+                Row(
+                  children: [
+                    _customDate(
+                      'Start Date',
+                      _formatDateRange(event.eventDate, event.endDate),
+                      _formatTimeRange(event.startTime, event.endTime),
+                    ),
+                    SizedBox(
+                      height: 65,
+                      child: VerticalDivider(color: grey.shade400),
+                    ),
+                    _customDate(
+                      'End Date',
+                      _formatDateRange(event.endDate, event.endDate),
+                      _formatTimeRange(event.startTime, event.endTime),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 20),
-
+                CustomButton(
+                  text: 'Get Number',
+                  onTap: () => Get.toNamed(
+                    AppRoutes.submitUserDetails,
+                    parameters: {
+                      'lead_type': 'property_get_number',
+                      // 'source': 'property_detail',
+                      // 'property_id': con.data.value!.id,
+                    },
+                    // parameters: {'api': ''},
+                  ),
+                ),
+                const SizedBox(height: 20),
                 if (event.description != null &&
                     event.description!.isNotEmpty) ...[
                   Text(
@@ -191,14 +192,10 @@ class _EventDetailsContent extends StatelessWidget {
 
 class _InfoTile extends StatelessWidget {
   final IconData icon;
-  final String title;
+  final String? title;
   final String value;
 
-  const _InfoTile({
-    required this.icon,
-    required this.title,
-    required this.value,
-  });
+  const _InfoTile({required this.icon, this.title, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -217,10 +214,11 @@ class _InfoTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
+                if (title != null)
+                  Text(
+                    title ?? '',
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
                 const SizedBox(height: 3),
                 Text(value),
               ],
@@ -296,4 +294,20 @@ String _formatTime(String time) {
   final displayHour = hour % 12 == 0 ? 12 : hour % 12;
 
   return '$displayHour:${minute.toString().padLeft(2, '0')} $period';
+}
+
+Widget _customDate(String title, String date, String time) {
+  return Expanded(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Icon(Icons.calendar_month),
+        heightSpace3,
+        CustomText.kText(title, weight: FontWeight.w700),
+        heightSpace3,
+        CustomText.kText(date, align: TextAlign.center),
+        CustomText.kText(time, align: TextAlign.center, size: 13),
+      ],
+    ),
+  );
 }

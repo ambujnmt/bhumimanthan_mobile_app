@@ -101,11 +101,11 @@ class _BrokerSellerDetailsScreenState extends State<BrokerSellerDetailsScreen> {
                     text: 'Get Number',
                     onTap: () => Get.toNamed(
                       AppRoutes.submitUserDetails,
-                      arguments: {
+                      parameters: {
                         'lead_type': 'profile',
                         'source': 'get_number',
-                        'agent_id': _con.data.value!.agent!.id,
-                        'agent_name': _con.data.value!.agent!.name,
+                        'agent_id': _con.data.value!.agent!.id.toString(),
+                        'agent_name': _con.data.value!.agent!.name.toString(),
                       },
                     ),
                   )

@@ -7,7 +7,9 @@ import '../../broker_seller_details_screen/broker_seller_details_screen_controll
 import '../agent_contact_details_screen.dart';
 
 class SubmitUserDetailsController extends GetxController {
-  final payload = Get.arguments as Map?;
+  final payload = Get.parameters as Map?;
+
+  final args = Get.arguments as Function(String otpToken)?;
 
   final user = UserController.user.value;
 
@@ -48,7 +50,11 @@ class SubmitUserDetailsController extends GetxController {
     );
     await AppLoader.close();
     if (otpToken == null) return;
-    _getAgentNumber(otpToken);
+    if (args == null) {
+      _getAgentNumber(otpToken);
+      return;
+    }
+    args?.call(otpToken);
   }
 
   Future<void> _getAgentNumber(String otpToken) async {

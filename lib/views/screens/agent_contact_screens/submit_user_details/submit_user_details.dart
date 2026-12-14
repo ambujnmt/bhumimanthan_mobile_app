@@ -28,23 +28,19 @@ class _SubmitUserDetailsState extends State<SubmitUserDetails> {
                 padding: EdgeInsets.all(AppDimentions.defaultScreenPadding),
                 children: [
                   Text(
-                    'Interested in this property?',
+                    'Submit your details.',
                     style: theme.textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w800,
                     ),
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Share your details get agent/seller contact details.',
+                    'Share your details to get agent/seller contact details.',
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: 22),
-
-                  // Compact property preview
-                  // _buildPropertyCard(theme),
-                  const SizedBox(height: 28),
 
                   Obx(
                     () => _con.otp.value != null

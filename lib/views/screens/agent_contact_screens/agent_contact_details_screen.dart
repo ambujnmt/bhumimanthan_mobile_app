@@ -30,6 +30,14 @@ class AgentContactDetailsScreen extends StatelessWidget {
                 ? () => makePhoneCall(agent.phone)
                 : null,
           ),
+          heightSpace20,
+          CustomButton(
+            text: 'Go Back',
+            color: transparent,
+            textColor: black,
+            border: Border.all(color: AppColors.secondary, width: 1.5),
+            onTap: Get.back,
+          ),
         ],
       ),
     );
