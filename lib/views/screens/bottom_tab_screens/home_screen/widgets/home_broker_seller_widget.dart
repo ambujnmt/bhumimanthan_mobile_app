@@ -74,11 +74,21 @@ class HomeBrokerSellerSlider extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 5),
-                  Text(
-                    item.cities.first,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.location_on_outlined,
+                        size: 14,
+                        color: grey.shade600,
+                      ),
+                      Text(
+                        item.cities.first,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 12, color: grey.shade600),
+                      ),
+                    ],
                   ),
                   const Spacer(),
                   Row(
@@ -100,7 +110,6 @@ class HomeBrokerSellerSlider extends StatelessWidget {
                     text: 'View Details',
                     height: 32,
                     textSize: 15,
-                    color: AppColors.secondary,
                     onTap: () => Get.toNamed(
                       AppRoutes.brokerSellerDetailsScreen,
                       arguments: {'id': item.key},
