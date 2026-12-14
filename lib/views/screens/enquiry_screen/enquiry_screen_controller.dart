@@ -1,12 +1,11 @@
 import 'package:bhumi_manthan/controllers/auth_controller.dart';
-import 'package:bhumi_manthan/models/propertiy_details_model.dart';
 
 import '../../../utils/app_imports.dart';
 
 class PropertyEnquiryScreenController extends GetxController {
   final user = UserController.user.value;
 
-  late final PropertyDetailsModel property;
+  final payload = Get.arguments as Map?;
 
   final otp = Rxn<String>();
 
@@ -46,20 +45,34 @@ class PropertyEnquiryScreenController extends GetxController {
     AppLoader.show();
 
     final res = await ApiServices().post(
-      '/enquiry',
+      '/leads',
       payload: {
-        "property": property.slug,
+        if (payload != null) ...payload ?? {},
         "name": nameController.text,
-        "phone": phoneController.text,
         "email": emailController.text,
-        'subscribe': consent.value,
-        'phone_verification_token': otpToken,
+        "phone": phoneController.text,
+        "phone_verification_token": otpToken,
+        // "message": "I am interested in this property. Please call me.",
+        //     'subscribe': consent.value,
       },
       showErrorToast: true,
     );
+
+    // final res = await ApiServices().post(
+    //   '/enquiry',
+    //   payload: {
+    //     "property": property.slug,
+    //     "name": nameController.text,
+    //     "phone": phoneController.text,
+    //     "email": emailController.text,
+    //     'subscribe': consent.value,
+    //     'phone_verification_token': otpToken,
+    //   },
+    //   showErrorToast: true,
+    // );
     AppLoader.close();
     if (!res.success) return;
-    Get.offNamed(AppRoutes.enquirySuccessScreen, arguments: {'data': property});
+    Get.offNamed(AppRoutes.enquirySuccessScreen);
   }
 
   bool _validateForm() {
@@ -102,8 +115,6 @@ class PropertyEnquiryScreenController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    final args = Get.arguments as Map<String, dynamic>;
-    property = args['data'] as PropertyDetailsModel;
     nameController.text = user?.name ?? '';
     emailController.text = user?.email ?? '';
     phoneController.text = user?.phone ?? '';
@@ -116,13 +127,6 @@ class EnquirySuccessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
-    final property = Get.arguments['data'] as PropertyDetailsModel;
-
-    final propertyTitle = property.title;
-    final propertyImage = property.mainImage;
-    final propertyLocation = property.location;
-    final propertyPrice = formatPrice(property.price);
 
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
@@ -182,78 +186,6 @@ class EnquirySuccessScreen extends StatelessWidget {
                     style: theme.textTheme.bodyLarge?.copyWith(
                       height: 1.6,
                       color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-
-                  const SizedBox(height: 30),
-
-                  // Property summary
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.surfaceContainerLow,
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(
-                        color: theme.colorScheme.outlineVariant,
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: SizedBox(
-                            width: 92,
-                            height: 92,
-                            child: AppNetworkImage(
-                              imgUrl: propertyImage,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'ENQUIRY FOR',
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  letterSpacing: 1.1,
-                                  fontWeight: FontWeight.w700,
-                                  color: theme.colorScheme.primary,
-                                ),
-                              ),
-                              const SizedBox(height: 7),
-                              Text(
-                                propertyTitle,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                propertyLocation,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
-                                ),
-                              ),
-                              const SizedBox(height: 7),
-                              Text(
-                                propertyPrice,
-                                style: theme.textTheme.titleSmall?.copyWith(
-                                  color: theme.colorScheme.primary,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
                     ),
                   ),
 

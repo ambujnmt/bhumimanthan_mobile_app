@@ -99,7 +99,12 @@ class _PrjctdsPanelWidgetState extends State<PrjctdsPanelWidget> {
           text: 'Enquiry',
           onTap: () => Get.toNamed(
             AppRoutes.propertyEnquiryScreen,
-            arguments: {'data': _con.data.value},
+            arguments: {
+              "lead_type": "project",
+              "source": "project_detail",
+              "project_id": project.id,
+              "message": "Please share the price list and brochure.",
+            },
           ),
         ),
         const SizedBox(height: 20),

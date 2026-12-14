@@ -255,7 +255,13 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                                     text: 'Enquiry',
                                     onTap: () => Get.toNamed(
                                       AppRoutes.propertyEnquiryScreen,
-                                      arguments: {'data': _con.data.value},
+                                      arguments: {
+                                        "lead_type": "property",
+                                        "source": "property_detail",
+                                        "property_id": _con.data.value!.id,
+                                        "message":
+                                            "I am interested in this property. Please call me.",
+                                      },
                                     ),
                                   ),
                                 ),
