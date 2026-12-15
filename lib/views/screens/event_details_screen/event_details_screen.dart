@@ -2,6 +2,8 @@ import 'package:bhumi_manthan/models/events_model.dart';
 import 'package:bhumi_manthan/views/screens/event_details_screen/event_details_screen_controller.dart';
 
 import '../../../utils/app_imports.dart';
+import 'get_organizer_number_screen/get_organizer_number_screen.dart';
+import 'widgets/organizer_card_widget.dart';
 
 class EventDetailsScreen extends StatefulWidget {
   const EventDetailsScreen({super.key});
@@ -33,7 +35,9 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
 class _EventDetailsContent extends StatelessWidget {
   final EventsModel event;
 
-  const _EventDetailsContent({required this.event});
+  _EventDetailsContent({required this.event});
+
+  final _con = Get.find<EventDetailsScreenController>();
 
   @override
   Widget build(BuildContext context) {
@@ -107,17 +111,17 @@ class _EventDetailsContent extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 20),
-                CustomButton(
-                  text: 'Get Number',
-                  onTap: () => Get.toNamed(
-                    AppRoutes.submitUserDetails,
-                    parameters: {
-                      'lead_type': 'property_get_number',
-                      // 'source': 'property_detail',
-                      // 'property_id': con.data.value!.id,
-                    },
-                    // parameters: {'api': ''},
-                  ),
+                Obx(
+                  () => _con.eventOrganizer.value == null
+                      ? CustomButton(
+                          text: 'Get Number',
+                          onTap: () => Get.to(
+                            () => GetOrganizerNumberScreen(
+                              eventId: event.id.toString(),
+                            ),
+                          ),
+                        )
+                      : OrganizerCard(data: _con.eventOrganizer.value!),
                 ),
                 const SizedBox(height: 20),
                 if (event.description != null &&

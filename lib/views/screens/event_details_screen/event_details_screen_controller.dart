@@ -1,12 +1,16 @@
 import 'package:bhumi_manthan/models/events_model.dart';
+import 'package:bhumi_manthan/models/organizer_contact_model.dart';
 
 import '../../../utils/app_imports.dart';
 
 class EventDetailsScreenController extends GetxController {
   final event = Rxn<EventsModel>();
+
   final isLoading = false.obs;
 
   int? eventId;
+
+  final eventOrganizer = Rxn<EventOrganizerModel>();
 
   @override
   void onInit() {
