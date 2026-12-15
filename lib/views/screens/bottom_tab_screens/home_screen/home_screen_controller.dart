@@ -5,6 +5,7 @@ import 'package:bhumi_manthan/models/city_model.dart';
 import 'package:bhumi_manthan/models/featured_property_model.dart';
 import 'package:bhumi_manthan/models/home_banner.dart';
 import 'package:bhumi_manthan/models/project_model.dart';
+import 'package:bhumi_manthan/models/yt_video_model.dart';
 import 'package:bhumi_manthan/utils/app_imports.dart';
 
 class HomeScreenController extends GetxController {
@@ -19,6 +20,7 @@ class HomeScreenController extends GetxController {
   final banners = <HomeBanner>[].obs;
   final blogs = <BlogModel>[].obs;
   final agents = <AgentModel>[].obs;
+  final videos = <VideoModel>[].obs;
 
   Future<void> _getBanners() async {
     final res = await _api.get('/banners');
@@ -98,6 +100,19 @@ class HomeScreenController extends GetxController {
     );
   }
 
+  Future<void> _getYtVideos() async {
+    final res = await _api.get(
+      '/youtuber-videos',
+      queries: {'limit': '15'},
+      skipLocation: true,
+    );
+    if (!res.success) return;
+    videos.value = JsonParser.parseList<VideoModel>(
+      res.data['data']['videos'],
+      (json) => VideoModel.fromJson(json),
+    );
+  }
+
   Future<void> refreshData() async {
     isLoading(true);
     await Future.wait([
@@ -109,6 +124,7 @@ class HomeScreenController extends GetxController {
       _getLuxury(),
       _getBlogs(),
       _getTopAgents(),
+      _getYtVideos(),
     ]);
     isLoading(false);
   }

@@ -8,6 +8,7 @@ import 'package:bhumi_manthan/views/screens/bottom_tab_screens/home_screen/widge
 import 'package:bhumi_manthan/views/screens/bottom_tab_screens/home_screen/widgets/popular_cities_widget.dart';
 import 'package:bhumi_manthan/views/screens/bottom_tab_screens/home_screen/widgets/premium_projects.dart';
 import 'widgets/home_broker_seller_widget.dart';
+import 'widgets/video_section.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -148,6 +149,8 @@ class _HomeScreenState extends State<HomeScreen>
                           BlogsWidget(),
                           heightSpace20,
                           HomeBrokerSellerSlider(),
+                          heightSpace20,
+                          VideoSection(videos: _con.videos),
                           heightSpace100,
                         ],
                       ),
