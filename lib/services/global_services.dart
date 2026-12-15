@@ -65,6 +65,15 @@ String formatDate(DateTime dateTime) {
   return DateFormat('MMM dd, yyyy').format(dateTime);
 }
 
+String getTimeFromDateTime(String dateTime) {
+  try {
+    final date = DateTime.parse(dateTime);
+    return DateFormat('hh:mm a').format(date);
+  } catch (e) {
+    return '';
+  }
+}
+
 String formatDateTime(String? value) {
   if (value == null) {
     return '';

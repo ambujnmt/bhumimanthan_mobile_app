@@ -113,32 +113,28 @@ Widget _eventCard(BuildContext context, EventsModel event) {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                CustomText.kText(
                   event.title ?? '',
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  size: 17,
+                  weight: FontWeight.w700,
+                  lines: 2,
                 ),
                 const SizedBox(height: 7),
 
-                Text(
+                CustomText.kText(
                   event.description ?? '',
-                  style: TextStyle(
-                    fontSize: 13,
-                    height: 1.4,
-                    color: Colors.grey.shade600,
-                  ),
+                  size: 13,
+                  color: Colors.grey.shade600,
                 ),
 
-                const SizedBox(height: 16),
+                const SizedBox(height: 10),
 
+                _eventInfo(Icons.location_on_outlined, event.location ?? ''),
+                const SizedBox(height: 9),
                 _eventInfo(
                   Icons.calendar_month_outlined,
-                  '${formatDateTime(event.eventDate)}\nto\n${formatDateTime(event.endDate)}',
+                  '${formatDate(DateTime.parse(event.eventDate!))} - ${formatDate(DateTime.parse(event.endDate!))}',
                 ),
-                const SizedBox(height: 9),
-                _eventInfo(Icons.location_on_outlined, event.location ?? ''),
               ],
             ),
           ),
@@ -152,9 +148,16 @@ Widget _eventInfo(IconData icon, String value) {
   return Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Icon(icon, size: 17, color: Colors.grey.shade600),
+      Icon(icon, size: 18, color: Colors.grey.shade600),
       const SizedBox(width: 9),
-      Expanded(child: Text(value, style: const TextStyle(fontSize: 13))),
+      Expanded(
+        child: CustomText.kText(
+          value,
+          size: 13,
+          weight: FontWeight.w600,
+          color: Colors.grey.shade600,
+        ),
+      ),
     ],
   );
 }
