@@ -3,6 +3,7 @@ import 'package:bhumi_manthan/views/screens/bottom_tab_screens/home_screen/home_
 import 'package:bhumi_manthan/views/screens/bottom_tab_screens/home_screen/widgets/blogs_widget.dart';
 import 'package:bhumi_manthan/views/screens/bottom_tab_screens/home_screen/widgets/featured_properties.dart';
 import 'package:bhumi_manthan/views/screens/bottom_tab_screens/home_screen/widgets/home_banner_widget.dart';
+import 'package:bhumi_manthan/views/screens/bottom_tab_screens/home_screen/widgets/location_city_widget.dart';
 import 'package:bhumi_manthan/views/screens/bottom_tab_screens/home_screen/widgets/luxury_perperties.dart';
 import 'package:bhumi_manthan/views/screens/bottom_tab_screens/home_screen/widgets/popular_cities_widget.dart';
 import 'package:bhumi_manthan/views/screens/bottom_tab_screens/home_screen/widgets/premium_projects.dart';
@@ -40,57 +41,7 @@ class _HomeScreenState extends State<HomeScreen>
                 children: [
                   Image.asset(Images.appLogo, width: 155),
                   widthSpace5,
-                  Expanded(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Obx(
-                          () => _con.location.value == null
-                              ? SizedBox.shrink()
-                              : AppContainer(
-                                  height: 35,
-                                  borderRadius: AppDimentions.boxRadiusS,
-                                  color: fromHex('fef5ed'),
-                                  padding: EdgeInsets.all(
-                                    AppDimentions.screenPaddingXS,
-                                  ),
-                                  child: IntrinsicWidth(
-                                    child: Row(
-                                      children: [
-                                        Image.asset(
-                                          Images.mapPinIcon,
-                                          height: 14,
-                                          width: 14,
-                                          color: AppColors.primary,
-                                        ),
-                                        widthSpace5,
-                                        Expanded(
-                                          child: CustomText.kText(
-                                            _con.location.value!.city,
-                                            size: 12,
-                                            lines: 1,
-                                            weight: FontWeight.w700,
-                                            align: TextAlign.center,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                        ),
-                        // widthSpace10,
-                        // AppContainer(
-                        //   width: 37,
-                        //   height: 37,
-                        //   shape: BoxShape.circle,
-                        //   padding: EdgeInsets.all(
-                        //     AppDimentions.screenPaddingXS,
-                        //   ),
-                        //   child: Image.asset(Images.alertIcon),
-                        // ),
-                      ],
-                    ),
-                  ),
+                  LocationCityWidget(),
                 ],
               ),
             ),
@@ -207,17 +158,4 @@ class _HomeScreenState extends State<HomeScreen>
       ),
     );
   }
-}
-
-final categories = <CateModel>[
-  CateModel(title: 'Flat', icon: Images.flatIcon),
-  CateModel(title: 'Villa', icon: Images.villaIcon),
-  CateModel(title: 'Rent', icon: Images.rentIcon),
-  CateModel(title: 'Buy', icon: Images.houseIcon),
-];
-
-class CateModel {
-  final String title;
-  final String icon;
-  CateModel({required this.title, required this.icon});
 }

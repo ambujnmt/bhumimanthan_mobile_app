@@ -31,7 +31,7 @@ class MainScreenController extends GetxController {
   final List<Map<String, String>> tabs = [
     {'title': 'Home', 'icon': Images.homeIcon},
     {'title': 'Search', 'icon': Images.searchIcon},
-    {'title': 'Favorites', 'icon': Images.heartIcon},
+    {'title': 'Favorites', 'icon': Images.bookmarkIcon},
     {'title': 'Events', 'icon': Images.calendarIcon},
     {'title': 'Compare', 'icon': Images.compareIcon},
     {'title': 'Menu', 'icon': Images.menuIcon},

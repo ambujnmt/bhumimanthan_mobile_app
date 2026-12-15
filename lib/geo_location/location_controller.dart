@@ -16,10 +16,7 @@ class LocationController {
   }
 
   static Future<bool> getCityFromIp() async {
-    final res = await _api.get(
-      '/location/detect',
-      // uri: Uri.parse('https://free.freeipapi.com/api/json/'),
-    );
+    final res = await _api.get('/location/detect');
     if (!res.success) return false;
 
     final ipd = JsonParser.tryParse(

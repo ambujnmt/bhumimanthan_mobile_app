@@ -30,4 +30,6 @@ class Images {
   static const compareIcon = 'assets/icons/compare-icon.png';
   static const heartFilled = 'assets/icons/heart-filled.png';
   static const calendarIcon = 'assets/icons/calendar.png';
+  static const bookmarkIcon = 'assets/icons/bookmark.png';
+  static const bookmarkIconFilled = 'assets/icons/bookmark-filled.png';
 }

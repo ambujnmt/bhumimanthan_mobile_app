@@ -57,19 +57,14 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                   CustomCircleIconButton(
                     onTap: () => _con.toggleFav(),
                     icon: Obx(
-                      () => _con.addedToFav.value
-                          ? Image.asset(
-                              Images.heartFilled,
-                              height: 22,
-                              width: 22,
-                              color: red,
-                            )
-                          : Image.asset(
-                              Images.heartIcon,
-                              height: 22,
-                              width: 22,
-                              color: black,
-                            ),
+                      () => Image.asset(
+                        _con.addedToFav.value
+                            ? Images.bookmarkIconFilled
+                            : Images.bookmarkIcon,
+                        height: 22,
+                        width: 22,
+                        color: black,
+                      ),
                     ),
                   ),
                   widthSpace12,

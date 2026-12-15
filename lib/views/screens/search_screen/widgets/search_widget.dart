@@ -1,3 +1,6 @@
+import 'package:bhumi_manthan/geo_location/location_helper.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+
 import '../../../../utils/app_imports.dart';
 import '../search_screen_controller.dart';
 
@@ -51,6 +54,34 @@ class _SearchWidgetState extends State<SearchWidget> {
                         ),
                       ),
                     ),
+                    suffixIcon: IntrinsicWidth(
+                      child: Center(
+                        child: IconButton(
+                          visualDensity: VisualDensity.compact,
+                          onPressed: () async {
+                            final l = await LocationHelper.getCurrentLocation();
+                            if (l != null) {
+                              final city =
+                                  await LocationHelper.getCityFromLatLng(
+                                    LatLng(l.latitude, l.longitude),
+                                  );
+
+                              await LocationController.setLocation(
+                                SavedLocation(
+                                  lat: l.latitude.toString(),
+                                  lng: l.longitude.toString(),
+                                  city: city,
+                                ),
+                              );
+                            }
+                          },
+                          icon: Icon(
+                            Icons.my_location,
+                            color: AppColors.secondary,
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -80,7 +111,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                                       return InkWell(
                                         onTap: () => _con.removeTag(tag),
                                         child: AppContainer(
-                                          color: fromHex('ffe8d1'),
+                                          color: AppColors.primary,
                                           borderColor: transparent,
                                           borderRadius:
                                               AppDimentions.boxRadiusXXS,
@@ -96,13 +127,13 @@ class _SearchWidgetState extends State<SearchWidget> {
                                                 CustomText.kText(
                                                   tag.title,
                                                   size: 13,
-                                                  color: grey[700],
+                                                  color: white,
                                                 ),
                                                 widthSpace6,
                                                 Icon(
                                                   Icons.close,
                                                   size: 15,
-                                                  color: AppColors.subtitle,
+                                                  color: white,
                                                 ),
                                               ],
                                             ),
@@ -236,20 +267,19 @@ class _SearchWidgetState extends State<SearchWidget> {
                                             ),
                                           ),
                                           child: AppContainer(
-                                            padding: EdgeInsets.symmetric(
-                                              horizontal:
-                                                  AppDimentions.screenPaddingXS,
-                                              vertical: AppDimentions
-                                                  .screenPaddingXXS,
+                                            borderRadius:
+                                                AppDimentions.boxRadiusXXS,
+                                            padding: EdgeInsets.all(
+                                              AppDimentions.screenPaddingXS,
                                             ),
                                             child: IntrinsicWidth(
                                               child: Row(
                                                 children: [
-                                                  Icon(Icons.add, size: 14),
-                                                  widthSpace2,
+                                                  Icon(Icons.add, size: 17),
+                                                  widthSpace4,
                                                   CustomText.kText(
                                                     name,
-                                                    size: 13,
+                                                    size: 14,
                                                   ),
                                                 ],
                                               ),
@@ -286,18 +316,17 @@ class _SearchWidgetState extends State<SearchWidget> {
                                         SearchTag(title: city, type: 'city'),
                                       ),
                                       child: AppContainer(
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal:
-                                              AppDimentions.screenPaddingXS,
-                                          vertical:
-                                              AppDimentions.screenPaddingXXS,
+                                        borderRadius:
+                                            AppDimentions.boxRadiusXXS,
+                                        padding: EdgeInsets.all(
+                                          AppDimentions.screenPaddingXS,
                                         ),
                                         child: IntrinsicWidth(
                                           child: Row(
                                             children: [
-                                              Icon(Icons.add, size: 14),
-                                              widthSpace2,
-                                              CustomText.kText(city, size: 13),
+                                              Icon(Icons.add, size: 17),
+                                              widthSpace4,
+                                              CustomText.kText(city, size: 14),
                                             ],
                                           ),
                                         ),
@@ -314,42 +343,9 @@ class _SearchWidgetState extends State<SearchWidget> {
             ],
           ),
         ),
-        // Obx(
-        //   () => _con.selectedTags.isEmpty
-        //       ? SizedBox.shrink()
-        //       : Padding(
-        //           padding: EdgeInsets.all(AppDimentions.defaultScreenPadding),
-        //           child: Row(
-        //             children: [
-        //               Expanded(
-        //                 child: CustomButton(
-        //                   text: 'Clear All',
-        //                   color: transparent,
-        //                   border: Border.all(
-        //                     color: AppColors.secondary,
-        //                     width: 1.5,
-        //                   ),
-        //                   textColor: AppColors.secondary,
-        //                   onTap: () => _con.selectedTags.clear(),
-        //                 ),
-        //               ),
-        //               widthSpace10,
-        //               Expanded(
-        //                 child: CustomButton(
-        //                   text: 'Next',
-        //                   onTap: () => _con.showFilters(true),
-        //                 ),
-        //               ),
-        //             ],
-        //           ),
-        //         ),
-        // ),
       ],
     );
   }
 }
 
-// final _inputBorder = UnderlineInputBorder(
-//   borderSide: BorderSide(color: grey[200]!, width: 1.2),
-// );
 final _inputBorder = InputBorder.none;

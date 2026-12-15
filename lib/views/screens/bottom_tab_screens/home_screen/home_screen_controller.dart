@@ -11,8 +11,6 @@ class HomeScreenController extends GetxController {
   final _api = ApiServices();
   final isLoading = true.obs;
 
-  final location = LocationController.currentLocation;
-
   final categories = <CategoryModel>[].obs;
   final featuredItems = <FeaturedProperty>[].obs;
   final projects = <ProjectsModel>[].obs;
@@ -115,22 +113,9 @@ class HomeScreenController extends GetxController {
     isLoading(false);
   }
 
-  Future<void> _ckeckLocation() async {
-    final tc = location.value?.city;
-
-    final success = await LocationController.getCityFromIp();
-
-    if (!success) return;
-
-    if (location.value == null || location.value?.city != tc) {
-      refreshData();
-    }
-  }
-
   @override
   void onInit() {
     super.onInit();
-    _ckeckLocation();
     refreshData();
   }
 }

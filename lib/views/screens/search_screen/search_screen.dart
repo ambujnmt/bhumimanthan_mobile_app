@@ -45,12 +45,10 @@ class _SearchScreenState extends State<SearchScreen> {
                                         color: isActive
                                             ? AppColors.primary
                                             : white,
-                                        borderRadius: 100,
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: AppDimentions
-                                              .defaultScreenPadding,
-                                          vertical:
-                                              AppDimentions.screenPaddingXS,
+                                        borderRadius:
+                                            AppDimentions.boxRadiusXXS,
+                                        padding: EdgeInsets.all(
+                                          AppDimentions.screenPaddingXS,
                                         ),
                                         child: CustomText.kText(
                                           j.label,
