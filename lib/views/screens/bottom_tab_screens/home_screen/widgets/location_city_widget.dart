@@ -14,6 +14,12 @@ class LocationCityWidget extends StatefulWidget {
 class _LocationCityWidgetState extends State<LocationCityWidget> {
   final location = LocationController.currentLocation;
 
+  Future<void> _askPermission() async {
+    final success = await LocationHelper.requestLocationPermission();
+    if (!success) return;
+    _checkLocation();
+  }
+
   Future<void> _checkLocation() async {
     final tc = location.value?.city;
 
@@ -60,36 +66,40 @@ class _LocationCityWidgetState extends State<LocationCityWidget> {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           Obx(
-            () => location.value == null
-                ? SizedBox.shrink()
-                : AppContainer(
-                    height: 35,
-                    borderRadius: AppDimentions.boxRadiusS,
-                    color: fromHex('fef5ed'),
-                    padding: EdgeInsets.all(AppDimentions.screenPaddingXS),
-                    child: IntrinsicWidth(
-                      child: Row(
-                        children: [
-                          Image.asset(
-                            Images.mapPinIcon,
-                            height: 14,
-                            width: 14,
-                            color: AppColors.primary,
+            () => AppFadeAnimatedSwitcher(
+              child: location.value == null
+                  ? SizedBox.shrink()
+                  : InkWell(
+                      onTap: () => _askPermission(),
+                      child: AppContainer(
+                        height: 35,
+                        borderRadius: AppDimentions.boxRadiusS,
+                        color: fromHex('fef5ed'),
+                        padding: EdgeInsets.all(AppDimentions.screenPaddingXS),
+                        child: IntrinsicWidth(
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.my_location,
+                                size: 16,
+                                color: AppColors.primary,
+                              ),
+                              widthSpace5,
+                              Expanded(
+                                child: CustomText.kText(
+                                  location.value!.city,
+                                  size: 12,
+                                  lines: 1,
+                                  weight: FontWeight.w700,
+                                  align: TextAlign.center,
+                                ),
+                              ),
+                            ],
                           ),
-                          widthSpace5,
-                          Expanded(
-                            child: CustomText.kText(
-                              location.value!.city,
-                              size: 12,
-                              lines: 1,
-                              weight: FontWeight.w700,
-                              align: TextAlign.center,
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
-                  ),
+            ),
           ),
           // widthSpace10,
           // AppContainer(
