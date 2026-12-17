@@ -127,20 +127,22 @@ class VideoPlayerScreen extends StatefulWidget {
 
 class _VideoPlayerScreenState extends State<VideoPlayerScreen>
     with WidgetsBindingObserver {
+  final widgetIns = WidgetsBinding.instance;
+
   late final YoutubePlayerController _controller;
+
   bool _isLandscape = false;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
+    widgetIns.addObserver(this);
     OrientationHelper.unlockRotation();
-
     _controller = YoutubePlayerController.fromVideoId(
       videoId: widget.video.youtubeId!,
       autoPlay: true,
       params: const YoutubePlayerParams(
-        showFullscreenButton: false,
+        // showFullscreenButton: true,
         strictRelatedVideos: true,
         loop: true,
       ),
@@ -150,13 +152,12 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
   /// Rotation hone pe chalta hai
   @override
   void didChangeMetrics() {
-    final view = WidgetsBinding.instance.platformDispatcher.views.first;
+    final view = widgetIns.platformDispatcher.views.first;
     final size = view.physicalSize;
     final landscape = size.width > size.height;
 
     if (landscape == _isLandscape) return;
     _isLandscape = landscape;
-
     if (landscape) {
       OrientationHelper.hideStatusBar();
     } else {
@@ -166,25 +167,35 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen>
 
   @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
+    widgetIns.removeObserver(this);
     _controller.close();
-
     OrientationHelper.showStatusBar();
     OrientationHelper.lockPortrait();
     super.dispose();
   }
 
+  Future<void> _onBackPressed() async {
+    if (_isLandscape) {
+      OrientationHelper.lockPortrait();
+      await waitForMilliSec(300);
+      Get.back();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: black,
-      appBar: CustomAppbar(title: widget.video.youtuberName),
-      body: SafeArea(
-        child: SizedBox.expand(
-          child: YoutubePlayer(
-            controller: _controller,
-            aspectRatio: 16 / 9,
-            backgroundColor: black,
+    return PopScope(
+      onPopInvokedWithResult: (didPop, result) => _onBackPressed(),
+      child: Scaffold(
+        backgroundColor: black,
+        appBar: CustomAppbar(title: widget.video.youtuberName),
+        body: SafeArea(
+          child: SizedBox.expand(
+            child: YoutubePlayer(
+              controller: _controller,
+              aspectRatio: 16 / 9,
+              backgroundColor: black,
+            ),
           ),
         ),
       ),
