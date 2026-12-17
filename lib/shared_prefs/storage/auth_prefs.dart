@@ -10,4 +10,15 @@ class AuthPrefs {
   static Future<void> markIntroAsDone() async {
     await SharedPrefs.setBool(_introKey, true);
   }
+
+  // Without login
+  static final _withoutLoginKey = 'without_loginKey';
+
+  static Future<void> markLoginWithoutLogin() async {
+    await SharedPrefs.setBool(_withoutLoginKey, true);
+  }
+
+  static bool isWithoutLogin() {
+    return SharedPrefs.getBool(_withoutLoginKey) ?? false;
+  }
 }

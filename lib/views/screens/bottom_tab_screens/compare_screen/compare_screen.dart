@@ -66,25 +66,38 @@ class _CompareScreenState extends State<CompareScreen>
     return Scaffold(
       appBar: CustomAppbar(title: 'Compare', showLeading: showLeading),
       body: Obx(
-        () => AppRefreshIndicator(
-          onRefresh: _con.refreshData,
-          child: _con.isLoading.value
-              ? AppLoader.widget()
-              : _con.tabs.isEmpty
-              ? NoDataAvailable()
-              : ListView.separated(
-                  padding: EdgeInsets.all(AppDimentions.defaultScreenPadding),
-                  itemCount: _con.tabs.length,
-                  itemBuilder: (context, index) => ComparedTabCard(
-                    comparedTab: _con.tabs[index],
-                    onCompare: () => Get.toNamed(
-                      AppRoutes.propertiesCompareScreen,
-                      arguments: _con.tabs[index],
-                    ),
-                  ),
-                  separatorBuilder: (context, index) => heightSpace10,
+        () => UserController.user.value == null
+            ? ApiErrorWidget(
+                title: 'Hello, Welcome to Bhumi manthan',
+                message: 'Please login or register to compare properties',
+                buttonText: 'Login/Register',
+                icon: Icons.login_outlined,
+                button: CustomButton(
+                  text: 'Login/Register',
+                  onTap: () => Get.toNamed(AppRoutes.loginScreen),
                 ),
-        ),
+              )
+            : AppRefreshIndicator(
+                onRefresh: _con.refreshData,
+                child: _con.isLoading.value
+                    ? AppLoader.widget()
+                    : _con.tabs.isEmpty
+                    ? NoDataAvailable()
+                    : ListView.separated(
+                        padding: EdgeInsets.all(
+                          AppDimentions.defaultScreenPadding,
+                        ),
+                        itemCount: _con.tabs.length,
+                        itemBuilder: (context, index) => ComparedTabCard(
+                          comparedTab: _con.tabs[index],
+                          onCompare: () => Get.toNamed(
+                            AppRoutes.propertiesCompareScreen,
+                            arguments: _con.tabs[index],
+                          ),
+                        ),
+                        separatorBuilder: (context, index) => heightSpace10,
+                      ),
+              ),
       ),
     );
   }

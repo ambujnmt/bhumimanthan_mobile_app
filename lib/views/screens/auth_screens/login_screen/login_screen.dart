@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:bhumi_manthan/shared_prefs/storage/auth_prefs.dart';
 import 'package:bhumi_manthan/utils/app_imports.dart';
 
 import 'login_screen_controller.dart';
@@ -70,6 +71,35 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
             ],
+          ),
+
+          heightSpace40,
+
+          TextButton.icon(
+            style: ButtonStyle(
+              shape: WidgetStatePropertyAll(
+                RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(
+                    AppDimentions.boxRadiusXS,
+                  ),
+                ),
+              ),
+
+              backgroundColor: WidgetStatePropertyAll(
+                blueAccent.withValues(alpha: .08),
+              ),
+            ),
+            iconAlignment: IconAlignment.end,
+            onPressed: () async {
+              await AuthPrefs.markLoginWithoutLogin();
+              Get.offAllNamed(AppRoutes.mainScreen);
+            },
+            label: CustomText.kText(
+              'Countinue without login',
+              color: blueAccent,
+              weight: FontWeight.bold,
+            ),
+            icon: Icon(Icons.keyboard_arrow_right, color: blueAccent, size: 24),
           ),
           heightSpace40,
           Row(

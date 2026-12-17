@@ -1,7 +1,7 @@
 import 'package:bhumi_manthan/views/screens/property_details_screen/widgets/pds_about_widget.dart';
 import 'package:bhumi_manthan/views/screens/property_details_screen/widgets/pds_amenities.dart';
-import 'package:bhumi_manthan/views/screens/property_details_screen/widgets/pds_bhk_and_type.dart';
-import 'package:bhumi_manthan/views/screens/property_details_screen/widgets/pds_floor_plan.dart';
+// import 'package:bhumi_manthan/views/screens/property_details_screen/widgets/pds_bhk_and_type.dart';
+// import 'package:bhumi_manthan/views/screens/property_details_screen/widgets/pds_floor_plan.dart';
 import 'package:bhumi_manthan/views/screens/property_details_screen/widgets/pds_location_widget.dart';
 import 'package:bhumi_manthan/views/screens/property_details_screen/widgets/pds_property_details.dart';
 import 'package:bhumi_manthan/views/screens/property_details_screen/widgets/pds_seller_widget.dart';
@@ -55,7 +55,9 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                 title: _con.data.value!.title,
                 actions: [
                   CustomCircleIconButton(
-                    onTap: () => _con.toggleFav(),
+                    onTap: () => UserController.user.value == null
+                        ? Get.toNamed(AppRoutes.loginScreen)
+                        : _con.toggleFav(),
                     icon: Obx(
                       () => Image.asset(
                         _con.addedToFav.value
@@ -240,7 +242,10 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                                     border: Border.all(
                                       color: AppColors.secondary,
                                     ),
-                                    onTap: () => _con.toggleCompare(),
+                                    onTap: () =>
+                                        UserController.user.value == null
+                                        ? Get.toNamed(AppRoutes.loginScreen)
+                                        : _con.toggleCompare(),
                                   ),
                                 ),
                                 widthSpace10,
@@ -268,10 +273,10 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                             PdsPropertyDetails(con: _con),
                             heightSpace10,
                             PdsAmenities(),
-                            heightSpace10,
-                            PdsFloorPlan(con: _con),
-                            heightSpace10,
-                            PdsBhkAndType(con: _con),
+                            // heightSpace10,
+                            // PdsFloorPlan(con: _con),
+                            // heightSpace10,
+                            // PdsBhkAndType(con: _con),
                             heightSpace10,
                             PdsLocationWidget(con: _con),
                             // AppContainer(

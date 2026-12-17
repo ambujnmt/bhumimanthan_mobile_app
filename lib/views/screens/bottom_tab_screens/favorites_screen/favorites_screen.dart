@@ -28,26 +28,39 @@ class _FavoritesScreenState extends State<FavoritesScreen>
         showLeading: false,
       ),
       body: Obx(
-        () => AppRefreshIndicator(
-          onRefresh: _con.refreshData,
-          child: _con.isLoading.value
-              ? AppLoader.widget()
-              : _con.items.isEmpty
-              ? NoDataAvailable(
-                  title: 'No Favorites Yet',
-                  message:
-                      'Save properties you love by tapping the heart icon. '
-                      'They will appear here for easy access.',
-                )
-              : ListView.separated(
-                  controller: sc,
-                  padding: EdgeInsets.all(AppDimentions.defaultScreenPadding),
-                  itemCount: _con.items.length,
-                  separatorBuilder: (_, _) => heightSpace10,
-                  itemBuilder: (context, index) =>
-                      _favoriteCard(_con.items[index]),
+        () => UserController.user.value == null
+            ? ApiErrorWidget(
+                title: 'Hello, Welcome to Bhumi manthan',
+                message: 'Please login or register to access your favorites',
+                buttonText: 'Login/Register',
+                icon: Icons.login_outlined,
+                button: CustomButton(
+                  text: 'Login/Register',
+                  onTap: () => Get.toNamed(AppRoutes.loginScreen),
                 ),
-        ),
+              )
+            : AppRefreshIndicator(
+                onRefresh: _con.refreshData,
+                child: _con.isLoading.value
+                    ? AppLoader.widget()
+                    : _con.items.isEmpty
+                    ? NoDataAvailable(
+                        title: 'No Favorites Yet',
+                        message:
+                            'Save properties you love by tapping the heart icon. '
+                            'They will appear here for easy access.',
+                      )
+                    : ListView.separated(
+                        controller: sc,
+                        padding: EdgeInsets.all(
+                          AppDimentions.defaultScreenPadding,
+                        ),
+                        itemCount: _con.items.length,
+                        separatorBuilder: (_, _) => heightSpace10,
+                        itemBuilder: (context, index) =>
+                            _favoriteCard(_con.items[index]),
+                      ),
+              ),
       ),
     );
   }

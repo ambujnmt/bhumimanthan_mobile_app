@@ -1,4 +1,5 @@
 import 'package:bhumi_manthan/helpers/app_dialog.dart';
+import 'package:bhumi_manthan/shared_prefs/storage/auth_prefs.dart';
 import 'package:bhumi_manthan/shared_prefs/storage/user_storage.dart';
 import 'package:bhumi_manthan/utils/app_imports.dart';
 
@@ -12,6 +13,10 @@ class UserController {
     final token = UserStorage.getToken();
     debugPrint('token: $token');
     if (token == null || user.value == null) {
+      if (AuthPrefs.isWithoutLogin()) {
+        Get.offAllNamed(AppRoutes.mainScreen);
+        return;
+      }
       Get.offAllNamed(AppRoutes.loginScreen);
       return;
     }
@@ -43,6 +48,7 @@ class UserController {
     AppLoader.show();
     await waitForMilliSec(500);
     await SharedPrefs.clear();
+    user.value = null;
     AppLoader.close();
     Get.offAllNamed(AppRoutes.loginScreen);
   }

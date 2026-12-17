@@ -82,6 +82,8 @@ class _AllFeaturedPropertiesScreenState
           onRefresh: refreshData,
           child: isLoading.value
               ? AppLoader.widget()
+              : featuredItems.isEmpty
+              ? NoDataAvailable()
               : ListView.separated(
                   controller: sc,
                   padding: EdgeInsets.fromLTRB(

@@ -29,43 +29,43 @@ class _MainScreenState extends State<MainScreen> {
         top: false,
         child: Scaffold(
           key: _con.scaffoldKey,
-          endDrawer: Drawer(
-            backgroundColor: AppColors.backgroundColor,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.zero,
-            ),
-            child: Column(
-              children: [
-                Expanded(
-                  child: ListView(
-                    children: [
-                      ListTile(
-                        title: Text('Logout'),
-                        onTap: () {
-                          Get.back();
-                          UserController.logout();
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Padding(
-                    padding: EdgeInsets.all(AppDimentions.screenPaddingS),
-                    child: TextButton.icon(
-                      onPressed: _con.closeDrawer,
-                      label: CustomText.kText(
-                        'Close',
-                        color: AppColors.subtitle,
-                      ),
-                      icon: Icon(Icons.close, color: AppColors.subtitle),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          // endDrawer: Drawer(
+          //   backgroundColor: AppColors.backgroundColor,
+          //   shape: const RoundedRectangleBorder(
+          //     borderRadius: BorderRadius.zero,
+          //   ),
+          //   child: Column(
+          //     children: [
+          //       Expanded(
+          //         child: ListView(
+          //           children: [
+          //             ListTile(
+          //               title: Text('Logout'),
+          //               onTap: () {
+          //                 Get.back();
+          //                 UserController.logout();
+          //               },
+          //             ),
+          //           ],
+          //         ),
+          //       ),
+          //       Align(
+          //         alignment: Alignment.centerRight,
+          //         child: Padding(
+          //           padding: EdgeInsets.all(AppDimentions.screenPaddingS),
+          //           child: TextButton.icon(
+          //             onPressed: _con.closeDrawer,
+          //             label: CustomText.kText(
+          //               'Close',
+          //               color: AppColors.subtitle,
+          //             ),
+          //             icon: Icon(Icons.close, color: AppColors.subtitle),
+          //           ),
+          //         ),
+          //       ),
+          //     ],
+          //   ),
+          // ),
           body: PageView(
             controller: _con.pageController,
             physics: NeverScrollableScrollPhysics(),

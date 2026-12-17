@@ -117,7 +117,10 @@ class ApiErrorWidget extends StatelessWidget {
   final String? message;
   final double? height;
   final bool isScrollable;
+  final String? buttonText;
   final VoidCallback? onRetry;
+  final IconData? icon;
+  final Widget? button;
 
   const ApiErrorWidget({
     super.key,
@@ -126,6 +129,9 @@ class ApiErrorWidget extends StatelessWidget {
     this.height,
     this.isScrollable = true,
     this.onRetry,
+    this.buttonText,
+    this.icon,
+    this.button,
   });
 
   @override
@@ -152,8 +158,8 @@ class ApiErrorWidget extends StatelessWidget {
                       color: Colors.red.withValues(alpha: .08),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
-                      Icons.cloud_off_rounded,
+                    child: Icon(
+                      icon ?? Icons.cloud_off_rounded,
                       size: 46,
                       color: Colors.redAccent,
                     ),
@@ -178,25 +184,26 @@ class ApiErrorWidget extends StatelessWidget {
                     lines: 3,
                   ),
 
-                  if (onRetry != null) ...[
+                  if (button != null || onRetry != null) ...[
                     const SizedBox(height: 22),
-                    ElevatedButton.icon(
-                      onPressed: onRetry,
-                      icon: const Icon(Icons.refresh_rounded, size: 18),
-                      label: Text('Try Again'.tr),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: primaryColor,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 24,
-                          vertical: 12,
+                    button ??
+                        ElevatedButton.icon(
+                          onPressed: onRetry,
+                          icon: const Icon(Icons.refresh_rounded, size: 18),
+                          label: Text(buttonText ?? 'Try Again'.tr),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: primaryColor,
+                            foregroundColor: Colors.white,
+                            elevation: 0,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 24,
+                              vertical: 12,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
                         ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                    ),
                   ],
                 ],
               ),
