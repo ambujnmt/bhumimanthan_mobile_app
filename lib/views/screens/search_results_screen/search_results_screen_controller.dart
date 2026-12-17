@@ -1,5 +1,8 @@
+import 'package:bhumi_manthan/models/search_options_model.dart';
 import 'package:bhumi_manthan/models/search_property_model.dart';
 import 'package:bhumi_manthan/utils/app_imports.dart';
+import 'package:bhumi_manthan/views/screens/search_screen/search_screen_controller.dart'
+    show SearchStorage;
 
 class SearchResultsScreenController extends GetxController {
   final queries = (Get.arguments as Map<String, String>?) ?? {};
@@ -7,20 +10,43 @@ class SearchResultsScreenController extends GetxController {
   final _api = ApiServices();
 
   final isLoading = true.obs;
+  final hasError = false.obs;
 
   final items = <SearchPropertyModel>[].obs;
 
+  /// "nearest" needs the user location, which ApiServices adds when saved.
+  late final sorts = JsonParser.parseList(
+    SearchStorage.getData()?['data']?['sort'],
+    SearchOption.fromJson,
+  ).where((s) => s.key != 'nearest' || _hasLocation).toList();
+
+  bool get _hasLocation => LocationController.currentLocation.value != null;
+
+  final sort = 'newest'.obs;
+
+  void setSort(String key) {
+    if (key == sort.value) return;
+    sort.value = key;
+    refreshData();
+  }
+
+  /// Changes on every refresh, so late responses of the old list are ignored.
+  int _listId = 0;
+
   Future<bool> _getData() async {
+    final listId = _listId;
     final res = await _api.get(
       '/search/properties',
       queries: {
         ...queries,
         ...{
+          'sort': sort.value,
           'page': (pagination.currentPage + 1).toString(),
           'per_page': pagination.perPage.toString(),
         },
       },
     );
+    if (listId != _listId) return true;
     if (!res.success) return false;
     items.addAll(
       JsonParser.parseList(
@@ -39,8 +65,15 @@ class SearchResultsScreenController extends GetxController {
   }
 
   Future<void> refreshData() async {
+    final listId = ++_listId;
     isLoading(true);
-    await _getData();
+    hasError(false);
+    hasPaginationError(false);
+    items.clear();
+    pagination = PaginationModel();
+    final ok = await _getData();
+    if (listId != _listId) return;
+    hasError(!ok);
     isLoading(false);
   }
 

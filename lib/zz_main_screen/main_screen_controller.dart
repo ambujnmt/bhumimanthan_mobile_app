@@ -16,7 +16,7 @@ class MainScreenController extends GetxController {
     // }
 
     if (i == 1) {
-      Get.toNamed(AppRoutes.searchScreen);
+      Get.toNamed(AppRoutes.propertySearchScreen);
       return;
     }
 

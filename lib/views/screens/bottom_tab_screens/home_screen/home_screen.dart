@@ -68,7 +68,8 @@ class _HomeScreenState extends State<HomeScreen>
                         children: [
                           heightSpace10,
                           InkWell(
-                            onTap: () => Get.toNamed(AppRoutes.searchScreen),
+                            onTap: () =>
+                                Get.toNamed(AppRoutes.propertySearchScreen),
                             child: AppContainer(
                               height: 53,
                               borderColor: grey.shade300,
@@ -84,10 +85,13 @@ class _HomeScreenState extends State<HomeScreen>
                                     width: 20,
                                   ),
                                   widthSpace10,
-                                  CustomText.kText(
-                                    'Search apartments, societies, builders...',
-                                    color: grey.shade500,
-                                    weight: FontWeight.w600,
+                                  Expanded(
+                                    child: CustomText.kText(
+                                      'Search apartments, societies, builders...',
+                                      color: grey.shade500,
+                                      weight: FontWeight.w600,
+                                      lines: 1,
+                                    ),
                                   ),
                                 ],
                               ),

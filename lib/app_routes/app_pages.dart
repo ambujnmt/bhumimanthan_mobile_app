@@ -21,6 +21,7 @@ import 'package:bhumi_manthan/views/screens/privacy_policy/privacy_policy.dart';
 import 'package:bhumi_manthan/views/screens/project_details_screen/project_details_screen.dart';
 import 'package:bhumi_manthan/views/screens/property_compare_screen/properties_compare_screen.dart';
 import 'package:bhumi_manthan/views/screens/enquiry_screen/enquiry_screen.dart';
+import 'package:bhumi_manthan/views/screens/property_search_screen/property_search_screen.dart';
 import 'package:bhumi_manthan/views/screens/search_screen/search_screen.dart';
 import 'package:bhumi_manthan/views/screens/terms_and_conditions/terms_and_conditions.dart';
 import 'package:bhumi_manthan/zz_main_screen/main_screen.dart';
@@ -50,6 +51,10 @@ class AppPages {
     GetPage(name: AppRoutes.imageViewScreen, page: () => ImageViewScreen()),
     GetPage(name: AppRoutes.mainScreen, page: () => const MainScreen()),
     GetPage(name: AppRoutes.searchScreen, page: () => const SearchScreen()),
+    GetPage(
+      name: AppRoutes.propertySearchScreen,
+      page: () => const PropertySearchScreen(),
+    ),
     GetPage(name: AppRoutes.otpInputScreen, page: () => OtpInputScreen()),
     GetPage(
       name: AppRoutes.propertyDetailsScreen,
