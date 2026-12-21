@@ -25,6 +25,9 @@ import 'package:bhumi_manthan/views/customer_app/screens/property_search_screen/
 import 'package:bhumi_manthan/views/customer_app/screens/search_screen/search_screen.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/terms_and_conditions/terms_and_conditions.dart';
 import 'package:bhumi_manthan/views/customer_app/zz_main_screen/main_screen.dart';
+import 'package:bhumi_manthan/views/seller_broker_app/screens/add_event_screen/add_event_screen.dart';
+import 'package:bhumi_manthan/views/seller_broker_app/screens/add_project_screen/add_project_screen.dart';
+import 'package:bhumi_manthan/views/seller_broker_app/screens/add_property_screen/add_property_screen.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/seller_main_screen/seller_main_screen.dart';
 
 import '../utils/app_imports.dart';
@@ -147,6 +150,18 @@ class AppPages {
     GetPage(
       name: SellerRoutes.sellerMainScreen,
       page: () => SellerMainScreen(),
+    ),
+    GetPage(
+      name: SellerRoutes.addPropertyScreen,
+      page: () => const AddPropertyScreen(),
+    ),
+    GetPage(
+      name: SellerRoutes.addProjectScreen,
+      page: () => const AddProjectScreen(),
+    ),
+    GetPage(
+      name: SellerRoutes.addEventScreen,
+      page: () => const AddEventScreen(),
     ),
   ];
 }

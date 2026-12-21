@@ -45,4 +45,7 @@ abstract class AppRoutes {
 //////////////////////////////////////////////
 class SellerRoutes {
   static const sellerMainScreen = '/seller-main-screen';
+  static const addPropertyScreen = '/seller-add-property';
+  static const addProjectScreen = '/seller-add-project';
+  static const addEventScreen = '/seller-add-event';
 }

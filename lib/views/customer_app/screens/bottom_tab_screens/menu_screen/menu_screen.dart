@@ -1,4 +1,5 @@
 import '../../../../../utils/app_imports.dart';
+import '../../../../widgets/social_links.dart';
 import 'menu_screen_controller.dart';
 import 'widgets/without_user.dart';
 
@@ -101,6 +102,7 @@ class _MenuScreenState extends State<MenuScreen>
                     ),
                   ]),
 
+                  const SocialLinks(),
                   const SizedBox(height: 24),
 
                   Center(

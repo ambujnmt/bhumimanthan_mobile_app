@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:html/parser.dart' as html_parser;
 import 'package:html/dom.dart' as dom;
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../utils/app_colors.dart';
 
 class HtmlContent extends StatelessWidget {
   final String data;
@@ -66,7 +69,7 @@ class HtmlContent extends StatelessWidget {
       case 'p':
         return Padding(
           padding: const EdgeInsets.only(bottom: 10),
-          child: Text(node.text.trim()),
+          child: _inlineText(node),
         );
 
       case 'strong':
@@ -100,7 +103,7 @@ class HtmlContent extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text('•  '),
-              Expanded(child: Text(node.text.trim())),
+              Expanded(child: _inlineText(node)),
             ],
           ),
         );
@@ -120,5 +123,41 @@ class HtmlContent extends StatelessWidget {
                 children: children,
               );
     }
+  }
+
+  /// Text of a paragraph or list item, with its bold, italic and link parts.
+  Widget _inlineText(dom.Element element) {
+    if (element.text.trim().isEmpty) return const SizedBox();
+    return Text.rich(
+      TextSpan(children: element.nodes.map(_buildSpan).toList()),
+    );
+  }
+
+  InlineSpan _buildSpan(dom.Node node) {
+    if (node is! dom.Element) return TextSpan(text: node.text);
+
+    final url = node.localName == 'a'
+        ? Uri.tryParse(node.attributes['href'] ?? '')
+        : null;
+    if (url != null && url.hasScheme) {
+      return WidgetSpan(
+        alignment: PlaceholderAlignment.baseline,
+        baseline: TextBaseline.alphabetic,
+        child: GestureDetector(
+          onTap: () => launchUrl(url, mode: LaunchMode.externalApplication),
+          child: Text(node.text, style: TextStyle(color: AppColors.primary)),
+        ),
+      );
+    }
+
+    return TextSpan(
+      text: node.localName == 'br' ? '\n' : null,
+      style: switch (node.localName) {
+        'strong' || 'b' => const TextStyle(fontWeight: FontWeight.bold),
+        'em' || 'i' => const TextStyle(fontStyle: FontStyle.italic),
+        _ => null,
+      },
+      children: node.nodes.map(_buildSpan).toList(),
+    );
   }
 }

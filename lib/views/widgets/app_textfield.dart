@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+
 import '../../utils/app_imports.dart';
 
 class AppTextfield extends StatefulWidget {
@@ -21,6 +23,7 @@ class AppTextfield extends StatefulWidget {
   final Widget? prefixIcon;
   final double? radiusVal;
   final Color? textColor;
+  final List<TextInputFormatter>? inputFormatters;
 
   AppTextfield({
     super.key,
@@ -44,6 +47,7 @@ class AppTextfield extends StatefulWidget {
     this.onTap,
     this.radiusVal,
     this.textColor,
+    this.inputFormatters,
   }) : errorText = errorText ?? ''.obs;
 
   @override
@@ -106,6 +110,7 @@ class _AppTextfieldState extends State<AppTextfield> {
             focusNode: widget.node,
             controller: widget.controller,
             keyboardType: widget.inputType,
+            inputFormatters: widget.inputFormatters,
             readOnly: widget.readOnly,
             textInputAction: widget.inputAction ?? TextInputAction.next,
             obscureText: obscureText.value,
@@ -143,6 +148,7 @@ class _AppTextfieldState extends State<AppTextfield> {
               focusedErrorBorder: _border.copyWith(
                 borderSide: BorderSide(color: red, width: 1.2),
               ),
+              errorMaxLines: 3,
               errorText: widget.errorText!.value.isEmpty
                   ? null
                   : widget.errorText!.value.tr,

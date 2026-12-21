@@ -1,54 +1,44 @@
 import '../../../../utils/app_imports.dart';
-import '../../../widgets/html_content.dart';
+import '../../../widgets/cms_page.dart';
 
-class AboutUs extends StatefulWidget {
+class AboutUs extends StatelessWidget {
   const AboutUs({super.key});
 
-  @override
-  State<AboutUs> createState() => _AboutUsState();
-}
+  // The backend has no About Us page. Its about text and contact details are
+  // part of the website footer settings.
+  String? _contentOf(Map data) {
+    final footer = data['footer'];
+    if (footer is! Map) return null;
 
-class _AboutUsState extends State<AboutUs> {
-  final isLoading = true.obs;
-  final _api = ApiServices();
+    String textOf(dynamic value) =>
+        htmlEscape.convert(value?.toString().trim() ?? '');
 
-  final data = Rxn<Map>();
-
-  Future<void> _getData() async {
-    final res = await _api.get('/terms-and-conditions');
-    if (!res.success) return;
-    data.value = res.data['data'];
-  }
-
-  Future<void> refreshData() async {
-    isLoading(true);
-    await _getData();
-    isLoading(false);
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    refreshData();
+    final about = textOf(footer['about_text']);
+    final contact = footer['contact'];
+    final details = [
+      if (contact is Map)
+        for (final (key, label) in const [
+          ('address', 'Address'),
+          ('phone', 'Phone'),
+          ('email', 'Email'),
+          ('hours', 'Working Hours'),
+        ])
+          if (textOf(contact[key]) case final value when value.isNotEmpty)
+            '<p><strong>$label:</strong> $value</p>',
+    ];
+    return [
+      if (about.isNotEmpty) '<p>$about</p>',
+      if (details.isNotEmpty) '<h2>Contact Us</h2>',
+      ...details,
+    ].join();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppbar(title: 'Terms & Conditions'),
-      body: Obx(
-        () => isLoading.value
-            ? AppLoader.widget()
-            : data.value == null
-            ? AppRefreshIndicator(
-                onRefresh: refreshData,
-                child: ApiErrorWidget(),
-              )
-            : SingleChildScrollView(
-                padding: EdgeInsets.all(AppDimentions.screenPaddingXS),
-                child: HtmlContent(data: data.value!['content']),
-              ),
-      ),
+    return CmsPage(
+      title: 'About Us',
+      endPoint: '/settings/footer',
+      contentOf: _contentOf,
     );
   }
 }

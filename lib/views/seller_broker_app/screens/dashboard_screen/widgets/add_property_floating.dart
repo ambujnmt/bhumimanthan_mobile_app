@@ -11,6 +11,8 @@ class CustomFloating extends StatelessWidget {
     return SizedBox(
       height: 45,
       child: FloatingActionButton.extended(
+        // Several tabs show this button, so a shared hero tag would clash.
+        heroTag: null,
         onPressed: onTap,
         backgroundColor: AppColors.primary,
         icon: Icon(icon ?? Icons.add, color: white),

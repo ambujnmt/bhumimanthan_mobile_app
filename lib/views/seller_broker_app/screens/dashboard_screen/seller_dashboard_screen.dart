@@ -142,7 +142,6 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen>
                   _SectionHeader(
                     title: 'Recent Properties',
                     subtitle: 'Your latest property listings',
-                    actionText: 'View All',
                   ),
                   const SizedBox(height: 12),
 
@@ -160,7 +159,6 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen>
                   _SectionHeader(
                     title: 'Recent Enquiries',
                     subtitle: '${data.enquiryUnread} unread enquiries',
-                    actionText: 'View All',
                   ),
                   const SizedBox(height: 12),
 
@@ -304,7 +302,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen>
                       ),
                     ),
 
-                  const SizedBox(height: 30),
+                  heightSpace100,
                 ],
               ),
 
@@ -314,7 +312,9 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen>
           ),
         );
       }),
-      floatingActionButton: CustomFloating(),
+      floatingActionButton: CustomFloating(
+        onTap: () => Get.toNamed(SellerRoutes.addPropertyScreen),
+      ),
     );
   }
 }
@@ -813,32 +813,6 @@ class _EmptySection extends StatelessWidget {
         message,
         textAlign: TextAlign.center,
         style: TextStyle(color: Colors.grey.shade600),
-      ),
-    );
-  }
-}
-
-class _ErrorView extends StatelessWidget {
-  final String message;
-  final VoidCallback onRetry;
-
-  const _ErrorView({required this.message, required this.onRetry});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.cloud_off_outlined, size: 45),
-            const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: 12),
-            ElevatedButton(onPressed: onRetry, child: const Text('Retry')),
-          ],
-        ),
       ),
     );
   }

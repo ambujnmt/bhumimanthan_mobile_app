@@ -1,6 +1,7 @@
 import 'package:bhumi_manthan/views/widgets/user_profile_card.dart';
 
 import '../../../../utils/app_imports.dart';
+import '../../../widgets/social_links.dart';
 
 class SellerMenuScreen extends StatefulWidget {
   const SellerMenuScreen({super.key});
@@ -83,6 +84,7 @@ class _SellerMenuScreenState extends State<SellerMenuScreen>
             ),
           ]),
 
+          const SocialLinks(),
           const SizedBox(height: 24),
 
           Center(

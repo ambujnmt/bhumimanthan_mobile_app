@@ -1,5 +1,8 @@
+import 'package:bhumi_manthan/helpers/app_dialog.dart';
+
 import '../../../../utils/app_imports.dart';
 import '../../models/seller_project_model.dart';
+import '../dashboard_screen/seller_dashboard_screen_controller.dart';
 
 class MyProjectsScreenController extends GetxController {
   final projects = <SellerProjectModel>[].obs;
@@ -153,6 +156,36 @@ class MyProjectsScreenController extends GetxController {
 
   Future<void> refreshProjects() async {
     await getProjects(refresh: true);
+  }
+
+  void editProject(SellerProjectModel project) {
+    Get.toNamed(SellerRoutes.addProjectScreen, arguments: project.id);
+  }
+
+  Future<void> deleteProject(SellerProjectModel project) async {
+    final isConfirmed = await AppDialog.confirm(
+      title: 'Delete Project',
+      message: 'Are you sure you want to delete "${project.name}"?',
+      confirmText: 'Delete',
+      cancelText: 'Cancel',
+      negativeButtonColor: grey,
+    );
+    if (!isConfirmed) return;
+
+    AppLoader.show(canClose: false);
+    final res = await ApiServices().delete(
+      '/admin/projects/delete/${project.id}',
+      payload: {},
+    );
+    await AppLoader.close();
+    if (!res.success) {
+      AppToast.error(getErrorMessageFromRes(res.data));
+      return;
+    }
+    AppToast.success('Project deleted successfully.');
+    // The user may have left this tab while waiting.
+    if (!isClosed) refreshProjects();
+    findController<SellerDashboardController>()?.getDashboard();
   }
 
   @override

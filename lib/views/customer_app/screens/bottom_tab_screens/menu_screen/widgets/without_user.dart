@@ -1,4 +1,5 @@
 import '../../../../../../utils/app_imports.dart';
+import '../../../../../widgets/social_links.dart';
 import '../menu_screen.dart';
 
 class WithoutUser extends StatelessWidget {
@@ -47,6 +48,7 @@ class WithoutUser extends StatelessWidget {
           ),
         ]),
 
+        const SocialLinks(),
         const SizedBox(height: 24),
 
         Center(
