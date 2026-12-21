@@ -69,6 +69,6 @@ class UserController {
   }
 
   static bool isSeller() {
-    return ['seller', 'broker'].contains(user.value?.role);
+    return ['super_admin', 'seller', 'broker'].contains(user.value?.role);
   }
 }

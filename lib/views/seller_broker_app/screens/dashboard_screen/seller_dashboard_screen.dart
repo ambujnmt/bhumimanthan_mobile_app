@@ -2,6 +2,7 @@ import 'package:bhumi_manthan/views/seller_broker_app/screens/dashboard_screen/s
 
 import '../../../../utils/app_imports.dart';
 import '../../models/dashboard_model.dart';
+import 'widgets/add_property_floating.dart';
 
 class SellerDashboardScreen extends StatefulWidget {
   const SellerDashboardScreen({super.key});
@@ -313,15 +314,7 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen>
           ),
         );
       }),
-      floatingActionButton: SizedBox(
-        height: 45,
-        child: FloatingActionButton.extended(
-          onPressed: () {},
-          backgroundColor: AppColors.primary,
-          icon: Icon(Icons.add, color: white),
-          label: CustomText.kText('Add Property', color: white, size: 16),
-        ),
-      ),
+      floatingActionButton: CustomFloating(),
     );
   }
 }
