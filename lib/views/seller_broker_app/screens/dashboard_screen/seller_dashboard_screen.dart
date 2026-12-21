@@ -149,16 +149,17 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen>
                   if (data.recentProperties.isEmpty)
                     const _EmptySection(message: 'No properties found.')
                   else
-                    ...data.recentProperties.map(
-                      (property) =>
-                          _RecentPropertyCard(
-                        property: property,
-                        onTap: () =>
-                            SellerListing.property.openDetails(property.id),
-                      ),
-                    ),
+                    ...data.recentProperties
+                        .take(3)
+                        .map(
+                          (property) => _RecentPropertyCard(
+                            property: property,
+                            onTap: () =>
+                                SellerListing.property.openDetails(property.id),
+                          ),
+                        ),
 
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 14),
 
                   // Recent enquiries
                   _SectionHeader(
@@ -172,25 +173,28 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen>
                   else
                     ...data.recentEnquiries.map(
                       (enquiry) => AppContainer(
-                        margin: const EdgeInsets.only(bottom: 12),
-                        padding: const EdgeInsets.all(12),
+                        margin: const EdgeInsets.only(bottom: 10),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
                               children: [
-                                CircleAvatar(
-                                  radius: 22,
-                                  backgroundColor: AppColors.primary.withValues(
+                                AppContainer(
+                                  height: 45,
+                                  width: 45,
+                                  color: AppColors.primary.withValues(
                                     alpha: 0.10,
                                   ),
-                                  child: Text(
-                                    enquiry.name.isNotEmpty
-                                        ? enquiry.name[0].toUpperCase()
-                                        : '?',
-                                    style: TextStyle(
-                                      color: AppColors.primary,
-                                      fontWeight: FontWeight.bold,
+                                  padding: EdgeInsets.zero,
+                                  child: Center(
+                                    child: Text(
+                                      enquiry.name.isNotEmpty
+                                          ? enquiry.name[0].toUpperCase()
+                                          : '?',
+                                      style: TextStyle(
+                                        color: AppColors.primary,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -627,95 +631,73 @@ class _RecentPropertyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppContainer(
+      margin: EdgeInsets.only(bottom: 8),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(14),
-        child: Padding(
-          padding: const EdgeInsets.all(10),
-          child: Row(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: property.mainImage.isEmpty
-                    ? Container(
-                        width: 90,
-                        height: 90,
-                        color: Colors.grey.shade200,
-                        child: const Icon(Icons.home_outlined),
-                      )
-                    : Image.network(
-                        property.mainImage,
-                        width: 90,
-                        height: 90,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) => Container(
-                          width: 90,
-                          height: 90,
-                          color: Colors.grey.shade200,
-                          child: const Icon(Icons.broken_image_outlined),
-                        ),
-                      ),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(AppDimentions.boxRadiusXXS),
+              child: AppNetworkImage(
+                imgUrl: property.mainImage,
+                width: 90,
+                height: 90,
+                fit: BoxFit.cover,
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      property.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14,
-                      ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomText.kText(
+                    property.title,
+                    lines: 1,
+                    weight: FontWeight.bold,
+                    size: 14,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${property.propertyType} • ${property.listingType}',
+                    style: TextStyle(color: Colors.grey.shade600, fontSize: 11),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    '₹${_formatPrice(property.price)}',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary,
                     ),
-                    const SizedBox(height: 5),
-                    Text(
-                      '${property.propertyType} • ${property.listingType}',
-                      style: TextStyle(
+                  ),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.location_on_outlined,
+                        size: 13,
                         color: Colors.grey.shade600,
-                        fontSize: 11,
                       ),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      '₹${_formatPrice(property.price)}',
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xff4F46E5),
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.location_on_outlined,
-                          size: 13,
-                          color: Colors.grey.shade600,
-                        ),
-                        const SizedBox(width: 3),
-                        Expanded(
-                          child: Text(
-                            '${property.location}, ${property.city}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: Colors.grey.shade600,
-                            ),
+                      const SizedBox(width: 3),
+                      Expanded(
+                        child: Text(
+                          '${property.location}, ${property.city}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: Colors.grey.shade600,
                           ),
                         ),
-                        const SizedBox(width: 5),
-                        _StatusChip(isActive: property.isActive),
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
+                      const SizedBox(width: 5),
+                      _StatusChip(isActive: property.isActive),
+                    ],
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

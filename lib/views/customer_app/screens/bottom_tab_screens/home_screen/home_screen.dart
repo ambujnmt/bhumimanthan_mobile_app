@@ -20,6 +20,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen>
     with AutomaticKeepAliveClientMixin {
   final _con = Get.put(HomeScreenController());
+
   final sc = ScrollController();
   @override
   bool get wantKeepAlive => true;
