@@ -3,6 +3,7 @@ import 'package:bhumi_manthan/views/seller_broker_app/screens/dashboard_screen/w
 import 'package:intl/intl.dart';
 
 import '../../../../utils/app_imports.dart';
+import '../../helpers/seller_listing.dart';
 import '../../widgets/seller_listing_card.dart';
 import 'my_events_screen_controller.dart';
 
@@ -13,7 +14,11 @@ class MyEventsScreen extends StatefulWidget {
   State<MyEventsScreen> createState() => _MyEventsScreenState();
 }
 
-class _MyEventsScreenState extends State<MyEventsScreen> {
+class _MyEventsScreenState extends State<MyEventsScreen>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
   late final MyEventsScreenController controller;
 
   @override
@@ -24,6 +29,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return Scaffold(
       appBar: CustomAppbar(
         title: 'My Events',
@@ -96,8 +102,9 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
       footer: '${_eventDateStatus(event)} • $organizer',
       approvalStatus: event.approvalStatus,
       note: event.approvalNote,
-      onEdit: () => controller.editEvent(event),
-      onDelete: () => controller.deleteEvent(event),
+      onTap: () => SellerListing.event.openDetails(event.id),
+      onEdit: () => SellerListing.event.openEdit(event.id),
+      onDelete: () => SellerListing.event.delete(event.id, event.title),
     );
   }
 

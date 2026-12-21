@@ -3,6 +3,7 @@ import 'package:bhumi_manthan/views/seller_broker_app/screens/dashboard_screen/w
 
 import '../../../../utils/app_imports.dart';
 import '../../helpers/form_helper.dart';
+import '../../helpers/seller_listing.dart';
 import '../../widgets/seller_listing_card.dart';
 import 'my_projects_screen_controller.dart';
 
@@ -13,8 +14,12 @@ class MyProjectsScreen extends StatefulWidget {
   State<MyProjectsScreen> createState() => _MyProjectsScreenState();
 }
 
-class _MyProjectsScreenState extends State<MyProjectsScreen> {
+class _MyProjectsScreenState extends State<MyProjectsScreen>
+    with AutomaticKeepAliveClientMixin {
   late final MyProjectsScreenController controller;
+
+  @override
+  bool get wantKeepAlive => true;
 
   @override
   void initState() {
@@ -32,6 +37,7 @@ class _MyProjectsScreenState extends State<MyProjectsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return Scaffold(
       appBar: CustomAppbar(
         title: 'My Projects',
@@ -96,21 +102,18 @@ class _MyProjectsScreenState extends State<MyProjectsScreen> {
         project.state,
       ].where((e) => e.isNotEmpty).join(', '),
       details: project.configuration,
-      price: _price(project),
+      price: projectPrice(
+        project.priceLabel ?? '',
+        project.startingPrice ?? '',
+      ),
       footerIcon: Icons.business_outlined,
       footer: '$builder • ${project.isActive ? 'Active' : 'Inactive'}',
       approvalStatus: project.approvalStatus,
       note: project.approvalNote,
-      onEdit: () => controller.editProject(project),
-      onDelete: () => controller.deleteProject(project),
+      onTap: () => SellerListing.project.openDetails(project.id),
+      onEdit: () => SellerListing.project.openEdit(project.id),
+      onDelete: () => SellerListing.project.delete(project.id, project.name),
     );
-  }
-
-  String _price(SellerProjectModel project) {
-    final label = project.priceLabel ?? '';
-    if (label.isNotEmpty) return label;
-    final price = shortPrice(project.startingPrice ?? '');
-    return price.isEmpty ? 'Price on request' : '$price onwards';
   }
 
   Widget _paginationLoader() {

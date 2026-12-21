@@ -2,6 +2,7 @@ import 'package:bhumi_manthan/views/seller_broker_app/models/seller_property_mod
 import 'package:bhumi_manthan/views/seller_broker_app/screens/dashboard_screen/widgets/add_property_floating.dart';
 
 import '../../../../utils/app_imports.dart';
+import '../../helpers/seller_listing.dart';
 import '../../widgets/seller_listing_card.dart';
 import 'my_properties_screen_controller.dart';
 
@@ -12,11 +13,16 @@ class MyPropertiesScreen extends StatefulWidget {
   State<MyPropertiesScreen> createState() => _MyPropertiesScreenState();
 }
 
-class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
+class _MyPropertiesScreenState extends State<MyPropertiesScreen>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
   final controller = Get.put(MyPropertiesScreenController());
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return Scaffold(
       appBar: CustomAppbar(
         title: 'My Properties',
@@ -79,8 +85,10 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
       footer:
           '${property.agentName ?? 'N/A'} • ${property.agentType ?? 'Agent'}',
       approvalStatus: property.approvalStatus,
-      onEdit: () => controller.editProperty(property),
-      onDelete: () => controller.deleteProperty(property),
+      onTap: () => SellerListing.property.openDetails(property.id),
+      onEdit: () => SellerListing.property.openEdit(property.id),
+      onDelete: () =>
+          SellerListing.property.delete(property.id, property.title),
     );
   }
 

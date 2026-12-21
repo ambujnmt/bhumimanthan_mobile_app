@@ -24,6 +24,7 @@ abstract class AppRoutes {
   static final termsAndConditions = '/terms-and-conditions';
   static final contactUs = '/contact-us';
   static final aboutUs = '/about-us';
+  static const faqs = '/faqs';
   static final privacyPolicy = '/privacy-policy';
   static final userToAgentChatScreen = '/user-to-agent-chat';
   static final allProjects = '/all-projects';
@@ -48,4 +49,7 @@ class SellerRoutes {
   static const addPropertyScreen = '/seller-add-property';
   static const addProjectScreen = '/seller-add-project';
   static const addEventScreen = '/seller-add-event';
+  static const propertyDetailsScreen = '/seller-property-details';
+  static const projectDetailsScreen = '/seller-project-details';
+  static const eventDetailsScreen = '/seller-event-details';
 }

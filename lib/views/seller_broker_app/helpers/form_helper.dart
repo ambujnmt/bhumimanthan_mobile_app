@@ -64,3 +64,10 @@ void scrollToField(GlobalKey? key) {
     alignment: .1,
   );
 }
+
+/// The price text of a project, else its starting price.
+String projectPrice(String label, String startingPrice) {
+  if (label.isNotEmpty) return label;
+  final price = shortPrice(startingPrice);
+  return price.isEmpty ? 'Price on request' : '$price onwards';
+}

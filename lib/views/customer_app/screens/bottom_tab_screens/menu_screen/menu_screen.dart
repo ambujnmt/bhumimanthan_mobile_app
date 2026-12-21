@@ -83,6 +83,11 @@ class _MenuScreenState extends State<MenuScreen>
                       onTap: () => navigate(AppRoutes.contactUs),
                     ),
                     MenuItem(
+                      icon: Icons.quiz_outlined,
+                      title: 'FAQs',
+                      onTap: () => navigate(AppRoutes.faqs),
+                    ),
+                    MenuItem(
                       icon: Icons.info_outline_rounded,
                       title: 'About Us',
                       onTap: () => navigate(AppRoutes.aboutUs),

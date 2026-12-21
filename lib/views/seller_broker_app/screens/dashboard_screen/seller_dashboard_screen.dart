@@ -1,6 +1,7 @@
 import 'package:bhumi_manthan/views/seller_broker_app/screens/dashboard_screen/seller_dashboard_screen_controller.dart';
 
 import '../../../../utils/app_imports.dart';
+import '../../helpers/seller_listing.dart';
 import '../../models/dashboard_model.dart';
 import 'widgets/add_property_floating.dart';
 
@@ -150,7 +151,11 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen>
                   else
                     ...data.recentProperties.map(
                       (property) =>
-                          _RecentPropertyCard(property: property, onTap: () {}),
+                          _RecentPropertyCard(
+                        property: property,
+                        onTap: () =>
+                            SellerListing.property.openDetails(property.id),
+                      ),
                     ),
 
                   const SizedBox(height: 24),

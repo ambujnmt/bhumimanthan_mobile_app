@@ -1,6 +1,4 @@
-import 'package:bhumi_manthan/helpers/app_dialog.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/models/seller_property_model.dart';
-import 'package:bhumi_manthan/views/seller_broker_app/screens/dashboard_screen/seller_dashboard_screen_controller.dart';
 
 import '../../../../utils/app_imports.dart';
 
@@ -120,38 +118,6 @@ class MyPropertiesScreenController extends GetxController {
 
   Future<void> refreshProperties() async {
     await getProperties(refresh: true);
-  }
-
-  void editProperty(SellerPropertyModel property) {
-    Get.toNamed(SellerRoutes.addPropertyScreen, arguments: property.id);
-  }
-
-  Future<void> deleteProperty(SellerPropertyModel property) async {
-    final isConfirmed = await AppDialog.confirm(
-      title: 'Delete Property',
-      message:
-          'Are you sure you want to delete "${property.title}"? It moves to '
-          'Trash and is hidden from the website.',
-      confirmText: 'Delete',
-      cancelText: 'Cancel',
-      negativeButtonColor: grey,
-    );
-    if (!isConfirmed) return;
-
-    AppLoader.show(canClose: false);
-    final res = await ApiServices().delete(
-      '/admin/properties/delete/${property.id}',
-      payload: {},
-    );
-    await AppLoader.close();
-    if (!res.success) {
-      AppToast.error(getErrorMessageFromRes(res.data));
-      return;
-    }
-    AppToast.success('Property deleted successfully.');
-    // Reloads from page 1, because the later pages have shifted.
-    refreshProperties();
-    findController<SellerDashboardController>()?.getDashboard();
   }
 
   @override

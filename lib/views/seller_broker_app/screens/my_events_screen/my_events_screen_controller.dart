@@ -1,8 +1,5 @@
-import 'package:bhumi_manthan/helpers/app_dialog.dart';
-
 import '../../../../utils/app_imports.dart';
 import '../../models/seller_event_model.dart';
-import '../dashboard_screen/seller_dashboard_screen_controller.dart';
 
 class MyEventsScreenController extends GetxController {
   final events = <SellerEventModel>[].obs;
@@ -166,38 +163,6 @@ class MyEventsScreenController extends GetxController {
 
   Future<void> refreshEvents() async {
     await getEvents(refresh: true);
-  }
-
-  void editEvent(SellerEventModel event) {
-    Get.toNamed(SellerRoutes.addEventScreen, arguments: event.id);
-  }
-
-  Future<void> deleteEvent(SellerEventModel event) async {
-    final isConfirmed = await AppDialog.confirm(
-      title: 'Delete Event',
-      message:
-          'Are you sure you want to delete "${event.title}"? Its images and '
-          'brochure will also be removed.',
-      confirmText: 'Delete',
-      cancelText: 'Cancel',
-      negativeButtonColor: grey,
-    );
-    if (!isConfirmed) return;
-
-    AppLoader.show(canClose: false);
-    final res = await ApiServices().delete(
-      '/admin/events/delete/${event.id}',
-      payload: {},
-    );
-    await AppLoader.close();
-    if (!res.success) {
-      AppToast.error(getErrorMessageFromRes(res.data));
-      return;
-    }
-    AppToast.success('Event deleted successfully.');
-    // The user may have left this tab while waiting.
-    if (!isClosed) refreshEvents();
-    findController<SellerDashboardController>()?.getDashboard();
   }
 
   @override

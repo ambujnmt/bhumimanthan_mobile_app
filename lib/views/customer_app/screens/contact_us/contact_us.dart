@@ -14,35 +14,33 @@ class _ContactUsState extends State<ContactUs> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppbar(title: 'Contact Us'),
-      body: Expanded(
-        child: ListView(
-          padding: EdgeInsets.all(AppDimentions.defaultScreenPadding),
-          children: [
-            AppTextfield(
-              hintText: 'Subject',
-              controller: _con.subController,
-              errorText: _con.subError,
-              capitalization: TextCapitalization.sentences,
-            ),
-            AppTextfield(
-              hintText: 'Message',
-              minLines: 4,
-              maxLines: 6,
-              controller: _con.messController,
-              errorText: _con.messError,
-              capitalization: TextCapitalization.sentences,
-            ),
-            heightSpace20,
-            Obx(
-              () => _con.showLoader.value
-                  ? AppLoader.widget()
-                  : CustomButton(
-                      text: 'Submit',
-                      onTap: () => _con.onSubmitTapped(),
-                    ),
-            ),
-          ],
-        ),
+      body: ListView(
+        padding: EdgeInsets.all(AppDimentions.defaultScreenPadding),
+        children: [
+          AppTextfield(
+            hintText: 'Subject',
+            controller: _con.subController,
+            errorText: _con.subError,
+            capitalization: TextCapitalization.sentences,
+          ),
+          AppTextfield(
+            hintText: 'Message',
+            minLines: 4,
+            maxLines: 6,
+            controller: _con.messController,
+            errorText: _con.messError,
+            capitalization: TextCapitalization.sentences,
+          ),
+          heightSpace20,
+          Obx(
+            () => _con.showLoader.value
+                ? AppLoader.widget()
+                : CustomButton(
+                    text: 'Submit',
+                    onTap: () => _con.onSubmitTapped(),
+                  ),
+          ),
+        ],
       ),
     );
   }

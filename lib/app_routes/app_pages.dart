@@ -1,4 +1,5 @@
 import 'package:bhumi_manthan/views/customer_app/screens/about_us/about_us.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/faqs/faqs.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/agent_contact_screens/submit_user_details/submit_user_details.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/all_blogs_screen/all_blogs_screen.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/all_cities_screen/all_cities_screen.dart';
@@ -28,6 +29,9 @@ import 'package:bhumi_manthan/views/customer_app/zz_main_screen/main_screen.dart
 import 'package:bhumi_manthan/views/seller_broker_app/screens/add_event_screen/add_event_screen.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/screens/add_project_screen/add_project_screen.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/screens/add_property_screen/add_property_screen.dart';
+import 'package:bhumi_manthan/views/seller_broker_app/screens/details_screens/seller_event_details.dart';
+import 'package:bhumi_manthan/views/seller_broker_app/screens/details_screens/seller_project_details.dart';
+import 'package:bhumi_manthan/views/seller_broker_app/screens/details_screens/seller_property_details.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/seller_main_screen/seller_main_screen.dart';
 
 import '../utils/app_imports.dart';
@@ -112,6 +116,7 @@ class AppPages {
     ),
     GetPage(name: AppRoutes.contactUs, page: () => ContactUs()),
     GetPage(name: AppRoutes.aboutUs, page: () => AboutUs()),
+    GetPage(name: AppRoutes.faqs, page: () => const Faqs()),
     GetPage(
       name: AppRoutes.userToAgentChatScreen,
       page: () => UserToAgentChatScreen(),
@@ -162,6 +167,18 @@ class AppPages {
     GetPage(
       name: SellerRoutes.addEventScreen,
       page: () => const AddEventScreen(),
+    ),
+    GetPage(
+      name: SellerRoutes.propertyDetailsScreen,
+      page: () => const SellerPropertyDetails(),
+    ),
+    GetPage(
+      name: SellerRoutes.projectDetailsScreen,
+      page: () => const SellerProjectDetails(),
+    ),
+    GetPage(
+      name: SellerRoutes.eventDetailsScreen,
+      page: () => const SellerEventDetails(),
     ),
   ];
 }

@@ -12,6 +12,7 @@ class SellerListingCard extends StatelessWidget {
   final String footer;
   final String approvalStatus;
   final String? note;
+  final VoidCallback onTap;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
 
@@ -27,6 +28,7 @@ class SellerListingCard extends StatelessWidget {
     required this.footer,
     required this.approvalStatus,
     this.note,
+    required this.onTap,
     required this.onEdit,
     required this.onDelete,
   });
@@ -36,97 +38,94 @@ class SellerListingCard extends StatelessWidget {
     final isApproved = approvalStatus == 'approved';
     final statusColor = isApproved ? green : grey;
 
-    return AppContainer(
-      padding: EdgeInsets.all(AppDimentions.screenPaddingXS),
-      clip: Clip.hardEdge,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              _image(),
-              widthSpace10,
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText.kText(title, weight: FontWeight.bold),
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.location_on_outlined,
-                          size: 16,
-                          color: grey,
-                        ),
-                        widthSpace4,
-                        Expanded(child: _smallText(location)),
-                      ],
-                    ),
-                    if (details.isNotEmpty) _smallText(details),
-                    CustomText.kText(
-                      price,
-                      size: 16,
-                      lines: 1,
-                      weight: FontWeight.bold,
-                      color: AppColors.primary,
-                    ),
-                  ],
+    return InkWell(
+      onTap: onTap,
+      child: AppContainer(
+        padding: EdgeInsets.all(AppDimentions.screenPaddingXS),
+        clip: Clip.hardEdge,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                _image(),
+                widthSpace10,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: CustomText.kText(
+                              title,
+                              weight: FontWeight.bold,
+                            ),
+                          ),
+                          _menu(),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.location_on_outlined,
+                            size: 16,
+                            color: grey,
+                          ),
+                          widthSpace4,
+                          Expanded(child: _smallText(location)),
+                        ],
+                      ),
+                      if (details.isNotEmpty) _smallText(details),
+                      CustomText.kText(
+                        price,
+                        size: 16,
+                        lines: 1,
+                        weight: FontWeight.bold,
+                        color: AppColors.primary,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          ),
-          Divider(height: 24, color: grey.shade200),
-          Row(
-            children: [
-              Icon(footerIcon, size: 17, color: grey),
-              widthSpace5,
-              Expanded(child: _smallText(footer)),
-              widthSpace5,
-              Icon(
-                isApproved ? Icons.check_circle : Icons.info_outline,
-                size: 15,
-                color: statusColor,
-              ),
-              widthSpace4,
-              CustomText.kText(
-                approvalStatus.replaceAll('_', ' ').toUpperCase(),
-                size: 11,
-                color: statusColor,
-              ),
-            ],
-          ),
-          if (!isApproved && (note ?? '').isNotEmpty) ...[
-            heightSpace10,
-            AppContainer(
-              padding: EdgeInsets.all(AppDimentions.screenPaddingXS),
-              borderRadius: AppDimentions.boxRadiusXXS,
-              color: orange.withValues(alpha: .08),
-              child: CustomText.kText(
-                'Admin note: $note',
-                size: 12,
-                lines: 3,
-                color: deepOrange,
-              ),
+              ],
             ),
-          ],
-          heightSpace10,
-          Row(
-            children: [
-              Expanded(
-                child: _button(
-                  'Edit',
-                  Icons.edit_outlined,
-                  AppColors.secondary,
-                  onEdit,
+            Divider(height: 24, color: grey.shade200),
+            Row(
+              children: [
+                Icon(footerIcon, size: 17, color: grey),
+                widthSpace5,
+                Expanded(child: _smallText(footer)),
+                widthSpace5,
+                Icon(
+                  isApproved ? Icons.check_circle : Icons.info_outline,
+                  size: 15,
+                  color: statusColor,
+                ),
+                widthSpace4,
+                CustomText.kText(
+                  approvalStatus.replaceAll('_', ' ').toUpperCase(),
+                  size: 11,
+                  color: statusColor,
+                ),
+              ],
+            ),
+            if (!isApproved && (note ?? '').isNotEmpty) ...[
+              heightSpace10,
+              AppContainer(
+                padding: EdgeInsets.all(AppDimentions.screenPaddingXS),
+                borderRadius: AppDimentions.boxRadiusXXS,
+                color: orange.withValues(alpha: .08),
+                child: CustomText.kText(
+                  'Admin note: $note',
+                  size: 12,
+                  lines: 3,
+                  color: deepOrange,
                 ),
               ),
-              widthSpace10,
-              Expanded(
-                child: _button('Delete', Icons.delete_outline, red, onDelete),
-              ),
             ],
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -171,17 +170,39 @@ class SellerListingCard extends StatelessWidget {
   Widget _smallText(String text) =>
       CustomText.kText(text, size: 12, lines: 1, color: grey);
 
-  Widget _button(String text, IconData icon, Color color, VoidCallback onTap) {
-    return OutlinedButton.icon(
-      onPressed: onTap,
-      icon: Icon(icon, size: 18, color: color),
-      label: CustomText.kText(text, size: 13, color: color),
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size.fromHeight(38),
-        side: BorderSide(color: color.withValues(alpha: .4)),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppDimentions.boxRadiusXS),
-        ),
+  /// Three dots with the edit and delete options.
+  Widget _menu() {
+    return PopupMenuButton<VoidCallback>(
+      tooltip: 'Options',
+      color: white,
+      position: PopupMenuPosition.under,
+      onSelected: (action) => action(),
+      itemBuilder: (_) => [
+        _menuItem('Edit', Icons.edit_outlined, AppColors.secondary, onEdit),
+        _menuItem('Delete', Icons.delete_outline, red, onDelete),
+      ],
+      // Smaller than an icon button, so that the title keeps its place.
+      child: const Padding(
+        padding: EdgeInsets.fromLTRB(10, 0, 2, 8),
+        child: Icon(Icons.more_vert, size: 24, color: grey),
+      ),
+    );
+  }
+
+  PopupMenuItem<VoidCallback> _menuItem(
+    String text,
+    IconData icon,
+    Color color,
+    VoidCallback action,
+  ) {
+    return PopupMenuItem(
+      value: action,
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: color),
+          widthSpace10,
+          CustomText.kText(text, size: 14, color: color),
+        ],
       ),
     );
   }

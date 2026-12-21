@@ -65,6 +65,11 @@ class _SellerMenuScreenState extends State<SellerMenuScreen>
               onTap: () => navigate(AppRoutes.privacyPolicy),
             ),
             MenuItem(
+              icon: Icons.quiz_outlined,
+              title: 'FAQs',
+              onTap: () => navigate(AppRoutes.faqs),
+            ),
+            MenuItem(
               icon: Icons.info_outline_rounded,
               title: 'About Us',
               onTap: () => navigate(AppRoutes.aboutUs),
