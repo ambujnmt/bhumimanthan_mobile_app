@@ -41,7 +41,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
                 )
               : controller.events.isEmpty
               ? NoDataAvailable()
-              : ListView.builder(
+              : ListView.separated(
                   controller: controller.scrollController,
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: EdgeInsets.all(AppDimentions.defaultScreenPadding),
@@ -54,11 +54,9 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
 
                     final event = controller.events[index];
 
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 14),
-                      child: _eventCard(event),
-                    );
+                    return _eventCard(event);
                   },
+                  separatorBuilder: (context, index) => heightSpace12,
                 ),
         ),
       ),
@@ -118,7 +116,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
             ),
 
             Padding(
-              padding: const EdgeInsets.all(14),
+              padding: EdgeInsets.all(AppDimentions.screenPaddingS),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -154,71 +152,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
                     '${event.location}, ${event.city}',
                   ),
 
-                  const SizedBox(height: 12),
-
-                  if (event.property != null &&
-                      event.property!.title.isNotEmpty)
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade50,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.home_outlined,
-                            size: 17,
-                            color: Colors.grey,
-                          ),
-                          const SizedBox(width: 7),
-                          Expanded(
-                            child: Text(
-                              event.property!.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(fontSize: 12),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                  if (event.highlightLabels.isNotEmpty) ...[
-                    const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: event.highlightLabels
-                          .take(3)
-                          .map(
-                            (label) => Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 9,
-                                vertical: 5,
-                              ),
-                              decoration: BoxDecoration(
-                                color: AppColors.primary.withValues(
-                                  alpha: 0.08,
-                                ),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Text(
-                                label,
-                                style: TextStyle(
-                                  fontSize: 10,
-                                  color: AppColors.primary,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ),
-                          )
-                          .toList(),
-                    ),
-                  ],
-
-                  const Divider(height: 24),
+                  Divider(height: 24, color: grey.shade200),
 
                   Row(
                     children: [

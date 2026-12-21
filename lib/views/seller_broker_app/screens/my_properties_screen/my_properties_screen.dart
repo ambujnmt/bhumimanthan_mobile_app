@@ -62,137 +62,134 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
     return InkWell(
       onTap: () {},
       child: AppContainer(
-        padding: EdgeInsets.zero,
+        padding: EdgeInsets.all(AppDimentions.screenPaddingXS),
         clip: Clip.hardEdge,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Stack(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(
+                            AppDimentions.boxRadiusXXS,
+                          ),
+                          child: AppNetworkImage(
+                            imgUrl: property.mainImage,
+                            height: 100,
+                            width: 100,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+
+                        Positioned(
+                          top: 8,
+                          left: 8,
+                          child: _badge(
+                            property.listingType,
+                            AppColors.primary,
+                          ),
+                        ),
+                      ],
+                    ),
+                    widthSpace10,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(
-                              AppDimentions.boxRadiusXXS,
-                            ),
-                            child: AppNetworkImage(
-                              imgUrl: property.mainImage,
-                              height: 100,
-                              width: 100,
-                              fit: BoxFit.cover,
+                          Text(
+                            property.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
+                          // const SizedBox(height: 8),
 
-                          Positioned(
-                            top: 8,
-                            left: 8,
-                            child: _badge(
-                              property.listingType,
-                              AppColors.primary,
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.location_on_outlined,
+                                size: 16,
+                                color: Colors.grey,
+                              ),
+                              const SizedBox(width: 4),
+                              Expanded(
+                                child: Text(
+                                  '${property.location}, ${property.city}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.grey,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+
+                          // const SizedBox(height: 12),
+                          Text(
+                            '₹${_formatPrice(property.price)}'
+                            '${property.listingType.toLowerCase() == 'rent' ? ' / month' : ''}',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.primary,
                             ),
                           ),
                         ],
                       ),
-                      widthSpace10,
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              property.title,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            // const SizedBox(height: 8),
+                    ),
+                  ],
+                ),
 
-                            Row(
-                              children: [
-                                const Icon(
-                                  Icons.location_on_outlined,
-                                  size: 16,
-                                  color: Colors.grey,
-                                ),
-                                const SizedBox(width: 4),
-                                Expanded(
-                                  child: Text(
-                                    '${property.location}, ${property.city}',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontSize: 12,
-                                      color: Colors.grey,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
+                Divider(height: 24, color: grey.shade200),
 
-                            // const SizedBox(height: 12),
-                            Text(
-                              '₹${_formatPrice(property.price)}'
-                              '${property.listingType.toLowerCase() == 'rent' ? ' / month' : ''}',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.primary,
-                              ),
-                            ),
-                          ],
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.person_outline,
+                      size: 17,
+                      color: Colors.grey,
+                    ),
+                    const SizedBox(width: 5),
+                    Expanded(
+                      child: Text(
+                        '${property.agentName ?? 'N/A'}'
+                        ' • ${property.agentType ?? 'Agent'}',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey,
                         ),
                       ),
-                    ],
-                  ),
-
-                  Divider(height: 24, color: grey.shade200),
-
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.person_outline,
-                        size: 17,
-                        color: Colors.grey,
-                      ),
-                      const SizedBox(width: 5),
-                      Expanded(
-                        child: Text(
-                          '${property.agentName ?? 'N/A'}'
-                          ' • ${property.agentType ?? 'Agent'}',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ),
-                      Icon(
-                        property.approvalStatus == 'approved'
-                            ? Icons.check_circle
-                            : Icons.info_outline,
-                        size: 15,
-                        color: property.approvalStatus == 'approved'
-                            ? Colors.green
-                            : grey,
-                      ),
-                      const SizedBox(width: 4),
-                      CustomText.kText(
-                        property.approvalStatus.toUpperCase(),
-                        size: 11,
-                        color: property.approvalStatus == 'approved'
-                            ? Colors.green
-                            : grey,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+                    ),
+                    Icon(
+                      property.approvalStatus == 'approved'
+                          ? Icons.check_circle
+                          : Icons.info_outline,
+                      size: 15,
+                      color: property.approvalStatus == 'approved'
+                          ? Colors.green
+                          : grey,
+                    ),
+                    const SizedBox(width: 4),
+                    CustomText.kText(
+                      property.approvalStatus.toUpperCase(),
+                      size: 11,
+                      color: property.approvalStatus == 'approved'
+                          ? Colors.green
+                          : grey,
+                    ),
+                  ],
+                ),
+              ],
             ),
           ],
         ),
