@@ -168,7 +168,7 @@ class ApiErrorWidget extends StatelessWidget {
                   const SizedBox(height: 24),
 
                   CustomText.kText(
-                    (title ?? 'Something went wrong').tr,
+                    title ?? 'Something went wrong',
                     size: 18,
                     weight: FontWeight.w700,
                     align: TextAlign.center,
@@ -177,7 +177,7 @@ class ApiErrorWidget extends StatelessWidget {
                   const SizedBox(height: 10),
 
                   CustomText.kText(
-                    (message ?? 'Unable to load data. Please try again.').tr,
+                    (message ?? 'Unable to load data. Please try again.'),
                     size: 14,
                     color: Colors.grey.shade600,
                     align: TextAlign.center,

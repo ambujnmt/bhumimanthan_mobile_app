@@ -39,3 +39,10 @@ abstract class AppRoutes {
   // static const agentContactDetailsScreen = '/agent-contact-details';
   static const brokerSellerDetailsScreen = '/agent-details';
 }
+
+//////////////////////////////////////////////
+//******* Seller / Broker routes*********
+//////////////////////////////////////////////
+class SellerRoutes {
+  static const sellerMainScreen = '/seller-main-screen';
+}

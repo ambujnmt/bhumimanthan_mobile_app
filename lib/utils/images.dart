@@ -32,4 +32,6 @@ class Images {
   static const calendarIcon = 'assets/icons/calendar.png';
   static const bookmarkIcon = 'assets/icons/bookmark.png';
   static const bookmarkIconFilled = 'assets/icons/bookmark-filled.png';
+  static const apartmentIcon = 'assets/icons/apartment.png';
+  static const contructionIcon = 'assets/icons/contruction.png';
 }

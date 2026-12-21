@@ -24,7 +24,7 @@ export 'package:bhumi_manthan/views/widgets/app_textfield.dart';
 export 'package:bhumi_manthan/views/widgets/custom_button.dart';
 export 'package:bhumi_manthan/utils/images.dart';
 export 'package:bhumi_manthan/shared_prefs/shared_preferences.dart';
-export 'package:bhumi_manthan/models/user_model.dart';
+export 'package:bhumi_manthan/views/customer_app/models/user_model.dart';
 export 'package:bhumi_manthan/utils/app_colors.dart';
 export 'package:bhumi_manthan/constants/sized_boxes.dart';
 export 'package:bhumi_manthan/views/widgets/custom_text.dart';

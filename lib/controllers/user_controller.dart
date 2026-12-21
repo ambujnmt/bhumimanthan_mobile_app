@@ -21,7 +21,18 @@ class UserController {
       return;
     }
     getUser();
-    Get.offAllNamed(AppRoutes.mainScreen);
+    if (user.value?.role == 'customer') {
+      Get.offAllNamed(AppRoutes.mainScreen);
+      return;
+    } else if (isSeller()) {
+      Get.offAllNamed(SellerRoutes.sellerMainScreen);
+      return;
+    }
+    AppToast.error('You can not login to the app.');
+    AppLoader.show();
+    await _clearUserData();
+    AppLoader.close();
+    Get.offAllNamed(AppRoutes.loginScreen);
   }
 
   static Future<bool> getUser() async {
@@ -46,10 +57,18 @@ class UserController {
       return;
     }
     AppLoader.show();
+    await _clearUserData();
+    AppLoader.close();
+    Get.offAllNamed(AppRoutes.loginScreen);
+  }
+
+  static Future<void> _clearUserData() async {
     await waitForMilliSec(500);
     await SharedPrefs.clear();
     user.value = null;
-    AppLoader.close();
-    Get.offAllNamed(AppRoutes.loginScreen);
+  }
+
+  static bool isSeller() {
+    return ['seller', 'broker'].contains(user.value?.role);
   }
 }

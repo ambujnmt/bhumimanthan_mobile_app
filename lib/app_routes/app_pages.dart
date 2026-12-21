@@ -1,42 +1,43 @@
-import 'package:bhumi_manthan/views/screens/about_us/about_us.dart';
-import 'package:bhumi_manthan/views/screens/agent_contact_screens/submit_user_details/submit_user_details.dart';
-import 'package:bhumi_manthan/views/screens/all_blogs_screen/all_blogs_screen.dart';
-import 'package:bhumi_manthan/views/screens/all_cities_screen/all_cities_screen.dart';
-import 'package:bhumi_manthan/views/screens/all_luxury_properties_screen/all_luxury_properties_screen.dart';
-import 'package:bhumi_manthan/views/screens/all_properties_in_city/all_properties_in_city.dart';
-import 'package:bhumi_manthan/views/screens/auth_screens/forget_password_screen/forget_password_screen.dart';
-import 'package:bhumi_manthan/views/screens/auth_screens/login_screen/login_screen.dart';
-import 'package:bhumi_manthan/views/screens/auth_screens/welcome_screen/welcome_screen.dart';
-import 'package:bhumi_manthan/views/screens/blog_details_screen/blog_details_screen.dart';
-import 'package:bhumi_manthan/views/screens/bottom_tab_screens/chat_history_screen/chat_history_screen.dart';
-import 'package:bhumi_manthan/views/screens/bottom_tab_screens/compare_screen/compare_screen.dart';
-import 'package:bhumi_manthan/views/screens/broker_seller_details_screen/broker_seller_details_screen.dart';
-import 'package:bhumi_manthan/views/screens/category_details/category_details.dart';
-import 'package:bhumi_manthan/views/screens/chat_screens/user_to_agent_chat_screen/user_to_agent_chat_screen.dart';
-import 'package:bhumi_manthan/views/screens/contact_us/contact_us.dart';
-import 'package:bhumi_manthan/views/screens/event_details_screen/event_details_screen.dart';
-import 'package:bhumi_manthan/views/screens/events_screen/events_screen.dart';
-import 'package:bhumi_manthan/views/screens/notifications_screen/notifications_screen.dart';
-import 'package:bhumi_manthan/views/screens/privacy_policy/privacy_policy.dart';
-import 'package:bhumi_manthan/views/screens/project_details_screen/project_details_screen.dart';
-import 'package:bhumi_manthan/views/screens/property_compare_screen/properties_compare_screen.dart';
-import 'package:bhumi_manthan/views/screens/enquiry_screen/enquiry_screen.dart';
-import 'package:bhumi_manthan/views/screens/property_search_screen/property_search_screen.dart';
-import 'package:bhumi_manthan/views/screens/search_screen/search_screen.dart';
-import 'package:bhumi_manthan/views/screens/terms_and_conditions/terms_and_conditions.dart';
-import 'package:bhumi_manthan/zz_main_screen/main_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/about_us/about_us.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/agent_contact_screens/submit_user_details/submit_user_details.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/all_blogs_screen/all_blogs_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/all_cities_screen/all_cities_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/all_luxury_properties_screen/all_luxury_properties_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/all_properties_in_city/all_properties_in_city.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/auth_screens/forget_password_screen/forget_password_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/auth_screens/login_screen/login_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/auth_screens/welcome_screen/welcome_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/blog_details_screen/blog_details_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/chat_history_screen/chat_history_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/compare_screen/compare_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/broker_seller_details_screen/broker_seller_details_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/category_details/category_details.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/chat_screens/user_to_agent_chat_screen/user_to_agent_chat_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/contact_us/contact_us.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/event_details_screen/event_details_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/events_screen/events_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/notifications_screen/notifications_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/privacy_policy/privacy_policy.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/project_details_screen/project_details_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/property_compare_screen/properties_compare_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/enquiry_screen/enquiry_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/property_search_screen/property_search_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/search_screen/search_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/terms_and_conditions/terms_and_conditions.dart';
+import 'package:bhumi_manthan/views/customer_app/zz_main_screen/main_screen.dart';
+import 'package:bhumi_manthan/views/seller_broker_app/seller_main_screen/seller_main_screen.dart';
 
 import '../utils/app_imports.dart';
-import '../views/screens/all_featured_properties_screen/all_featured_properties_screen.dart';
-import '../views/screens/all_projects/all_projects.dart';
-import '../views/screens/auth_screens/otp_input_screen/otp_input_screen.dart';
-import '../views/screens/auth_screens/register_screen/register_screen.dart';
-import '../views/screens/auth_screens/splash_screen/splash_screen.dart';
-import '../views/screens/edit_profile_screen/edit_profile_screen.dart';
-import '../views/screens/network_image_view_screen/network_image_view_screen.dart';
-import '../views/screens/property_details_screen/property_details_screen.dart';
-import '../views/screens/enquiry_screen/enquiry_screen_controller.dart';
-import '../views/screens/search_results_screen/search_results_screen.dart';
+import '../views/customer_app/screens/all_featured_properties_screen/all_featured_properties_screen.dart';
+import '../views/customer_app/screens/all_projects/all_projects.dart';
+import '../views/customer_app/screens/auth_screens/otp_input_screen/otp_input_screen.dart';
+import '../views/customer_app/screens/auth_screens/register_screen/register_screen.dart';
+import '../views/customer_app/screens/auth_screens/splash_screen/splash_screen.dart';
+import '../views/customer_app/screens/edit_profile_screen/edit_profile_screen.dart';
+import '../views/customer_app/screens/network_image_view_screen/network_image_view_screen.dart';
+import '../views/customer_app/screens/property_details_screen/property_details_screen.dart';
+import '../views/customer_app/screens/enquiry_screen/enquiry_screen_controller.dart';
+import '../views/customer_app/screens/search_results_screen/search_results_screen.dart';
 
 class AppPages {
   static final pages = [
@@ -138,6 +139,14 @@ class AppPages {
     GetPage(
       name: AppRoutes.eventDetailsScreen,
       page: () => EventDetailsScreen(),
+    ),
+
+    //////////////////////////////////////////////
+    //******* Seller / Broker routes*********
+    //////////////////////////////////////////////
+    GetPage(
+      name: SellerRoutes.sellerMainScreen,
+      page: () => SellerMainScreen(),
     ),
   ];
 }
