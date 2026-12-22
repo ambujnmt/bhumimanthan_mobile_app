@@ -35,6 +35,9 @@ import 'package:bhumi_manthan/views/seller_broker_app/screens/details_screens/se
 import 'package:bhumi_manthan/views/seller_broker_app/screens/details_screens/seller_property_details.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/screens/seller_enquiries_screen/seller_enquiries_screen.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/screens/seller_enquiries_screen/seller_enquiry_details_screen.dart';
+import 'package:bhumi_manthan/views/seller_broker_app/screens/plans_screen/plan_details_screen.dart';
+import 'package:bhumi_manthan/views/seller_broker_app/screens/plans_screen/plan_orders_screen.dart';
+import 'package:bhumi_manthan/views/seller_broker_app/screens/plans_screen/seller_plans_screen.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/seller_main_screen/seller_main_screen.dart';
 
 import '../utils/app_imports.dart';
@@ -194,6 +197,18 @@ class AppPages {
     GetPage(
       name: SellerRoutes.enquiryDetailsScreen,
       page: () => const SellerEnquiryDetailsScreen(),
+    ),
+    GetPage(
+      name: SellerRoutes.plansScreen,
+      page: () => const SellerPlansScreen(),
+    ),
+    GetPage(
+      name: SellerRoutes.planDetailsScreen,
+      page: () => const PlanDetailsScreen(),
+    ),
+    GetPage(
+      name: SellerRoutes.planOrdersScreen,
+      page: () => const PlanOrdersScreen(),
     ),
   ];
 }

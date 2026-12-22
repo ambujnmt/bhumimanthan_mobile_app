@@ -45,9 +45,9 @@ class _SellerMenuScreenState extends State<SellerMenuScreen>
             ),
 
             MenuItem(
-              icon: Icons.notifications_none_rounded,
-              title: 'Notifications',
-              onTap: () => navigate(AppRoutes.notificationsScreen),
+              icon: Icons.workspace_premium_outlined,
+              title: 'Plans',
+              onTap: () => navigate(SellerRoutes.plansScreen),
             ),
           ]),
 
