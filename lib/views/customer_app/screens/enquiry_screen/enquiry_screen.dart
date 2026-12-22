@@ -1,5 +1,5 @@
 import 'package:bhumi_manthan/utils/app_imports.dart';
-import 'package:bhumi_manthan/views/customer_app/screens/auth_screens/otp_input_screen/widgets/custom_otp_widget.dart';
+import 'package:bhumi_manthan/views/common_screens/auth_screens/otp_input_screen/widgets/custom_otp_widget.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/enquiry_screen/enquiry_screen_controller.dart';
 
 import 'widgets/pes_checkboz.dart';

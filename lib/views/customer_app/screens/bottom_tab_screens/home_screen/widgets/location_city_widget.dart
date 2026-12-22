@@ -17,46 +17,13 @@ class _LocationCityWidgetState extends State<LocationCityWidget> {
   Future<void> _askPermission() async {
     final success = await LocationHelper.requestLocationPermission();
     if (!success) return;
-    _checkLocation();
-  }
-
-  Future<void> _checkLocation() async {
-    final tc = location.value?.city;
-
-    bool success = false;
-
-    final granted = await LocationHelper.isLocationGranted();
-
-    if (granted) {
-      final l = await LocationHelper.getCurrentLocation();
-      if (l != null) {
-        final city = await LocationHelper.getCityFromLatLng(
-          LatLng(l.latitude, l.longitude),
-        );
-
-        await LocationController.setLocation(
-          SavedLocation(
-            lat: l.latitude.toString(),
-            lng: l.longitude.toString(),
-            city: city,
-          ),
-        );
-        success = true;
-      }
-    } else {
-      success = await LocationController.getCityFromIp();
-    }
-    if (!success) return;
-
-    if (location.value?.city != tc) {
-      findController<HomeScreenController>()?.refreshData();
-    }
+    LocationController.init();
   }
 
   @override
   void initState() {
     super.initState();
-    _checkLocation();
+    LocationController.init();
   }
 
   @override

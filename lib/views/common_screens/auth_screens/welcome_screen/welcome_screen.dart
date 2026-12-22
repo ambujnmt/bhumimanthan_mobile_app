@@ -1,4 +1,4 @@
-import '../../../../../utils/app_imports.dart';
+import '../../../../utils/app_imports.dart';
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});

@@ -1,6 +1,6 @@
 import 'package:bhumi_manthan/shared_prefs/storage/auth_prefs.dart';
 
-import '../../../../../utils/app_imports.dart';
+import '../../../../utils/app_imports.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

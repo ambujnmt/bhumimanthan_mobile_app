@@ -41,7 +41,7 @@ class PropertyDetailsModel {
   final List<String> galleryImages;
   final String floorPlanImage;
   final String? locationImage;
-  final dynamic amenities;
+  final List<String> amenities;
   final String latitude;
   final String longitude;
   final String? rapidMetroDistance;
@@ -51,6 +51,25 @@ class PropertyDetailsModel {
   final bool isCompared;
   final String createdAt;
   final int createdBy;
+
+  final String reraNumber;
+  final String category;
+  final String subCategory;
+  final String carpetArea;
+  final String plotArea;
+
+  /// For rent and PG listings.
+  final String securityDeposit;
+  final String maintenanceCharges;
+  final String availableFrom;
+  final String preferredTenants;
+  final String pgSharing;
+  final String pgGender;
+  final String pgMeals;
+
+  /// Uploaded video file, and a video link (usually YouTube). Both optional.
+  final String videoFile;
+  final String videoUrl;
 
   const PropertyDetailsModel({
     required this.id,
@@ -95,7 +114,7 @@ class PropertyDetailsModel {
     this.galleryImages = const [],
     required this.floorPlanImage,
     this.locationImage,
-    this.amenities,
+    this.amenities = const [],
     required this.latitude,
     required this.longitude,
     this.rapidMetroDistance,
@@ -105,7 +124,29 @@ class PropertyDetailsModel {
     required this.creator,
     required this.createdAt,
     required this.createdBy,
+    this.reraNumber = '',
+    this.category = '',
+    this.subCategory = '',
+    this.carpetArea = '',
+    this.plotArea = '',
+    this.securityDeposit = '',
+    this.maintenanceCharges = '',
+    this.availableFrom = '',
+    this.preferredTenants = '',
+    this.pgSharing = '',
+    this.pgGender = '',
+    this.pgMeals = '',
+    this.videoFile = '',
+    this.videoUrl = '',
   });
+
+  /// Id of the YouTube video of [videoUrl], null when it is not a YouTube
+  /// link. Handles youtu.be/ID, watch?v=ID, shorts/ID, embed/ID and live/ID.
+  String? get youtubeId => RegExp(
+    r'(?:youtu\.be/|youtube\.com/(?:watch\?v=|shorts/|embed/|live/))([\w-]{11})',
+  ).firstMatch(videoUrl)?.group(1);
+
+  bool get hasVideo => videoFile.isNotEmpty || videoUrl.isNotEmpty;
 
   factory PropertyDetailsModel.fromJson(Map<String, dynamic> json) {
     return PropertyDetailsModel(
@@ -155,18 +196,43 @@ class PropertyDetailsModel {
           [],
       floorPlanImage: json['floor_plan_image'] ?? '',
       locationImage: json['location_image'],
-      amenities: json['amenities'],
+      amenities: [
+        if (json['amenities'] is List)
+          for (final item in json['amenities'] as List)
+            if ('${item ?? ''}'.trim() case final name when name.isNotEmpty)
+              name,
+      ],
       latitude: json['latitude']?.toString() ?? '',
       longitude: json['longitude']?.toString() ?? '',
       rapidMetroDistance: json['rapid_metro_distance']?.toString(),
       schoolDistance: json['school_distance']?.toString(),
       hospitalDistance: json['hospital_distance']?.toString(),
       isCompared: json['is_compared'] ?? false,
-      creator: Creator.fromJson(json['creator']),
+      creator: Creator.fromJson(json['creator'] is Map ? json['creator'] : {}),
       createdAt: json['created_at'] ?? '',
-      createdBy: json['created_by'],
+      createdBy: json['created_by'] ?? 0,
+      reraNumber: _text(json['rera_number']),
+      category: _text(
+        json['category'] is Map ? json['category']['name'] : null,
+      ),
+      subCategory: _text(
+        json['sub_category'] is Map ? json['sub_category']['name'] : null,
+      ),
+      carpetArea: _text(json['carpet_area']),
+      plotArea: _text(json['plot_area']),
+      securityDeposit: _text(json['security_deposit']),
+      maintenanceCharges: _text(json['maintenance_charges']),
+      availableFrom: _text(json['available_from']),
+      preferredTenants: _text(json['preferred_tenants']),
+      pgSharing: _text(json['pg_sharing']),
+      pgGender: _text(json['pg_gender']),
+      pgMeals: _text(json['pg_meals']),
+      videoFile: _text(json['video_file']),
+      videoUrl: _text(json['video_url']),
     );
   }
+
+  static String _text(dynamic value) => value?.toString().trim() ?? '';
 }
 
 class Creator {
@@ -176,6 +242,10 @@ class Creator {
   Creator({required this.id, required this.name, required this.role});
 
   factory Creator.fromJson(Map json) {
-    return Creator(id: json['id'], name: json['name'], role: json['role']);
+    return Creator(
+      id: json['id'] ?? 0,
+      name: json['name'] ?? '',
+      role: json['role'] ?? '',
+    );
   }
 }

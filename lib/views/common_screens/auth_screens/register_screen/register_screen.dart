@@ -1,6 +1,6 @@
 import 'package:flutter/gestures.dart';
 
-import '../../../../../utils/app_imports.dart';
+import '../../../../utils/app_imports.dart';
 import 'register_screen_controller.dart';
 
 class RegisterScreen extends StatefulWidget {

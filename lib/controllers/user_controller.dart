@@ -1,3 +1,4 @@
+import 'package:bhumi_manthan/controllers/auth_controller.dart';
 import 'package:bhumi_manthan/helpers/app_dialog.dart';
 import 'package:bhumi_manthan/shared_prefs/storage/auth_prefs.dart';
 import 'package:bhumi_manthan/shared_prefs/storage/user_storage.dart';
@@ -52,13 +53,33 @@ class UserController {
     user.value = UserStorage.getUserData();
   }
 
-  static Future<void> logout() async {
+  static Future<void> logoutWithConfirm() async {
     if (!await AppDialog.confirm(message: 'Are you sure to logout?')) {
       return;
     }
     AppLoader.show();
+    final success = await AuthController.logoutFromServer();
+    if (!success) {
+      AppLoader.close();
+      return;
+    }
     await _clearUserData();
     AppLoader.close();
+    Get.offAllNamed(AppRoutes.loginScreen);
+  }
+
+  static Future<void> deleteAccount(String otp) async {
+    AppLoader.show();
+    final res = await _api.post(
+      '/profile/delete',
+      payload: {'otp': otp},
+      showErrorToast: true,
+    );
+    if (!res.success) {
+      AppLoader.close();
+      return;
+    }
+    await _clearUserData();
     Get.offAllNamed(AppRoutes.loginScreen);
   }
 

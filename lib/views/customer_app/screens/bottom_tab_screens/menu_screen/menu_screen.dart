@@ -95,15 +95,23 @@ class _MenuScreenState extends State<MenuScreen>
                   ]),
 
                   const SizedBox(height: 24),
-
+                  menuSectionTitle('Account Actions'),
                   menuCard([
+                    MenuItem(
+                      icon: Icons.delete_forever_outlined,
+                      title: 'Delete Account',
+                      iconColor: Colors.red.shade600,
+                      titleColor: Colors.red.shade600,
+                      showArrow: false,
+                      onTap: () => Get.toNamed(AppRoutes.deleteAccountScreen),
+                    ),
                     MenuItem(
                       icon: Icons.logout_rounded,
                       title: 'Logout',
                       iconColor: Colors.red.shade600,
                       titleColor: Colors.red.shade600,
                       showArrow: false,
-                      onTap: () => UserController.logout(),
+                      onTap: () => UserController.logoutWithConfirm(),
                     ),
                   ]),
 

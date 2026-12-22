@@ -1,5 +1,5 @@
 import '../../../../../utils/app_imports.dart';
-import '../../auth_screens/otp_input_screen/widgets/custom_otp_widget.dart';
+import '../../../../common_screens/auth_screens/otp_input_screen/widgets/custom_otp_widget.dart';
 import 'get_organizer_number_screen_controller.dart';
 
 class GetOrganizerNumberScreen extends StatefulWidget {

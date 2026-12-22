@@ -1,5 +1,5 @@
 import 'package:bhumi_manthan/views/customer_app/screens/agent_contact_screens/submit_user_details/submit_user_details_controller.dart';
-import 'package:bhumi_manthan/views/customer_app/screens/auth_screens/otp_input_screen/widgets/custom_otp_widget.dart';
+import 'package:bhumi_manthan/views/common_screens/auth_screens/otp_input_screen/widgets/custom_otp_widget.dart';
 
 import '../../../../../utils/app_imports.dart';
 

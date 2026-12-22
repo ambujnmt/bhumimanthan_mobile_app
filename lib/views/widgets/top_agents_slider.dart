@@ -1,16 +1,23 @@
-import '../../../../../../utils/app_imports.dart';
-import '../home_screen_controller.dart';
+import '../../utils/app_imports.dart';
+import '../customer_app/models/nearby_agent_model.dart';
 
-class HomeBrokerSellerSlider extends StatelessWidget {
-  HomeBrokerSellerSlider({super.key});
-  final _con = Get.find<HomeScreenController>();
+/// Horizontal cards of the top brokers and sellers, from "/agents/nearby".
+/// Used on the home screen and the property details. Hidden when empty.
+class TopAgentsSlider extends StatelessWidget {
+  const TopAgentsSlider({
+    super.key,
+    required this.agents,
+    this.title = 'Top Brokers & Sellers',
+  });
+  final List<AgentModel> agents;
+  final String title;
 
   @override
   Widget build(BuildContext context) {
-    if (_con.agents.isEmpty) return const SizedBox.shrink();
+    if (agents.isEmpty) return const SizedBox.shrink();
 
     return SectionWidget(
-      title: 'Top Brokers & Sellers',
+      title: title,
       content: SizedBox(
         height: 210,
         child: ListView.separated(
@@ -18,10 +25,10 @@ class HomeBrokerSellerSlider extends StatelessWidget {
             horizontal: AppDimentions.defaultScreenPadding,
           ),
           scrollDirection: Axis.horizontal,
-          itemCount: _con.agents.length,
+          itemCount: agents.length,
           separatorBuilder: (_, _) => widthSpace12,
           itemBuilder: (context, index) {
-            final item = _con.agents[index];
+            final item = agents[index];
             return GestureDetector(
               onTap: () => Get.toNamed(
                 AppRoutes.brokerSellerDetailsScreen,
@@ -88,7 +95,7 @@ class HomeBrokerSellerSlider extends StatelessWidget {
                           color: grey.shade600,
                         ),
                         Text(
-                          item.cities.first,
+                          item.cities.isEmpty ? '' : item.cities.first,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(fontSize: 12, color: grey.shade600),
@@ -125,22 +132,4 @@ class HomeBrokerSellerSlider extends StatelessWidget {
       ),
     );
   }
-}
-
-class BrokerSeller {
-  final String name;
-  final String image;
-  final String location;
-  final double rating;
-  final int reviews;
-  final bool isVerified;
-
-  const BrokerSeller({
-    required this.name,
-    required this.image,
-    required this.location,
-    required this.rating,
-    required this.reviews,
-    this.isVerified = false,
-  });
 }

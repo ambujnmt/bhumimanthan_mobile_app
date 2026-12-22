@@ -1,4 +1,4 @@
-import '../../../../../utils/app_imports.dart';
+import '../../../../utils/app_imports.dart';
 import 'otp_input_screen_controller.dart';
 import 'widgets/custom_otp_widget.dart';
 

@@ -1,21 +1,30 @@
 import '../../../../../utils/app_imports.dart';
 
+/// Amenities of the property, as names from the API. Hidden when there are
+/// none.
 class PdsAmenities extends StatelessWidget {
-  const PdsAmenities({super.key});
+  const PdsAmenities({super.key, required this.items});
+  final List<String> items;
+
+  static const _previewCount = 4;
 
   @override
   Widget build(BuildContext context) {
+    if (items.isEmpty) return const SizedBox();
     return SectionWidget(
       title: 'Amenities',
-      onViewAll: () => Get.to(() => AllAmennitiesScreen()),
+      onViewAll: items.length > _previewCount
+          ? () => Get.to(() => AllAmennitiesScreen(items: items))
+          : null,
       padding: EdgeInsets.zero,
-      content: amenitiesGrid(amenities, maxToShow: 4),
+      content: amenitiesGrid(items, maxToShow: _previewCount),
     );
   }
 }
 
 class AllAmennitiesScreen extends StatefulWidget {
-  const AllAmennitiesScreen({super.key});
+  const AllAmennitiesScreen({super.key, required this.items});
+  final List<String> items;
 
   @override
   State<AllAmennitiesScreen> createState() => _AllAmennitiesScreenState();
@@ -30,20 +39,20 @@ class _AllAmennitiesScreenState extends State<AllAmennitiesScreen> {
       body: ListView(
         controller: sc,
         padding: EdgeInsets.all(AppDimentions.defaultScreenPadding),
-        children: [amenitiesGrid(amenities)],
+        children: [amenitiesGrid(widget.items)],
       ),
     );
   }
 }
 
-Widget amenitiesGrid(List<Map<String, dynamic>> amenities, {int? maxToShow}) {
+Widget amenitiesGrid(List<String> items, {int? maxToShow}) {
   return GridView.builder(
     shrinkWrap: true,
     padding: EdgeInsets.zero,
     physics: const NeverScrollableScrollPhysics(),
     itemCount: maxToShow != null
-        ? amenities.length.clamp(0, maxToShow)
-        : amenities.length,
+        ? items.length.clamp(0, maxToShow)
+        : items.length,
     gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
       maxCrossAxisExtent: 180,
       mainAxisExtent: 72,
@@ -51,7 +60,7 @@ Widget amenitiesGrid(List<Map<String, dynamic>> amenities, {int? maxToShow}) {
       mainAxisSpacing: 12,
     ),
     itemBuilder: (context, index) {
-      final amenity = amenities[index];
+      final name = items[index];
       return AppContainer(
         color: fromHex('f3f7fc'),
         borderRadius: 3,
@@ -59,16 +68,12 @@ Widget amenitiesGrid(List<Map<String, dynamic>> amenities, {int? maxToShow}) {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              amenity['icon'] as IconData,
-              size: 24,
-              color: Colors.blueGrey.shade700,
-            ),
+            Icon(amenityIcon(name), size: 24, color: Colors.blueGrey.shade700),
             const SizedBox(height: 6),
             Expanded(
               child: Center(
                 child: CustomText.kText(
-                  amenity['title'] as String,
+                  name,
                   lines: 2,
                   align: TextAlign.center,
                   size: 14,
@@ -83,29 +88,42 @@ Widget amenitiesGrid(List<Map<String, dynamic>> amenities, {int? maxToShow}) {
   );
 }
 
-final List<Map<String, dynamic>> amenities = [
-  {'title': 'Swimming Pool', 'icon': Icons.pool},
-  {'title': 'Gym', 'icon': Icons.fitness_center},
-  {'title': 'Parking', 'icon': Icons.local_parking},
-  {'title': '24/7 Security', 'icon': Icons.security},
-  {'title': 'Power Backup', 'icon': Icons.bolt},
-  {'title': 'Lift', 'icon': Icons.elevator},
-  {'title': 'Garden', 'icon': Icons.grass},
-  {'title': 'Children’s Play Area', 'icon': Icons.child_care},
-  {'title': 'Clubhouse', 'icon': Icons.apartment},
-  {'title': 'Jogging Track', 'icon': Icons.directions_run},
-  {'title': 'CCTV', 'icon': Icons.videocam},
-  {'title': 'Visitor Parking', 'icon': Icons.local_parking},
-  {'title': 'Fire Safety', 'icon': Icons.fire_extinguisher},
-  {'title': 'Water Supply', 'icon': Icons.water_drop},
-  {'title': 'Wi-Fi', 'icon': Icons.wifi},
-  {'title': 'Air Conditioning', 'icon': Icons.ac_unit},
-  {'title': 'Balcony', 'icon': Icons.balcony},
-  {'title': 'Terrace', 'icon': Icons.roofing},
-  {'title': 'Rainwater Harvesting', 'icon': Icons.water},
-  {'title': 'Solar Panels', 'icon': Icons.solar_power},
-  {'title': 'Community Hall', 'icon': Icons.groups},
-  {'title': 'Indoor Games', 'icon': Icons.sports_esports},
-  {'title': 'Restaurant', 'icon': Icons.restaurant},
-  {'title': 'Pet Friendly', 'icon': Icons.pets},
+/// Icon for an amenity name, found by a word in it. Checked in order, so the
+/// more specific words come first.
+IconData amenityIcon(String name) {
+  final text = name.toLowerCase();
+  for (final (words, icon) in _amenityIcons) {
+    if (words.any(text.contains)) return icon;
+  }
+  return Icons.check_circle_outline;
+}
+
+const _amenityIcons = <(List<String>, IconData)>[
+  (['pool', 'swim'], Icons.pool),
+  (['gym', 'fitness'], Icons.fitness_center),
+  (['power', 'backup', 'generator'], Icons.bolt),
+  (['lift', 'elevator'], Icons.elevator),
+  (['cctv', 'camera'], Icons.videocam),
+  (['security', 'guard', 'gated'], Icons.security),
+  (['parking'], Icons.local_parking),
+  (['club'], Icons.apartment),
+  (['garden', 'park', 'green', 'lawn'], Icons.grass),
+  (['play', 'kid', 'child'], Icons.child_care),
+  (['jog', 'track', 'walk'], Icons.directions_run),
+  (['fire'], Icons.fire_extinguisher),
+  (['rain', 'harvest'], Icons.water),
+  (['water'], Icons.water_drop),
+  (['wifi', 'wi-fi', 'internet'], Icons.wifi),
+  (['air', ' ac', 'cool'], Icons.ac_unit),
+  (['balcon'], Icons.balcony),
+  (['terrace', 'roof'], Icons.roofing),
+  (['solar'], Icons.solar_power),
+  (['hall', 'community'], Icons.groups),
+  (['game', 'sport', 'court'], Icons.sports_esports),
+  (['restaurant', 'cafe', 'food', 'meal'], Icons.restaurant),
+  (['pet'], Icons.pets),
+  (['laundry', 'washing'], Icons.local_laundry_service),
+  (['housekeep', 'clean'], Icons.cleaning_services),
+  (['intercom'], Icons.phone_in_talk),
+  (['shop', 'market', 'store'], Icons.storefront),
 ];

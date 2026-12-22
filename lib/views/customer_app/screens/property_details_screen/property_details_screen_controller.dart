@@ -5,6 +5,7 @@ import 'package:bhumi_manthan/utils/app_imports.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/compare_screen/compare_screen_controller.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/favorites_screen/favorites_screen_controller.dart';
 
+import '../../models/nearby_agent_model.dart';
 import '../../models/similar_properties_model.dart';
 
 class PropertyDetailsScreenController extends GetxController {
@@ -20,6 +21,18 @@ class PropertyDetailsScreenController extends GetxController {
   final agentNumber = Rxn<String>();
 
   List<SimilarPropertyModel> similarItems = <SimilarPropertyModel>[];
+
+  /// Top brokers and sellers, same list as the home screen.
+  final agents = <AgentModel>[].obs;
+
+  Future<void> _getTopAgents() async {
+    final res = await _api.get('/agents/nearby', queries: {'limit': '15'});
+    if (!res.success) return;
+    agents.value = JsonParser.parseList<AgentModel>(
+      res.data['data']['agents'],
+      (json) => AgentModel.fromJson(json),
+    );
+  }
 
   Future<void> _getData() async {
     final res = await _api.get('/properties/detail/$idOrSlug');
@@ -110,6 +123,8 @@ class PropertyDetailsScreenController extends GetxController {
 
   Future<void> refreshData() async {
     if (idOrSlug == null) return;
+    // Not waited for: the page does not need it to open.
+    _getTopAgents();
     isLoading(true);
     await _getData();
     isLoading(false);

@@ -38,6 +38,32 @@ class AddPropertyScreenController extends GetxController {
   static const minGalleryImages = 4;
   static const maxVideoMb = 30;
 
+  /// Same list, limits and order as the website form.
+  static const amenityOptions = [
+    'Lift',
+    'Power Backup',
+    'Parking',
+    'Visitor Parking',
+    '24x7 Security',
+    'CCTV',
+    'Gated Community',
+    'Intercom',
+    'Gym',
+    'Swimming Pool',
+    'Club House',
+    'Children Play Area',
+    'Garden / Park',
+    'Jogging Track',
+    'Indoor Games',
+    'Community Hall',
+    '24x7 Water Supply',
+    'Rain Water Harvesting',
+    'Fire Safety',
+    'Wi-Fi',
+  ];
+  static const maxAmenities = 40;
+  static const maxAmenityLength = 60;
+
   static const _seoFields = [
     'slug',
     'meta_title',
@@ -133,6 +159,16 @@ class AddPropertyScreenController extends GetxController {
   final _removedImages = <String>{};
 
   int get galleryCount => savedGallery.length + galleryImages.length;
+
+  /// Ticked and added amenities, in the order they were chosen.
+  final amenities = <String>[].obs;
+  final customAmenity = TextEditingController();
+  final amenityError = ''.obs;
+
+  /// Amenities typed by the user that are not in [amenityOptions].
+  List<String> get customAmenities => amenities
+      .where((e) => !amenityOptions.any((option) => _isSameAmenity(option, e)))
+      .toList();
 
   final useVideoLink = false.obs;
   final videoFile = Rxn<File>();
@@ -236,6 +272,8 @@ class AddPropertyScreenController extends GetxController {
     });
     final gallery = property['gallery_images'];
     savedGallery.assignAll(gallery is List ? gallery.map((e) => '$e') : []);
+
+    amenities.assignAll(_parseAmenities(property['amenities']));
 
     hasSavedVideoFile(valueOf('video_file').isNotEmpty);
     hasSavedVideoUrl(valueOf('video_url').isNotEmpty);
@@ -433,6 +471,68 @@ class AddPropertyScreenController extends GetxController {
     geoStatus(GeoStatus.found);
   }
 
+  // -------------------------------------------------------------- amenities
+
+  static bool _isSameAmenity(String a, String b) =>
+      a.trim().toLowerCase() == b.trim().toLowerCase();
+
+  bool hasAmenity(String name) => amenities.any((e) => _isSameAmenity(e, name));
+
+  /// Accepts a list of names or of {name}/{title} maps, or that list as JSON.
+  static List<String> _parseAmenities(dynamic value) {
+    if (value is String && value.trim().startsWith('[')) {
+      try {
+        value = jsonDecode(value);
+      } catch (_) {}
+    }
+    final result = <String>[];
+    if (value is! List) return result;
+    for (final item in value) {
+      final name =
+          '${item is Map ? item['name'] ?? item['title'] ?? '' : item ?? ''}'
+              .trim();
+      if (name.isNotEmpty && !result.any((e) => _isSameAmenity(e, name))) {
+        result.add(name);
+      }
+    }
+    return result;
+  }
+
+  void toggleAmenity(String name) {
+    amenityError('');
+    if (hasAmenity(name)) {
+      amenities.removeWhere((e) => _isSameAmenity(e, name));
+    } else if (amenities.length >= maxAmenities) {
+      amenityError('Max $maxAmenities amenities.');
+    } else {
+      amenities.add(name);
+    }
+  }
+
+  void addCustomAmenity() {
+    final name = customAmenity.text.replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (name.isEmpty) return;
+    if (name.length > maxAmenityLength) {
+      amenityError('Max $maxAmenityLength characters.');
+    } else if (hasAmenity(name)) {
+      amenityError('Already added.');
+    } else if (amenities.length >= maxAmenities) {
+      amenityError('Max $maxAmenities amenities.');
+    } else {
+      // A typed listed amenity is saved with the listed spelling.
+      amenities.add(
+        amenityOptions.firstWhereOrNull((e) => _isSameAmenity(e, name)) ?? name,
+      );
+      customAmenity.clear();
+      amenityError('');
+    }
+  }
+
+  /// Sent like the website does: an empty value clears the saved amenities.
+  Map<String, String> _amenityFields() => amenities.isEmpty
+      ? {'amenities': ''}
+      : {for (final (i, name) in amenities.indexed) 'amenities[$i]': name};
+
   // ------------------------------------------------------------------ media
 
   Future<void> pickImage(Rxn<PreparedImage> target) async {
@@ -582,6 +682,7 @@ class AddPropertyScreenController extends GetxController {
       'agent_verified': agentVerified.value ? '1' : '0',
       'is_featured': isFeatured.value ? '1' : '0',
       'is_luxury': isLuxury.value ? '1' : '0',
+      ..._amenityFields(),
       if (isEditing)
         ..._editFields(videoUrl)
       else if (useVideoLink.value && videoUrl.isNotEmpty)
@@ -686,6 +787,9 @@ class AddPropertyScreenController extends GetxController {
     mainImage.value = null;
     galleryImages.clear();
     floorPlanImage.value = null;
+    amenities.clear();
+    customAmenity.clear();
+    amenityError('');
     useVideoLink(false);
     videoFile.value = null;
     _syncRules();
@@ -696,6 +800,7 @@ class AddPropertyScreenController extends GetxController {
     for (final controller in text.values) {
       controller.dispose();
     }
+    customAmenity.dispose();
     super.onClose();
   }
 }

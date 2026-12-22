@@ -89,6 +89,7 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
             for (final section in apSections) _section(section, rules),
             _homepageSection(),
             _imagesSection(),
+            _amenitiesSection(),
             _videoSection(),
             _seoSection(),
           ],
@@ -499,6 +500,112 @@ class _AddPropertyScreenState extends State<AddPropertyScreen> {
             ),
           ],
       ],
+    );
+  }
+
+  Widget _amenitiesSection() {
+    final count = _con.amenities.length;
+    final custom = _con.customAmenities;
+
+    return formCard(
+      'Amenities',
+      subtitle:
+          'Tick what this property has. Shown on the property page. Optional.'
+          '${count > 0 ? ' ($count selected)' : ''}',
+      [
+        GridView(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          padding: EdgeInsets.zero,
+          gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+            mainAxisSpacing: 7,
+            crossAxisSpacing: 7,
+            maxCrossAxisExtent: 150,
+            childAspectRatio: 2.2,
+          ),
+          children: [
+            for (final name in AddPropertyScreenController.amenityOptions)
+              _amenityTile(name, isSelected: _con.hasAmenity(name)),
+            // Added amenities are always selected; tapping removes them.
+            for (final name in custom)
+              _amenityTile(name, isSelected: true, isCustom: true),
+          ],
+        ),
+        heightSpace15,
+        AppTextfield(
+          label: 'Add other amenity',
+          hintText: 'e.g. Sea View',
+          controller: _con.customAmenity,
+          maxLines: 1,
+          bottomPad: 0,
+          capitalization: TextCapitalization.words,
+          inputAction: TextInputAction.done,
+          inputFormatters: [
+            LengthLimitingTextInputFormatter(
+              AddPropertyScreenController.maxAmenityLength,
+            ),
+          ],
+          onChanged: (_) => _con.amenityError(''),
+        ),
+        heightSpace15,
+        CustomButton(
+          height: 48,
+          text: 'Add',
+          textSize: 14,
+          onTap: () {
+            closeKeyboard();
+            _con.addCustomAmenity();
+          },
+        ),
+        formErrorText(_con.amenityError.value),
+      ],
+    );
+  }
+
+  Widget _amenityTile(
+    String name, {
+    required bool isSelected,
+    bool isCustom = false,
+  }) {
+    return Material(
+      color: isSelected ? AppColors.primary.withValues(alpha: .1) : white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+        side: BorderSide(color: isSelected ? AppColors.primary : grey.shade300),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _con.toggleAmenity(name),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          child: Row(
+            children: [
+              Icon(
+                isCustom
+                    ? Icons.close
+                    : isSelected
+                    ? Icons.check_box
+                    : Icons.check_box_outline_blank,
+                size: 18,
+                color: isCustom
+                    ? red
+                    : isSelected
+                    ? AppColors.primary
+                    : grey.shade400,
+              ),
+              widthSpace4,
+              Expanded(
+                child: CustomText.kText(
+                  name,
+                  size: 12,
+                  lines: 2,
+                  color: isSelected ? AppColors.secondary : AppColors.subtitle,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 

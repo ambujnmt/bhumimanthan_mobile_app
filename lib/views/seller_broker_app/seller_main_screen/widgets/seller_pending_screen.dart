@@ -119,7 +119,7 @@ class SellerPendingScreen extends StatelessWidget {
                         color: red.shade50,
                         textColor: red.shade600,
                         border: Border.all(color: red.shade100),
-                        onTap: UserController.logout,
+                        onTap: UserController.logoutWithConfirm,
                       ),
                     ],
                   ),

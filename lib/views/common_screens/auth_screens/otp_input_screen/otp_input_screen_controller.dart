@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import '../../../../../utils/app_imports.dart';
+import '../../../../utils/app_imports.dart';
 
 class OtpInputScreenController extends GetxController {
   final args = (Get.arguments ?? OtpInputArguments()) as OtpInputArguments;

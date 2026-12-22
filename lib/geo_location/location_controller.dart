@@ -1,5 +1,9 @@
 import 'package:bhumi_manthan/views/customer_app/models/ip_details_model.dart';
 import 'package:bhumi_manthan/utils/app_imports.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import '../views/customer_app/screens/bottom_tab_screens/home_screen/home_screen_controller.dart';
+import 'location_helper.dart';
 
 class LocationController {
   static final _api = ApiServices();
@@ -15,7 +19,7 @@ class LocationController {
     debugPrint('location set to: ${currentLocation.value?.toJson()}');
   }
 
-  static Future<bool> getCityFromIp() async {
+  static Future<bool> _getCityFromIp() async {
     final res = await _api.get('/location/detect');
     if (!res.success) return false;
 
@@ -39,6 +43,44 @@ class LocationController {
     );
 
     return true;
+  }
+
+  static Future<void> init() async {
+    final granted = await LocationHelper.isLocationGranted();
+
+    if (granted) {
+      _getGpsLocation();
+      return;
+    }
+
+    final old = currentLocation;
+    await _getCityFromIp();
+    if (old.value?.city == currentLocation.value?.city) return;
+
+    findController<HomeScreenController>()?.refreshData();
+  }
+
+  static Future<void> _getGpsLocation() async {
+    final l = await LocationHelper.getCurrentLocation();
+    if (l == null) return;
+
+    final city = await LocationHelper.getCityFromLatLng(
+      LatLng(l.latitude, l.longitude),
+    );
+
+    final old = currentLocation;
+
+    await setLocation(
+      SavedLocation(
+        lat: l.latitude.toString(),
+        lng: l.longitude.toString(),
+        city: city,
+      ),
+    );
+
+    if (old.value?.city == currentLocation.value?.city) return;
+
+    findController<HomeScreenController>()?.refreshData();
   }
 }
 

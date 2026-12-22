@@ -39,6 +39,7 @@ abstract class AppRoutes {
   static const submitUserDetails = '/get-agent-contact';
   // static const agentContactDetailsScreen = '/agent-contact-details';
   static const brokerSellerDetailsScreen = '/agent-details';
+  static const deleteAccountScreen = '/delete-account';
 }
 
 //////////////////////////////////////////////

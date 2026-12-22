@@ -7,7 +7,7 @@ import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/home
 import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/home_screen/widgets/luxury_perperties.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/home_screen/widgets/popular_cities_widget.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/home_screen/widgets/premium_projects.dart';
-import 'widgets/home_broker_seller_widget.dart';
+import '../../../../widgets/top_agents_slider.dart';
 import 'widgets/video_section.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -153,7 +153,7 @@ class _HomeScreenState extends State<HomeScreen>
                           heightSpace20,
                           BlogsWidget(),
                           heightSpace20,
-                          HomeBrokerSellerSlider(),
+                          TopAgentsSlider(agents: _con.agents),
                           heightSpace20,
                           VideoSection(videos: _con.videos),
                           heightSpace100,

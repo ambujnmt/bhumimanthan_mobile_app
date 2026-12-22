@@ -1,3 +1,4 @@
+import 'package:bhumi_manthan/views/common_screens/delete_account_screen/delete_account_screen.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/about_us/about_us.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/faqs/faqs.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/agent_contact_screens/submit_user_details/submit_user_details.dart';
@@ -5,9 +6,9 @@ import 'package:bhumi_manthan/views/customer_app/screens/all_blogs_screen/all_bl
 import 'package:bhumi_manthan/views/customer_app/screens/all_cities_screen/all_cities_screen.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/all_luxury_properties_screen/all_luxury_properties_screen.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/all_properties_in_city/all_properties_in_city.dart';
-import 'package:bhumi_manthan/views/customer_app/screens/auth_screens/forget_password_screen/forget_password_screen.dart';
-import 'package:bhumi_manthan/views/customer_app/screens/auth_screens/login_screen/login_screen.dart';
-import 'package:bhumi_manthan/views/customer_app/screens/auth_screens/welcome_screen/welcome_screen.dart';
+import 'package:bhumi_manthan/views/common_screens/auth_screens/forget_password_screen/forget_password_screen.dart';
+import 'package:bhumi_manthan/views/common_screens/auth_screens/login_screen/login_screen.dart';
+import 'package:bhumi_manthan/views/common_screens/auth_screens/welcome_screen/welcome_screen.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/blog_details_screen/blog_details_screen.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/chat_history_screen/chat_history_screen.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/compare_screen/compare_screen.dart';
@@ -39,9 +40,9 @@ import 'package:bhumi_manthan/views/seller_broker_app/seller_main_screen/seller_
 import '../utils/app_imports.dart';
 import '../views/customer_app/screens/all_featured_properties_screen/all_featured_properties_screen.dart';
 import '../views/customer_app/screens/all_projects/all_projects.dart';
-import '../views/customer_app/screens/auth_screens/otp_input_screen/otp_input_screen.dart';
-import '../views/customer_app/screens/auth_screens/register_screen/register_screen.dart';
-import '../views/customer_app/screens/auth_screens/splash_screen/splash_screen.dart';
+import '../views/common_screens/auth_screens/otp_input_screen/otp_input_screen.dart';
+import '../views/common_screens/auth_screens/register_screen/register_screen.dart';
+import '../views/common_screens/auth_screens/splash_screen/splash_screen.dart';
 import '../views/customer_app/screens/edit_profile_screen/edit_profile_screen.dart';
 import '../views/customer_app/screens/network_image_view_screen/network_image_view_screen.dart';
 import '../views/customer_app/screens/property_details_screen/property_details_screen.dart';
@@ -149,6 +150,10 @@ class AppPages {
     GetPage(
       name: AppRoutes.eventDetailsScreen,
       page: () => EventDetailsScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.deleteAccountScreen,
+      page: () => DeleteAccountScreen(),
     ),
 
     //////////////////////////////////////////////

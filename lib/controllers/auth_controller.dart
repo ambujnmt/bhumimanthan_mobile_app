@@ -1,5 +1,5 @@
 import 'package:bhumi_manthan/shared_prefs/storage/user_storage.dart';
-import 'package:bhumi_manthan/views/customer_app/screens/auth_screens/otp_input_screen/otp_input_screen_controller.dart';
+import 'package:bhumi_manthan/views/common_screens/auth_screens/otp_input_screen/otp_input_screen_controller.dart';
 
 import '../utils/app_imports.dart';
 
@@ -80,6 +80,7 @@ class AuthController {
     final res = await ApiServices().post(
       '/auth/firebase-login',
       payload: {'id_token': idToken, 'role': 'customer'},
+      showErrorToast: true,
     );
     if (!res.success) {
       AppLoader.close();
@@ -114,5 +115,11 @@ class AuthController {
     );
     if (!res.success) return null;
     return res.data['data']['verification_token'];
+  }
+
+  static Future<bool> logoutFromServer() async {
+    final res = await _api.post('/logout', showErrorToast: true);
+    if (res.code == 401) return true;
+    return res.success;
   }
 }

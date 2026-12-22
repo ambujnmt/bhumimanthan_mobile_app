@@ -4,8 +4,11 @@ import '../../../../../../utils/app_imports.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 
 class PdsImageWidget extends StatefulWidget {
-  const PdsImageWidget({super.key, this.images = const ['']});
+  const PdsImageWidget({super.key, this.images = const [''], this.onPlayVideo});
   final List<String> images;
+
+  /// Shows a video button on the slider when set.
+  final VoidCallback? onPlayVideo;
 
   @override
   State<PdsImageWidget> createState() => _PdsImageWidgetState();
@@ -98,6 +101,39 @@ class _PdsImageWidgetState extends State<PdsImageWidget> {
             ),
           ),
         ),
+        if (widget.onPlayVideo != null)
+          Positioned(
+            right: AppDimentions.defaultScreenPadding,
+            bottom: AppDimentions.boxRadiusXL + 8,
+            child: Material(
+              color: black.withValues(alpha: .6),
+              shape: const StadiumBorder(),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: widget.onPlayVideo,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 6, 14, 6),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.play_circle_fill_rounded,
+                        size: 24,
+                        color: white,
+                      ),
+                      widthSpace6,
+                      CustomText.kText(
+                        'Video',
+                        size: 13,
+                        weight: FontWeight.w700,
+                        color: white,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
       ],
     );
   }

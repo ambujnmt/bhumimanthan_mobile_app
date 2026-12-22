@@ -1,6 +1,6 @@
 import 'package:pinput/pinput.dart';
 
-import '../../../../../../utils/app_imports.dart';
+import '../../../../../utils/app_imports.dart';
 
 class CustomPinput extends StatelessWidget {
   final int length;

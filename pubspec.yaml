@@ -39,6 +39,7 @@ dependencies:
   image: ^4.13.1
   file_selector: ^1.1.0
   font_awesome_flutter: ^11.0.0
+  video_player: ^2.14.1
   # flutter_html: ^3.0.0
 
 dev_dependencies:

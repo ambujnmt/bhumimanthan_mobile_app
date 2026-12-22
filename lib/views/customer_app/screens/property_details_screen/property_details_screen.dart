@@ -1,13 +1,15 @@
 import 'package:bhumi_manthan/views/customer_app/screens/property_details_screen/widgets/pds_about_widget.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/property_details_screen/widgets/pds_amenities.dart';
 // import 'package:bhumi_manthan/views/screens/property_details_screen/widgets/pds_bhk_and_type.dart';
-// import 'package:bhumi_manthan/views/screens/property_details_screen/widgets/pds_floor_plan.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/property_details_screen/widgets/pds_floor_plan.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/property_details_screen/widgets/pds_video_screen.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/property_details_screen/widgets/pds_location_widget.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/property_details_screen/widgets/pds_property_details.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/property_details_screen/widgets/pds_seller_widget.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/property_details_screen/widgets/pds_similar_properties.dart';
 
 import '../../../../utils/app_imports.dart';
+import '../../../widgets/top_agents_slider.dart';
 import 'property_details_screen_controller.dart';
 import 'widgets/pds_image_widget.dart';
 
@@ -81,6 +83,9 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                       images: _con.data.value!.galleryImages.isNotEmpty
                           ? _con.data.value!.galleryImages
                           : [_con.data.value?.mainImage ?? ''],
+                      onPlayVideo: _con.data.value!.hasVideo
+                          ? () => openPropertyVideo(_con.data.value!)
+                          : null,
                     ),
                     Transform.translate(
                       offset: const Offset(0, -AppDimentions.boxRadiusXL),
@@ -102,7 +107,13 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                               children: [
                                 Expanded(
                                   child: CustomText.kText(
-                                    _con.data.value!.configuration,
+                                    [
+                                      _con.data.value!.listingType.isEmpty
+                                          ? ''
+                                          : 'For ${_con.data.value!.listingType}',
+                                      _con.data.value!.configuration,
+                                      _con.data.value!.propertyType,
+                                    ].where((e) => e.isNotEmpty).join(' • '),
                                     size: 12,
                                     weight: FontWeight.bold,
                                     color: AppColors.primary,
@@ -157,7 +168,11 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                                 widthSpace2,
                                 Expanded(
                                   child: CustomText.kText(
-                                    _con.data.value!.location,
+                                    [
+                                      _con.data.value!.location,
+                                      _con.data.value!.city,
+                                      _con.data.value!.state,
+                                    ].where((e) => e.isNotEmpty).join(', '),
                                     size: 14,
                                     color: AppColors.subtitle,
                                   ),
@@ -165,13 +180,39 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                               ],
                             ),
                             heightSpace10,
-                            CustomText.kText(
-                              formatPrice(_con.data.value!.price),
-                              size: 25,
-                              color: AppColors.primary,
-                              weight: FontWeight.w800,
-                              family: CustomFonts.outfit,
+                            Text.rich(
+                              TextSpan(
+                                text: formatPrice(
+                                  _con.data.value!.price,
+                                  decimalDigits: 0,
+                                ),
+                                children: [
+                                  if (_con.data.value!.listingType == 'Rent')
+                                    TextSpan(
+                                      text: ' /month',
+                                      style: CustomText.kTextStyle(
+                                        size: 14,
+                                        color: AppColors.subtitle,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                              style: CustomText.kTextStyle(
+                                size: 25,
+                                color: AppColors.primary,
+                                weight: FontWeight.w800,
+                                family: CustomFonts.outfit,
+                              ),
                             ),
+                            if ((num.tryParse(_con.data.value!.pricePerSqft) ??
+                                    0) >
+                                0)
+                              CustomText.kText(
+                                '${formatPrice(_con.data.value!.pricePerSqft, decimalDigits: 0)} per sq.ft',
+                                size: 13,
+                                weight: FontWeight.w600,
+                                color: AppColors.subtitle,
+                              ),
                             CustomText.kText(
                               'Posted ${timeAgo(_con.data.value!.createdAt)}',
                               size: 12,
@@ -272,11 +313,11 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                             heightSpace14,
                             PdsPropertyDetails(con: _con),
                             heightSpace10,
-                            PdsAmenities(),
-                            // heightSpace10,
-                            // PdsFloorPlan(con: _con),
-                            // heightSpace10,
-                            // PdsBhkAndType(con: _con),
+                            PdsAmenities(items: _con.data.value!.amenities),
+                            if (_con.data.value!.floorPlanImage.isNotEmpty) ...[
+                              heightSpace10,
+                              PdsFloorPlan(con: _con),
+                            ],
                             heightSpace10,
                             PdsLocationWidget(con: _con),
                             // AppContainer(
@@ -296,6 +337,11 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                     // BrokerSellerSlider(items: _brokerSellerList),
                     // heightSpace17,
                     PdsSimilarProperties(con: _con),
+                    // Read here so that the list shows once it has loaded.
+                    if (_con.agents.isNotEmpty) ...[
+                      heightSpace20,
+                      TopAgentsSlider(agents: _con.agents.toList()),
+                    ],
                     heightSpace100,
                   ],
                 ),
