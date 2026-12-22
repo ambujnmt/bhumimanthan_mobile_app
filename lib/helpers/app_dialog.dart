@@ -10,6 +10,8 @@ class AppDialog {
     bool barrierDismissible = false,
     Color? positiveButtonColor,
     Color? negativeButtonColor,
+    Color? titleColor,
+    Widget? icon,
   }) async {
     if (Get.isDialogOpen ?? false) return null; // avoid duplicate dialogs
 
@@ -24,7 +26,8 @@ class AppDialog {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CustomText.kText(title, size: 18),
+                if (icon != null) ...[icon, heightSpace10],
+                CustomText.kText(title, size: 18, color: titleColor),
                 heightSpace5,
                 CustomText.kText(
                   message,
@@ -112,6 +115,7 @@ class AppDialog {
       message: message,
       confirmText: 'Close',
       showCancelButton: false,
+      titleColor: red,
     );
   }
 }

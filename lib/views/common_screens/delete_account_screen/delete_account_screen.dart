@@ -168,7 +168,6 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
         heightSpace20,
         CustomButton(
           text: 'Delete My Account',
-          leftIcon: Icons.delete_forever_outlined,
           color: red,
           onTap: _con.deleteNow,
         ),

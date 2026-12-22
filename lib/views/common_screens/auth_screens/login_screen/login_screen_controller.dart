@@ -11,8 +11,6 @@ class LoginScreenController extends GetxController {
   final passError = ''.obs;
 
   Future<void> onSubmit() async {
-    // Get.toNamed(AppRoutes.mainScreen);
-    // return;
     if (!_validateForm()) return;
     closeKeyboard();
     AuthController.login(emailController.text, passController.text);

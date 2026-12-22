@@ -1,3 +1,4 @@
+import 'package:bhumi_manthan/helpers/app_dialog.dart';
 import 'package:bhumi_manthan/shared_prefs/storage/user_storage.dart';
 import 'package:bhumi_manthan/views/common_screens/auth_screens/otp_input_screen/otp_input_screen_controller.dart';
 
@@ -31,17 +32,32 @@ class AuthController {
     final res = await _api.post(
       '/login',
       payload: {"login": email, "password": password},
-      showErrorToast: true,
     );
-    await AppLoader.close();
 
-    if (res.code == 403 &&
-        res.data['message'] ==
-            'Please verify your email with OTP before login.') {
-      final success = await _verifyEmail(email);
-      if (success) login(email, password);
+    if (res.code == 403) {
+      await AppLoader.close();
+
+      if (res.data['message'] ==
+          'Please verify your email with OTP before login.') {
+        final success = await _verifyEmail(email);
+        if (success) login(email, password);
+        return;
+      }
+
+      AppDialog.error(
+        getErrorMessageFromRes(res.data),
+        title: 'Account Access Restricted',
+      );
       return;
     }
+
+    await AppLoader.close();
+
+    if (!res.success) {
+      AppToast.error(getErrorMessageFromRes(res.data));
+      return;
+    }
+
     if (!res.success) return;
     AppLoader.show();
     await UserStorage.setToken(res.data['data']['token']);
@@ -80,10 +96,20 @@ class AuthController {
     final res = await ApiServices().post(
       '/auth/firebase-login',
       payload: {'id_token': idToken, 'role': 'customer'},
-      showErrorToast: true,
+      // showErrorToast: true,
     );
+    if (res.code == 403) {
+      AppLoader.close();
+      AppDialog.error(
+        getErrorMessageFromRes(res.data),
+        title: 'Account Access Restricted',
+      );
+      return;
+    }
+
     if (!res.success) {
       AppLoader.close();
+      AppToast.error(getErrorMessageFromRes(res.data));
       return;
     }
     await UserStorage.setToken(res.data['data']['token']);

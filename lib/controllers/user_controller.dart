@@ -80,6 +80,8 @@ class UserController {
       return;
     }
     await _clearUserData();
+    await AppLoader.close();
+    AppToast.error('Account deleted.');
     Get.offAllNamed(AppRoutes.loginScreen);
   }
 
