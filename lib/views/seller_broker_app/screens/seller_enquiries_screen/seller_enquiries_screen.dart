@@ -69,20 +69,28 @@ class _SellerEnquiriesScreenState extends State<SellerEnquiriesScreen> {
           heightSpace12,
         ],
         if (items.isEmpty)
-          SizedBox(
-            height: 300,
-            child: Center(
-              child: CustomText.kText(
-                _con.showUnreadOnly.value
-                    ? 'No unread enquiries.'
-                    : _isEvent
-                    ? 'No registrations yet.'
-                    : 'No enquiries yet.',
-                size: 13,
-                color: grey,
-              ),
-            ),
+          NoDataAvailable(
+            isScrollable: false,
+            message: _con.showUnreadOnly.value
+                ? 'No unread enquiries.'
+                : _isEvent
+                ? 'No registrations yet.'
+                : 'No enquiries yet.',
           ),
+        // SizedBox(
+        //   height: 300,
+        //   child: Center(
+        //     child: CustomText.kText(
+        //       _con.showUnreadOnly.value
+        //           ? 'No unread enquiries.'
+        //           : _isEvent
+        //           ? 'No registrations yet.'
+        //           : 'No enquiries yet.',
+        //       size: 13,
+        //       color: grey,
+        //     ),
+        //   ),
+        // ),
         for (final (i, enquiry) in items.indexed) ...[
           if (i > 0) heightSpace12,
           _card(enquiry),
