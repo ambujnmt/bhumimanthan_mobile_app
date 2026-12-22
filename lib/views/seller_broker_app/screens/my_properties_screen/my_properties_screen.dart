@@ -25,7 +25,7 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen>
     super.build(context);
     return Scaffold(
       appBar: CustomAppbar(
-        title: 'My Properties',
+        title: 'Properties',
         showLeading: false,
         scrollController: controller.scrollController,
       ),

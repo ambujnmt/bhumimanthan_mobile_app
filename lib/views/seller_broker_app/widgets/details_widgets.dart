@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../utils/app_imports.dart';
+import '../models/listing_response_model.dart';
 import 'form_widgets.dart';
 
 // Widgets and helpers shared by the property, project and event details.
@@ -363,6 +364,91 @@ class _DetailsGalleryState extends State<DetailsGallery> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// One enquiry, registration or visit booking: who, when, how to reach them,
+/// and a call button. [header] goes above the name, such as the listing title.
+class ListingResponseTile extends StatelessWidget {
+  final ListingResponse item;
+  final bool showAttendees;
+  final Widget? header;
+
+  const ListingResponseTile({
+    super.key,
+    required this.item,
+    this.showAttendees = false,
+    this.header,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final time = item.timeLabel.isNotEmpty
+        ? item.timeLabel
+        : timeAgo(item.createdAt?.toIso8601String());
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (header != null) ...[header!, heightSpace6],
+              Row(
+                children: [
+                  Flexible(
+                    child: CustomText.kText(
+                      item.name.isEmpty ? 'No name' : item.name,
+                      size: 14,
+                      lines: 1,
+                      weight: FontWeight.w700,
+                    ),
+                  ),
+                  widthSpace8,
+                  if (item.status.isNotEmpty)
+                    detailsChip(firstCap(item.status), switch (item.status) {
+                      'confirmed' || 'completed' => green,
+                      'cancelled' => red,
+                      _ => deepOrange,
+                    })
+                  else if (!item.isRead)
+                    detailsChip('New', red),
+                ],
+              ),
+              heightSpace2,
+              CustomText.kText(
+                showAttendees ? '$time • ${item.attendees} attending' : time,
+                size: 12,
+                color: grey,
+              ),
+              for (final text in [item.phone, item.email])
+                if (text.isNotEmpty) ...[
+                  heightSpace2,
+                  CustomText.kText(text, size: 13, lines: 1),
+                ],
+              if (item.message.isNotEmpty) ...[
+                heightSpace4,
+                CustomText.kText(
+                  item.message,
+                  size: 13,
+                  lines: 4,
+                  color: AppColors.subtitle,
+                ),
+              ],
+            ],
+          ),
+        ),
+        if (item.phone.isNotEmpty)
+          IconButton(
+            tooltip: 'Call',
+            onPressed: () => makePhoneCall(item.phone),
+            style: IconButton.styleFrom(
+              backgroundColor: green.withValues(alpha: .1),
+            ),
+            icon: const Icon(Icons.call_outlined, size: 20, color: green),
+          ),
+      ],
     );
   }
 }

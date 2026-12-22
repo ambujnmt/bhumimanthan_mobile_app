@@ -9,6 +9,14 @@ class UserModel {
   final bool isVerified;
   final String status;
 
+  /// Public id shown to the user, such as "SEL1009".
+  final String? memberId;
+
+  /// Role given by the admin to a seller or broker. Their dashboard stays
+  /// locked until it is set.
+  final dynamic adminRoleId;
+  final dynamic adminRole;
+
   UserModel({
     required this.id,
     required this.name,
@@ -19,7 +27,18 @@ class UserModel {
     required this.isVerified,
     required this.status,
     this.profileImage,
+    this.memberId,
+    this.adminRoleId,
+    this.adminRole,
   });
+
+  /// Same rule as the website: a super admin always has a dashboard, a seller
+  /// or broker only once the admin has assigned them a role.
+  bool get hasDashboardAccess =>
+      role == 'super_admin' || (_isFilled(adminRoleId) || _isFilled(adminRole));
+
+  static bool _isFilled(dynamic value) =>
+      value != null && value != false && value != 0 && '$value'.isNotEmpty;
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
@@ -32,6 +51,9 @@ class UserModel {
       isVerified: json['is_verified'] ?? false,
       status: json['status'] ?? '',
       profileImage: json['profile_image'],
+      memberId: json['member_id']?.toString(),
+      adminRoleId: json['admin_role_id'],
+      adminRole: json['admin_role'],
     );
   }
 
@@ -46,6 +68,9 @@ class UserModel {
       'is_verified': isVerified,
       'status': status,
       'profile_image': profileImage,
+      'member_id': memberId,
+      'admin_role_id': adminRoleId,
+      'admin_role': adminRole,
     };
   }
 }

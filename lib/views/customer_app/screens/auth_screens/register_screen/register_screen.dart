@@ -26,12 +26,50 @@ class _RegisterScreenState extends State<RegisterScreen> {
             family: CustomFonts.outfit,
           ),
           CustomText.kText(
-            'Register to Continue',
+            'Enter your details to Continue',
             size: 16,
             color: AppColors.subtitle,
           ),
           heightSpace30,
+          CustomText.kText('Register as', size: 14, weight: FontWeight.w600),
+          heightSpace8,
+          Obx(
+            () => Row(
+              children: [
+                for (final MapEntry(key: value, value: label)
+                    in RegisterScreenController.roles.entries) ...[
+                  if (value != RegisterScreenController.roles.keys.first)
+                    widthSpace8,
+                  Expanded(
+                    child: ChoiceChip(
+                      label: SizedBox(
+                        width: double.infinity,
+                        child: Text(label, textAlign: TextAlign.center),
+                      ),
+                      selected: _con.role.value == value,
+                      showCheckmark: false,
+                      selectedColor: AppColors.primary.withValues(alpha: .12),
+                      side: BorderSide(
+                        color: _con.role.value == value
+                            ? AppColors.primary
+                            : grey.shade300,
+                      ),
+                      labelStyle: TextStyle(
+                        color: _con.role.value == value
+                            ? AppColors.primary
+                            : Colors.black87,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      onSelected: (_) => _con.role(value),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          heightSpace20,
           AppTextfield(
+            maxLines: 1,
             isRequired: true,
             hintText: 'Name',
             inputType: TextInputType.name,
@@ -39,6 +77,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             errorText: _con.nameError,
           ),
           AppTextfield(
+            maxLines: 1,
             isRequired: true,
             hintText: 'Email address',
             inputType: TextInputType.emailAddress,
@@ -46,26 +85,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
             errorText: _con.emailError,
           ),
           AppTextfield(
+            maxLines: 1,
             hintText: 'Mobile Number (Optional)',
             inputType: TextInputType.phone,
             controller: _con.phoneController,
             errorText: _con.phoneError,
           ),
           AppTextfield(
+            maxLines: 1,
             isRequired: true,
             useObscure: true,
             hintText: 'Password',
             controller: _con.passController,
             errorText: _con.passError,
           ),
-          AppTextfield(
-            isRequired: true,
-            useObscure: true,
-            bottomPad: 0,
-            hintText: 'Confirm password',
-            controller: _con.cPassController,
-            errorText: _con.cPassError,
-          ),
+          // AppTextfield(
+          //   isRequired: true,
+          //   useObscure: true,
+          //   bottomPad: 0,
+          //   hintText: 'Confirm password',
+          //   controller: _con.cPassController,
+          //   errorText: _con.cPassError,
+          // ),
           heightSpace10,
           Obx(
             () => Row(

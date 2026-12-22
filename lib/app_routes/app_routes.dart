@@ -52,4 +52,6 @@ class SellerRoutes {
   static const propertyDetailsScreen = '/seller-property-details';
   static const projectDetailsScreen = '/seller-project-details';
   static const eventDetailsScreen = '/seller-event-details';
+  static const enquiriesScreen = '/seller-enquiries';
+  static const enquiryDetailsScreen = '/seller-enquiry-details';
 }

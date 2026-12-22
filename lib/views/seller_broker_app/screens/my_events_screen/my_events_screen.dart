@@ -32,7 +32,7 @@ class _MyEventsScreenState extends State<MyEventsScreen>
     super.build(context);
     return Scaffold(
       appBar: CustomAppbar(
-        title: 'My Events',
+        title: 'Events',
         showLeading: false,
         scrollController: controller.scrollController,
       ),

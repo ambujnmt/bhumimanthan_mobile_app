@@ -2,6 +2,7 @@ import 'package:bhumi_manthan/views/widgets/user_profile_card.dart';
 
 import '../../../../utils/app_imports.dart';
 import '../../../widgets/social_links.dart';
+import '../../helpers/seller_listing.dart';
 
 class SellerMenuScreen extends StatefulWidget {
   const SellerMenuScreen({super.key});
@@ -47,6 +48,30 @@ class _SellerMenuScreenState extends State<SellerMenuScreen>
               icon: Icons.notifications_none_rounded,
               title: 'Notifications',
               onTap: () => navigate(AppRoutes.notificationsScreen),
+            ),
+          ]),
+
+          const SizedBox(height: 24),
+
+          menuSectionTitle('ENQUIRIES'),
+          menuCard([
+            MenuItem(
+              icon: Icons.home_work_outlined,
+              title: 'Property Enquiries',
+              subtitle: 'Leads received on your properties',
+              onTap: () => openEnquiries(SellerListing.property),
+            ),
+            MenuItem(
+              icon: Icons.apartment_outlined,
+              title: 'Project Enquiries',
+              subtitle: 'Leads received on your projects',
+              onTap: () => openEnquiries(SellerListing.project),
+            ),
+            MenuItem(
+              icon: Icons.event_outlined,
+              title: 'Event Enquiries',
+              subtitle: 'Registrations for your events',
+              onTap: () => openEnquiries(SellerListing.event),
             ),
           ]),
 
@@ -117,6 +142,10 @@ class _SellerMenuScreenState extends State<SellerMenuScreen>
 
 void navigate(String route) {
   Get.toNamed(route);
+}
+
+void openEnquiries(SellerListing type) {
+  Get.toNamed(SellerRoutes.enquiriesScreen, arguments: type);
 }
 
 Widget menuSectionTitle(String title) {

@@ -40,7 +40,7 @@ class _MyProjectsScreenState extends State<MyProjectsScreen>
     super.build(context);
     return Scaffold(
       appBar: CustomAppbar(
-        title: 'My Projects',
+        title: 'Projects',
         showLeading: false,
         scrollController: controller.scrollController,
       ),

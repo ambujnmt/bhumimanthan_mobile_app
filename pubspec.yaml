@@ -61,7 +61,6 @@ flutter:
     - .env
     - assets/
     - assets/images/
-    - assets/images/about/
     - assets/icons/
 
   # example:

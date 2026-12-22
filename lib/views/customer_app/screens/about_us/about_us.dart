@@ -15,11 +15,14 @@ class _AboutUsState extends State<AboutUs> {
   final _isLoading = true.obs;
   final _about = Rxn<Map>();
 
+  /// Pictures of the page, set in the admin panel: hero, story_1, story_2,
+  /// card_1 to card_3, features and contact.
+  final _images = Rxn<Map>();
+
   /// Has the contact details, and the intro when the about page has none.
   final _footer = Rxn<Map>();
 
   static const _website = 'https://bhumimanthan.vercel.app';
-  static const _images = 'assets/images/about';
 
   // Colours of the website.
   static const _navy = Color(0xff001737);
@@ -61,23 +64,30 @@ class _AboutUsState extends State<AboutUs> {
   }
 
   Future<void> _getData() async {
-    final [about, footer] = await Future.wait([
-      _fetch('/settings/about', 'about'),
-      _fetch('/settings/footer', 'footer'),
+    final [aboutData, footerData] = await Future.wait([
+      _fetch('/settings/about'),
+      _fetch('/settings/footer'),
     ]);
     // A failed refresh keeps the content that is already shown.
-    if (about != null) _about.value = about;
-    if (footer != null) _footer.value = footer;
+    if (aboutData?['about'] case final Map about) {
+      _about.value = about;
+      final images = aboutData?['images'];
+      _images.value = images is Map ? images : null;
+    }
+    if (footerData?['footer'] case final Map footer) _footer.value = footer;
   }
 
-  Future<Map?> _fetch(String endPoint, String key) async {
+  /// The "data" object of a response. Null when the request fails.
+  Future<Map?> _fetch(String endPoint) async {
     final res = await ApiServices().get(endPoint, skipLocation: true);
     final data = res.success && res.data is Map ? res.data['data'] : null;
-    final value = data is Map ? data[key] : null;
-    return value is Map ? value : null;
+    return data is Map ? data : null;
   }
 
   String _text(Map? data, String key) => data?[key]?.toString().trim() ?? '';
+
+  /// Url of a picture of the page, empty when it is not set.
+  String _image(String key) => _text(_images.value, key);
 
   List<Map> _list(Map data, String key) {
     final value = data[key];
@@ -151,7 +161,8 @@ class _AboutUsState extends State<AboutUs> {
     final intro = aboutIntro.isEmpty
         ? _text(_footer.value, 'about_text')
         : aboutIntro;
-    final image = _text(about, 'image');
+    final heroImage = _image('hero');
+    final image = heroImage.isEmpty ? _text(about, 'image') : heroImage;
     return Stack(
       children: [
         // The picture hangs over the end of the dark area.
@@ -210,19 +221,21 @@ class _AboutUsState extends State<AboutUs> {
                 ],
               ),
               heightSpace28,
-              Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: white,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: image.isEmpty
-                      ? Image.asset(Images.homeBanner, fit: BoxFit.fitWidth)
-                      : AppNetworkImage(imgUrl: image, fit: BoxFit.fitWidth),
-                ),
-              ),
+              if (image.isNotEmpty)
+                Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: white,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: AppNetworkImage(imgUrl: image, fit: BoxFit.fitWidth),
+                  ),
+                )
+              else
+                // Keeps the dark area from ending at the buttons.
+                const SizedBox(height: 50),
             ],
           ),
         ),
@@ -243,31 +256,34 @@ class _AboutUsState extends State<AboutUs> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Stack(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(right: 32, bottom: 32),
-                child: _picture('story-1', aspectRatio: 5 / 4),
-              ),
-              Positioned.fill(
-                child: Align(
-                  alignment: Alignment.bottomRight,
-                  child: FractionallySizedBox(
-                    widthFactor: .5,
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: white,
-                        borderRadius: BorderRadius.circular(30),
+          if (_image('story_1').isNotEmpty) ...[
+            Stack(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 32, bottom: 32),
+                  child: _picture('story_1', aspectRatio: 5 / 4),
+                ),
+                if (_image('story_2').isNotEmpty)
+                  Positioned.fill(
+                    child: Align(
+                      alignment: Alignment.bottomRight,
+                      child: FractionallySizedBox(
+                        widthFactor: .5,
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: white,
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          child: _picture('story_2', aspectRatio: 5 / 4),
+                        ),
                       ),
-                      child: _picture('story-2', aspectRatio: 5 / 4),
                     ),
                   ),
-                ),
-              ),
-            ],
-          ),
-          heightSpace28,
+              ],
+            ),
+            heightSpace28,
+          ],
           _heading(title),
           for (final (i, text) in paragraphs.indexed) ...[
             heightSpace14,
@@ -285,7 +301,7 @@ class _AboutUsState extends State<AboutUs> {
       _heading(_text(about, 'cards_title'), align: TextAlign.center),
       for (final (i, card) in cards.indexed) ...[
         heightSpace24,
-        _card(card, 'card-${i % 3 + 1}'),
+        _card(card, _image('card_${i % 3 + 1}')),
       ],
     ]);
   }
@@ -311,7 +327,8 @@ class _AboutUsState extends State<AboutUs> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Image.asset('$_images/$image.webp', height: 190, fit: BoxFit.cover),
+          if (image.isNotEmpty)
+            AppNetworkImage(imgUrl: image, height: 190, fit: BoxFit.cover),
           Padding(
             padding: const EdgeInsets.all(22),
             child: Column(
@@ -604,29 +621,34 @@ class _AboutUsState extends State<AboutUs> {
     );
   }
 
-  Widget _picture(String name, {required double aspectRatio}) {
+  Widget _picture(String key, {required double aspectRatio}) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(24),
       child: AspectRatio(
         aspectRatio: aspectRatio,
-        child: Image.asset('$_images/$name.webp', fit: BoxFit.cover),
+        child: AppNetworkImage(imgUrl: _image(key), fit: BoxFit.cover),
       ),
     );
   }
 
-  /// Picture background, darkened so that white text is readable on it.
-  BoxDecoration _pictureBox(String name, {bool isDark = false}) {
+  /// Picture background, darkened so that white text is readable on it. Plain
+  /// dark blue when the picture is not set.
+  BoxDecoration _pictureBox(String key, {bool isDark = false}) {
+    final url = _image(key);
     return BoxDecoration(
       color: _navy,
       borderRadius: BorderRadius.circular(26),
-      image: DecorationImage(
-        image: AssetImage('$_images/$name.webp'),
-        fit: BoxFit.cover,
-        colorFilter: ColorFilter.mode(
-          _navy.withValues(alpha: isDark ? .8 : .4),
-          BlendMode.srcATop,
-        ),
-      ),
+      image: url.isEmpty
+          ? null
+          : DecorationImage(
+              image: CachedNetworkImageProvider(url),
+              fit: BoxFit.cover,
+              onError: (e, _) => debugPrint('Error loading $url: $e'),
+              colorFilter: ColorFilter.mode(
+                _navy.withValues(alpha: isDark ? .8 : .4),
+                BlendMode.srcATop,
+              ),
+            ),
     );
   }
 

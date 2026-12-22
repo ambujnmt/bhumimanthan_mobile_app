@@ -10,15 +10,23 @@ class RegisterScreenController extends GetxController {
   final emailController = TextEditingController();
   final phoneController = TextEditingController();
   final passController = TextEditingController();
-  final cPassController = TextEditingController();
+  // final cPassController = TextEditingController();
 
   final nameError = ''.obs;
   final emailError = ''.obs;
   final phoneError = ''.obs;
   final passError = ''.obs;
-  final cPassError = ''.obs;
+  // final cPassError = ''.obs;
 
   final terms = false.obs;
+
+  /// Roles a user can sign up as: value sent to the API, and its label.
+  static const roles = {
+    'customer': 'Customer',
+    'seller': 'Seller',
+    'broker': 'Broker',
+  };
+  final role = 'customer'.obs;
 
   Future<void> onSubmit() async {
     if (!_validateForm()) return;
@@ -31,7 +39,7 @@ class RegisterScreenController extends GetxController {
         "email": emailController.text,
         "phone": phoneController.text,
         "password": passController.text,
-        "role": "customer",
+        "role": role.value,
         "terms": terms.value,
       },
       showErrorToast: true,
@@ -106,16 +114,16 @@ class RegisterScreenController extends GetxController {
       passError.value = '';
     }
 
-    // Confirm password
-    if (cPassController.text.isEmpty) {
-      cPassError.value = 'Please confirm your password';
-      isValid = false;
-    } else if (cPassController.text != password) {
-      cPassError.value = 'Passwords do not match';
-      isValid = false;
-    } else {
-      cPassError.value = '';
-    }
+    // // Confirm password
+    // if (cPassController.text.isEmpty) {
+    //   cPassError.value = 'Please confirm your password';
+    //   isValid = false;
+    // } else if (cPassController.text != password) {
+    //   cPassError.value = 'Passwords do not match';
+    //   isValid = false;
+    // } else {
+    //   cPassError.value = '';
+    // }
 
     if (!isValid) return false;
 

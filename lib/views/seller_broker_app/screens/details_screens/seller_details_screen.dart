@@ -300,7 +300,7 @@ class _ResponsesCardState extends State<_ResponsesCard> {
         CustomText.kText(widget.emptyText, size: 13, color: grey),
       for (final (i, item) in shown.indexed) ...[
         if (i > 0) Divider(height: 24, color: grey.shade200),
-        _row(item),
+        ListingResponseTile(item: item, showAttendees: widget.showAttendees),
       ],
       if (items.length > _previewCount)
         TextButton(
@@ -308,75 +308,5 @@ class _ResponsesCardState extends State<_ResponsesCard> {
           child: Text(_showAll ? 'Show less' : 'Show all (${items.length})'),
         ),
     ]);
-  }
-
-  Widget _row(ListingResponse item) {
-    final time = item.timeLabel.isNotEmpty
-        ? item.timeLabel
-        : timeAgo(item.createdAt?.toIso8601String());
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Flexible(
-                    child: CustomText.kText(
-                      item.name.isEmpty ? 'No name' : item.name,
-                      size: 14,
-                      lines: 1,
-                      weight: FontWeight.w700,
-                    ),
-                  ),
-                  widthSpace8,
-                  if (item.status.isNotEmpty)
-                    detailsChip(firstCap(item.status), switch (item.status) {
-                      'confirmed' || 'completed' => green,
-                      'cancelled' => red,
-                      _ => deepOrange,
-                    })
-                  else if (!item.isRead)
-                    detailsChip('New', red),
-                ],
-              ),
-              heightSpace2,
-              CustomText.kText(
-                widget.showAttendees
-                    ? '$time • ${item.attendees} attending'
-                    : time,
-                size: 12,
-                color: grey,
-              ),
-              for (final text in [item.phone, item.email])
-                if (text.isNotEmpty) ...[
-                  heightSpace2,
-                  CustomText.kText(text, size: 13, lines: 1),
-                ],
-              if (item.message.isNotEmpty) ...[
-                heightSpace4,
-                CustomText.kText(
-                  item.message,
-                  size: 13,
-                  lines: 4,
-                  color: AppColors.subtitle,
-                ),
-              ],
-            ],
-          ),
-        ),
-        if (item.phone.isNotEmpty)
-          IconButton(
-            tooltip: 'Call',
-            onPressed: () => makePhoneCall(item.phone),
-            style: IconButton.styleFrom(
-              backgroundColor: green.withValues(alpha: .1),
-            ),
-            icon: const Icon(Icons.call_outlined, size: 20, color: green),
-          ),
-      ],
-    );
   }
 }

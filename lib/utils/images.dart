@@ -8,7 +8,6 @@ class Images {
   // static const onboard2 = 'assets/images/onboard2.png';
   // static const onboard3 = 'assets/images/onboard3.png';
   static const placeholder = 'assets/images/placeholder.png';
-  static const homeBanner = 'assets/images/home-banner.png';
 
   // Icons
   static const googleIcon = 'assets/icons/google.png';
