@@ -110,21 +110,10 @@ class _EventsIconState extends State<EventsIcon> {
 
   Future<void> _getData() async {
     isLoading(true);
-    final res = await ApiServices().get('/events');
-    if (!res.success) return;
-
-    final today = DateUtils.dateOnly(DateTime.now());
-
-    isLive.value = (res.data['data']['events'] as List).any((json) {
-      final startDate = DateTime.tryParse(json['event_date'] ?? '');
-      final endDate = DateTime.tryParse(json['end_date'] ?? '');
-
-      if (startDate == null || endDate == null) return false;
-
-      return !today.isBefore(DateUtils.dateOnly(startDate)) &&
-          !today.isAfter(DateUtils.dateOnly(endDate));
-    });
+    final res = await ApiServices().get('/events', queries: {'status': 'live'});
     isLoading(false);
+    if (!res.success) return;
+    isLive.value = (res.data['data']['events'] as List?)?.isNotEmpty;
   }
 
   @override

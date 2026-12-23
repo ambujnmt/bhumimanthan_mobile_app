@@ -15,26 +15,14 @@ class PrjctdsPanelWidget extends StatefulWidget {
 class _PrjctdsPanelWidgetState extends State<PrjctdsPanelWidget> {
   final _con = Get.find<ProjectDetailsScreenController>();
 
-  String getPrice(ProjectDetailsModel project) {
-    final price = double.tryParse(project.startingPrice) ?? 0;
-
-    if (price >= 10000000) {
-      return '₹${(price / 10000000).toStringAsFixed(2)} Cr';
-    }
-
-    if (price >= 100000) {
-      return '₹${(price / 100000).toStringAsFixed(2)} Lac';
-    }
-
-    return '₹${price.toStringAsFixed(0)}';
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     ProjectDetailsModel project = _con.data.value!;
-    String formattedPrice = getPrice(project);
+    final price = project.priceLabel?.isNotEmpty == true
+        ? project.priceLabel!
+        : formatProjectPrice(project.startingPrice);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -70,16 +58,16 @@ class _PrjctdsPanelWidgetState extends State<PrjctdsPanelWidget> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (price != priceOnRequest) ...[
+                CustomText.kText(
+                  'Starting Price',
+                  size: 12,
+                  color: AppColors.subtitle,
+                ),
+                heightSpace4,
+              ],
               CustomText.kText(
-                'Starting Price',
-                size: 12,
-                color: AppColors.subtitle,
-              ),
-              heightSpace4,
-              CustomText.kText(
-                project.priceLabel?.isNotEmpty == true
-                    ? project.priceLabel!
-                    : formattedPrice,
+                price,
                 size: 25,
                 family: CustomFonts.outfit,
                 weight: FontWeight.w800,

@@ -83,7 +83,7 @@ class FeaturedPropertyCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   CustomText.kText(
-                    formatPrice(property.price),
+                    formatShortPrice(property.price),
                     size: 22,
                     weight: FontWeight.w600,
                     color: AppColors.primary,

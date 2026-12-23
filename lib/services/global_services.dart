@@ -42,6 +42,25 @@ String formatPrice(dynamic value, {int decimalDigits = 2}) {
   return '₹${formatter.format(number).trim()}';
 }
 
+/// Property price in lakh and crore: "₹15,000", "₹42 L", "₹1.05 Cr".
+String formatShortPrice(dynamic value) {
+  final price = num.tryParse('$value') ?? 0;
+  final decimals = NumberFormat('#,##,##0.##', 'en_IN');
+  // Compares the rounded amounts, so that 99,99,999 is "₹1 Cr", not "₹100 L".
+  final lakhs = (price / 1000).round() / 100;
+  if (lakhs >= 100) return '₹${decimals.format(price / 10000000)} Cr';
+  if (price.round() >= 100000) return '₹${decimals.format(lakhs)} L';
+  return '₹${NumberFormat('#,##,##0', 'en_IN').format(price)}';
+}
+
+const priceOnRequest = 'Price on Request';
+
+/// Short price of a project, or "Price on Request" when it is not set.
+String formatProjectPrice(dynamic value) {
+  final price = num.tryParse('$value') ?? 0;
+  return price > 0 ? formatShortPrice(price) : priceOnRequest;
+}
+
 String formatNumber(dynamic value, {int decimalDigits = 2}) {
   if (value == null) return '0';
 

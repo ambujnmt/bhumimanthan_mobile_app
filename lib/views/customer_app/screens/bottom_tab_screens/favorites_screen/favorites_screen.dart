@@ -171,7 +171,7 @@ class _FavoritesScreenState extends State<FavoritesScreen>
                   ),
                   heightSpace10,
                   CustomText.kText(
-                    formatPrice(property.price),
+                    formatShortPrice(property.price),
                     size: 20,
                     weight: FontWeight.w800,
                     color: AppColors.primary,

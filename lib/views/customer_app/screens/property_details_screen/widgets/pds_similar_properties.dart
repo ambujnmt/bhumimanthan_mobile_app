@@ -81,7 +81,7 @@ class PdsSimilarProperties extends StatelessWidget {
                                   ),
                                   Spacer(),
                                   CustomText.kText(
-                                    '₹${item.price}',
+                                    formatShortPrice(item.price),
                                     size: 14,
                                     lines: 1,
                                     weight: FontWeight.w700,

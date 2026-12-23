@@ -182,10 +182,7 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                             heightSpace10,
                             Text.rich(
                               TextSpan(
-                                text: formatPrice(
-                                  _con.data.value!.price,
-                                  decimalDigits: 0,
-                                ),
+                                text: formatShortPrice(_con.data.value!.price),
                                 children: [
                                   if (_con.data.value!.listingType == 'Rent')
                                     TextSpan(
@@ -208,7 +205,7 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                                     0) >
                                 0)
                               CustomText.kText(
-                                '${formatPrice(_con.data.value!.pricePerSqft, decimalDigits: 0)} per sq.ft',
+                                '${formatShortPrice(_con.data.value!.pricePerSqft)} per sq.ft',
                                 size: 13,
                                 weight: FontWeight.w600,
                                 color: AppColors.subtitle,

@@ -18,39 +18,16 @@ class _EventsTabState extends State<EventsTab>
   final events = Rxn<List<EventsModel>>();
 
   Future<void> _getData() async {
-    final res = await _api.get('/events', skipLocation: true);
-    if (!res.success) return;
-    events.value = _parseFromResponse(res.data['data']['events']);
-  }
-
-  List<EventsModel> _parseFromResponse(dynamic data) {
-    final List<EventsModel> list = JsonParser.parseList(
-      data,
-      (k) => EventsModel.fromJson(k),
+    final res = await _api.get(
+      '/events',
+      queries: {'status': widget.filter},
+      // skipLocation: true,
     );
-
-    final today = DateUtils.dateOnly(DateTime.now());
-
-    if (widget.filter == 'live') {
-      return list.where((t) {
-        final startDate = DateTime.tryParse(t.eventDate ?? '');
-        final endDate = DateTime.tryParse(t.endDate ?? '');
-
-        if (startDate == null || endDate == null) return false;
-
-        return !today.isBefore(DateUtils.dateOnly(startDate)) &&
-            !today.isAfter(DateUtils.dateOnly(endDate));
-      }).toList();
-    }
-    if (widget.filter == 'upcoming') {
-      return list
-          .where((t) => DateTime.parse(t.eventDate!).isAfter(today))
-          .toList();
-    }
-
-    return list
-        .where((t) => DateTime.parse(t.endDate!).isBefore(today))
-        .toList();
+    if (!res.success) return;
+    events.value = JsonParser.parseList(
+      res.data['data']['events'],
+      (j) => EventsModel.fromJson(j),
+    );
   }
 
   Future<void> refreshData() async {
@@ -76,7 +53,7 @@ class _EventsTabState extends State<EventsTab>
         child: isLoading.value
             ? AppLoader.widget()
             : events.value == null
-            ? ApiErrorWidget()
+            ? ApiErrorWidget(onRetry: refreshData)
             : events.value!.isEmpty
             ? NoDataAvailable()
             : ListView.separated(

@@ -266,7 +266,7 @@ class _ComparedTabCardState extends State<ComparedTabCard> {
                 ),
                 heightSpace3,
                 Text(
-                  formatPrice(property.price),
+                  formatShortPrice(property.price),
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,

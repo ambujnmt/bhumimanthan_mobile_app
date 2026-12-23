@@ -92,7 +92,7 @@ class FeaturedProperties extends StatelessWidget {
                                     ),
                                     Spacer(),
                                     CustomText.kText(
-                                      formatPrice(item.price),
+                                      formatShortPrice(item.price),
                                       size: 14,
                                       lines: 1,
                                       weight: FontWeight.w700,

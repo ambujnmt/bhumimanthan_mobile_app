@@ -209,7 +209,7 @@ class _SubmitUserDetailsState extends State<SubmitUserDetails> {
   //                 ),
   //                 const SizedBox(height: 7),
   //                 Text(
-  //                   formatPrice(_con.property.price),
+  //                   formatShortPrice(_con.property.price),
   //                   style: theme.textTheme.titleSmall?.copyWith(
   //                     color: theme.colorScheme.primary,
   //                     fontWeight: FontWeight.w800,

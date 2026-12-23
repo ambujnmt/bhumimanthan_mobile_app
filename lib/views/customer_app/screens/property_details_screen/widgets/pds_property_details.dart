@@ -45,8 +45,7 @@ class PdsPropertyDetails extends StatelessWidget {
       ('Super Area', _area(p.superArea)),
       ('Carpet Area', _area(p.carpetArea)),
       ('Plot Area', _area(p.plotArea)),
-      if (pricePerSqft > 0)
-        ('Price per sq.ft', formatPrice(pricePerSqft, decimalDigits: 0)),
+      if (pricePerSqft > 0) ('Price per sq.ft', formatShortPrice(pricePerSqft)),
       (
         'Floor',
         floor.isEmpty
@@ -109,7 +108,7 @@ class PdsPropertyDetails extends StatelessWidget {
   static String _money(String value, {bool perMonth = false}) {
     final number = num.tryParse(value);
     if (number == null || number == 0) return '';
-    return '${formatPrice(number, decimalDigits: 0)}${perMonth ? '/month' : ''}';
+    return '${formatShortPrice(number)}${perMonth ? '/month' : ''}';
   }
 
   static String _date(String value) {

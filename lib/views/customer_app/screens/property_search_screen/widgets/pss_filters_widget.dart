@@ -87,7 +87,7 @@ class PssFiltersWidget extends StatelessWidget {
     final label = current == null
         ? hint
         : _con.budgets.firstWhereOrNull((b) => b.value == current)?.label ??
-              formatPrice(current, decimalDigits: 0);
+              formatShortPrice(current);
 
     // PopupMenuButton ignores null values, so "no limit" is -1.
     return Expanded(

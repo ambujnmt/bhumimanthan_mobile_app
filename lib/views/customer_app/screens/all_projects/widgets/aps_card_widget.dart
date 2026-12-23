@@ -32,14 +32,15 @@ class ApsCardWidget extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (formatProjectPrice(item.startingPrice) != priceOnRequest)
+                    CustomText.kText(
+                      'Starting from',
+                      lines: 1,
+                      size: 13,
+                      color: Colors.grey,
+                    ),
                   CustomText.kText(
-                    'Starting from',
-                    lines: 1,
-                    size: 13,
-                    color: Colors.grey,
-                  ),
-                  CustomText.kText(
-                    formatPrice(item.startingPrice),
+                    formatProjectPrice(item.startingPrice),
                     size: 18,
                     weight: FontWeight.w600,
                     color: AppColors.primary,

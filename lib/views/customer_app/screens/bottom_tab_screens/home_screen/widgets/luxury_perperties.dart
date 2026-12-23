@@ -103,7 +103,7 @@ class LuxuryPerperties extends StatelessWidget {
                                     Row(
                                       children: [
                                         CustomText.kText(
-                                          formatPrice(item.price),
+                                          formatShortPrice(item.price),
                                           size: 18,
                                           lines: 1,
                                           weight: FontWeight.w800,

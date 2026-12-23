@@ -73,7 +73,7 @@ class PremiumProjects extends StatelessWidget {
                                     ),
                                     Spacer(),
                                     CustomText.kText(
-                                      formatPrice(item.startingPrice),
+                                      formatProjectPrice(item.startingPrice),
                                       size: 14,
                                       lines: 1,
                                       weight: FontWeight.w700,

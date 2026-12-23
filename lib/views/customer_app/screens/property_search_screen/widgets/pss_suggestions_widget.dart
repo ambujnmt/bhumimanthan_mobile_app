@@ -165,7 +165,7 @@ class PssLookupWidget extends StatelessWidget {
                     color: grey.shade600,
                   ),
                   CustomText.kText(
-                    formatPrice(item.price),
+                    formatShortPrice(item.price),
                     lines: 1,
                     color: AppColors.primary,
                     weight: FontWeight.w700,

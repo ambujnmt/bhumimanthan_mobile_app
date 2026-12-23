@@ -39,14 +39,6 @@ class PropertyCompareWidget extends StatelessWidget {
 
   const PropertyCompareWidget({super.key, required this.properties});
 
-  String formatPrice(num price) {
-    return NumberFormat.currency(
-      locale: 'en_IN',
-      symbol: '₹',
-      decimalDigits: 0,
-    ).format(price);
-  }
-
   String formatNumber(num? value) {
     if (value == null) return '—';
     return NumberFormat('#,##,##0.##', 'en_IN').format(value);
@@ -61,7 +53,7 @@ class PropertyCompareWidget extends StatelessWidget {
     }
 
     final rows = <_ComparisonRow>[
-      _ComparisonRow('Price', (p) => formatPrice(p.price)),
+      _ComparisonRow('Price', (p) => formatShortPrice(p.price)),
       _ComparisonRow('Property Type', (p) => p.propertyType),
       _ComparisonRow('City', (p) => p.city),
       _ComparisonRow('Bedrooms', (p) => p.bedrooms?.toString() ?? '—'),
@@ -74,7 +66,7 @@ class PropertyCompareWidget extends StatelessWidget {
         'Price per sq.ft.',
         (p) => p.pricePerSqft == null
             ? '—'
-            : '${formatPrice(p.pricePerSqft!)} / sq.ft.',
+            : '${formatShortPrice(p.pricePerSqft!)} / sq.ft.',
       ),
       _ComparisonRow('Furnishing', (p) => p.furnishing),
       _ComparisonRow(

@@ -106,7 +106,7 @@ class SrsItemsWidget extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             CustomText.kText(
-                              formatPrice(item.price),
+                              formatShortPrice(item.price),
                               size: 18,
                               family: CustomFonts.outfit,
                               color: AppColors.primary,
