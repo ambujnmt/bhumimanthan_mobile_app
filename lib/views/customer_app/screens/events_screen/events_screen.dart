@@ -32,9 +32,9 @@ class _EventsScreenState extends State<EventsScreen> {
             child: TabBarView(
               controller: _con.tabController,
               children: [
-                EventsTab(filter: 'live'),
-                EventsTab(filter: 'upcoming'),
-                EventsTab(filter: 'past'),
+                EventsTab(status: EventStatus.live),
+                EventsTab(status: EventStatus.upcoming),
+                EventsTab(status: EventStatus.past),
               ],
             ),
           ),

@@ -1,9 +1,28 @@
 import '../../../models/events_model.dart';
 import '../../../../../utils/app_imports.dart';
 
+enum EventStatus {
+  live(label: 'Live Now', value: 'live', color: Color(0xFFD92D20)),
+  upcoming(label: 'Upcoming', value: 'upcoming', color: Color(0xFF1E8557)),
+  past(label: 'Ended', value: 'past', color: Color(0xFF5F6673));
+
+  const EventStatus({
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  /// Text and colour of the tag on the event card.
+  final String label;
+  final Color color;
+
+  /// Name of the status in the API.
+  final String value;
+}
+
 class EventsTab extends StatefulWidget {
-  final String filter;
-  const EventsTab({super.key, required this.filter});
+  final EventStatus status;
+  const EventsTab({super.key, required this.status});
 
   @override
   State<EventsTab> createState() => _EventsTabState();
@@ -20,7 +39,7 @@ class _EventsTabState extends State<EventsTab>
   Future<void> _getData() async {
     final res = await _api.get(
       '/events',
-      queries: {'status': widget.filter},
+      queries: {'status': widget.status.value},
       // skipLocation: true,
     );
     if (!res.success) return;
@@ -59,8 +78,16 @@ class _EventsTabState extends State<EventsTab>
             : ListView.separated(
                 itemCount: events.value!.length,
                 padding: EdgeInsets.all(AppDimentions.defaultScreenPadding),
-                itemBuilder: (context, index) =>
-                    _eventCard(context, events.value![index]),
+                itemBuilder: (context, index) {
+                  final event = events.value![index];
+                  return _eventCard(
+                    event,
+                    EventStatus.values.firstWhereOrNull(
+                          (s) => s.value == event.eventStatus,
+                        ) ??
+                        widget.status,
+                  );
+                },
                 separatorBuilder: (context, index) => heightSpace10,
               ),
       ),
@@ -68,7 +95,7 @@ class _EventsTabState extends State<EventsTab>
   }
 }
 
-Widget _eventCard(BuildContext context, EventsModel event) {
+Widget _eventCard(EventsModel event, EventStatus status) {
   return InkWell(
     onTap: () =>
         Get.toNamed(AppRoutes.eventDetailsScreen, arguments: {'id': event.id}),
@@ -78,11 +105,16 @@ Widget _eventCard(BuildContext context, EventsModel event) {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppNetworkImage(
-            height: 160,
-            width: double.infinity,
-            imgUrl: event.image,
-            fit: BoxFit.cover,
+          Stack(
+            children: [
+              AppNetworkImage(
+                height: 160,
+                width: double.infinity,
+                imgUrl: event.image,
+                fit: BoxFit.cover,
+              ),
+              Positioned(top: 10, left: 10, child: _statusTag(status)),
+            ],
           ),
 
           Padding(
@@ -117,6 +149,31 @@ Widget _eventCard(BuildContext context, EventsModel event) {
           ),
         ],
       ),
+    ),
+  );
+}
+
+Widget _statusTag(EventStatus status) {
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+    decoration: BoxDecoration(
+      color: status.color,
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (status == EventStatus.live) ...[
+          const Icon(Icons.circle, size: 7, color: white),
+          const SizedBox(width: 5),
+        ],
+        CustomText.kText(
+          status.label,
+          size: 12,
+          weight: FontWeight.w700,
+          color: white,
+        ),
+      ],
     ),
   );
 }

@@ -33,6 +33,9 @@ class EventsModel {
   final String? expectedFootfallLabel;
   final List<String> highlightLabels;
 
+  /// live, upcoming or past.
+  final String? eventStatus;
+
   EventsModel({
     this.id,
     this.title,
@@ -65,6 +68,7 @@ class EventsModel {
     this.eventTypeLabel,
     this.expectedFootfallLabel,
     this.highlightLabels = const [],
+    this.eventStatus,
   });
 
   factory EventsModel.fromJson(Map<String, dynamic> json) {
@@ -103,6 +107,7 @@ class EventsModel {
       eventTypeLabel: json['event_type_label'],
       expectedFootfallLabel: json['expected_footfall_label'],
       highlightLabels: List<String>.from(json['highlight_labels'] ?? []),
+      eventStatus: json['event_status'],
     );
   }
 
@@ -139,6 +144,7 @@ class EventsModel {
       'event_type_label': eventTypeLabel,
       'expected_footfall_label': expectedFootfallLabel,
       'highlight_labels': highlightLabels,
+      'event_status': eventStatus,
     };
   }
 
@@ -174,6 +180,7 @@ class EventsModel {
     String? eventTypeLabel,
     String? expectedFootfallLabel,
     List<String>? highlightLabels,
+    String? eventStatus,
   }) {
     return EventsModel(
       id: id ?? this.id,
@@ -208,6 +215,7 @@ class EventsModel {
       expectedFootfallLabel:
           expectedFootfallLabel ?? this.expectedFootfallLabel,
       highlightLabels: highlightLabels ?? this.highlightLabels,
+      eventStatus: eventStatus ?? this.eventStatus,
     );
   }
 }
