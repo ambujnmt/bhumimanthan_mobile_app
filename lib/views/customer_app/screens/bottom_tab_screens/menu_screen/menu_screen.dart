@@ -1,6 +1,7 @@
 import '../../../../../utils/app_imports.dart';
 import '../../../../widgets/social_links.dart';
 import 'menu_screen_controller.dart';
+import 'widgets/customer_profile_card.dart';
 import 'widgets/without_user.dart';
 
 class MenuScreen extends StatefulWidget {
@@ -34,35 +35,10 @@ class _MenuScreenState extends State<MenuScreen>
                 controller: sc,
                 padding: const EdgeInsets.all(16),
                 children: [
-                  _profileCard(_con),
-                  const SizedBox(height: 24),
-
-                  menuSectionTitle('ACCOUNT'),
-                  menuCard([
-                    MenuItem(
-                      icon: Icons.person_outline_rounded,
-                      title: 'Edit Profile',
-                      subtitle: 'Manage your personal information',
-                      onTap: () => navigate(AppRoutes.editProfileScreen),
-                    ),
-                    // MenuItem(
-                    //   icon: Icons.home_work_outlined,
-                    //   title: 'My Properties',
-                    //   subtitle: 'View your saved or listed properties',
-                    //   onTap: () => navigate('/my-properties'),
-                    // ),
-                    MenuItem(
-                      icon: Icons.notifications_none_rounded,
-                      title: 'Notifications',
-                      onTap: () => navigate(AppRoutes.notificationsScreen),
-                    ),
-                    // MenuItem(
-                    //   icon: Icons.notifications_none_rounded,
-                    //   title: 'Chats',
-                    //   onTap: () => navigate(AppRoutes.chatHistoryScreen),
-                    // ),
-                  ]),
-
+                  CustomerProfileCard(
+                    user: _con.user.value!,
+                    onEdit: () => navigate(AppRoutes.editProfileScreen),
+                  ),
                   const SizedBox(height: 24),
 
                   menuSectionTitle('INFORMATION & SUPPORT'),
@@ -137,51 +113,6 @@ class _MenuScreenState extends State<MenuScreen>
                   heightSpace100,
                 ],
               ),
-      ),
-    );
-  }
-
-  Widget _profileCard(MenuScreenController con) {
-    return AppContainer(
-      child: Row(
-        children: [
-          AppContainer(
-            height: 55,
-            width: 55,
-            clip: Clip.hardEdge,
-            padding: EdgeInsets.zero,
-            shape: BoxShape.circle,
-            child: con.user.value?.profileImage == null
-                ? Icon(
-                    Icons.person_rounded,
-                    size: 34,
-                    color: AppColors.secondary,
-                  )
-                : AppNetworkImage(
-                    imgUrl: con.user.value?.profileImage,
-                    fit: BoxFit.cover,
-                  ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomText.kText(
-                  con.user.value?.name ?? 'Welcome!',
-                  size: 18,
-                  weight: FontWeight.w700,
-                ),
-                const SizedBox(height: 5),
-                CustomText.kText(
-                  con.user.value?.email ?? 'Login to access your account',
-                  size: 12,
-                  color: Colors.grey.shade600,
-                ),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }
