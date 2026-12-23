@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bhumi_manthan/controllers/auth_controller.dart';
 import 'package:bhumi_manthan/views/customer_app/models/agent_number_model.dart';
 import 'package:bhumi_manthan/utils/app_imports.dart';
@@ -7,6 +9,8 @@ import '../../broker_seller_details_screen/broker_seller_details_screen_controll
 import '../agent_contact_details_screen.dart';
 
 class SubmitUserDetailsController extends GetxController {
+  static const resendWait = 45;
+
   final payload = Get.parameters as Map?;
 
   final user = UserController.user.value;
@@ -27,12 +31,42 @@ class SubmitUserDetailsController extends GetxController {
   final phoneError = ''.obs;
   final otpError = ''.obs;
 
+  /// Seconds left before the OTP can be sent again.
+  final secondsLeft = 0.obs;
+  Timer? _timer;
+
+  void _startTimer() {
+    _timer?.cancel();
+    if (isClosed) return;
+    secondsLeft(resendWait);
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (secondsLeft.value <= 1) timer.cancel();
+      secondsLeft.value--;
+    });
+  }
+
   Future<void> onSubmit() async {
     if (!_validateForm()) return;
     closeKeyboard();
     AppLoader.show();
     otp.value = await AuthController.sendPhoneOtp(phoneController.text);
     AppLoader.close();
+    if (otp.value != null) _startTimer();
+  }
+
+  Future<void> resendOtp() async {
+    if (secondsLeft.value > 0) return;
+    closeKeyboard();
+    AppLoader.show();
+    final newOtp = await AuthController.sendPhoneOtp(phoneController.text);
+    await AppLoader.close();
+    // Keep the OTP section open if resending fails.
+    if (newOtp == null) return;
+    otp.value = newOtp;
+    otpController.clear();
+    otpError('');
+    _startTimer();
+    AppToast.success('OTP resent successfully.');
   }
 
   Future<void> verifyOtp() async {
@@ -129,5 +163,11 @@ class SubmitUserDetailsController extends GetxController {
   void onInit() {
     super.onInit();
     nameController.text = user?.name ?? '';
+  }
+
+  @override
+  void onClose() {
+    _timer?.cancel();
+    super.onClose();
   }
 }

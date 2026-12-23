@@ -29,18 +29,21 @@ class CustomPinput extends StatelessWidget {
     );
     return Column(
       children: [
-        Pinput(
-          length: length,
-          controller: controller,
-          defaultPinTheme: defaultPinTheme,
-          onChanged: onChanged,
-          focusedPinTheme: defaultPinTheme.copyWith(
-            decoration: defaultPinTheme.decoration!.copyWith(
-              border: Border.all(color: AppColors.secondary),
+        Material(
+          type: MaterialType.transparency, // background nahi badlega
+          child: Pinput(
+            length: length,
+            controller: controller,
+            defaultPinTheme: defaultPinTheme,
+            onChanged: onChanged,
+            focusedPinTheme: defaultPinTheme.copyWith(
+              decoration: defaultPinTheme.decoration!.copyWith(
+                border: Border.all(color: AppColors.secondary),
+              ),
             ),
+            submittedPinTheme: defaultPinTheme,
+            cursor: Container(width: 2, height: 22, color: grey[600]),
           ),
-          submittedPinTheme: defaultPinTheme,
-          cursor: Container(width: 2, height: 22, color: grey[600]),
         ),
         Obx(
           () => AnimatedSize(

@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:bhumi_manthan/controllers/auth_controller.dart';
 
 import '../../../../utils/app_imports.dart';
 
 class PropertyEnquiryScreenController extends GetxController {
+  static const resendWait = 45;
+
   final user = UserController.user.value;
 
   final payload = Get.arguments as Map?;
@@ -21,12 +25,42 @@ class PropertyEnquiryScreenController extends GetxController {
   final emailError = ''.obs;
   final otpError = ''.obs;
 
+  /// Seconds left before the OTP can be sent again.
+  final secondsLeft = 0.obs;
+  Timer? _timer;
+
+  void _startTimer() {
+    _timer?.cancel();
+    if (isClosed) return;
+    secondsLeft(resendWait);
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (secondsLeft.value <= 1) timer.cancel();
+      secondsLeft.value--;
+    });
+  }
+
   Future<void> onSendOtp() async {
     if (!_validateForm()) return;
     closeKeyboard();
     AppLoader.show();
     otp.value = await AuthController.sendPhoneOtp(phoneController.text);
     AppLoader.close();
+    if (otp.value != null) _startTimer();
+  }
+
+  Future<void> resendOtp() async {
+    if (secondsLeft.value > 0) return;
+    closeKeyboard();
+    AppLoader.show();
+    final newOtp = await AuthController.sendPhoneOtp(phoneController.text);
+    await AppLoader.close();
+    // Keep the OTP section open if resending fails.
+    if (newOtp == null) return;
+    otp.value = newOtp;
+    otpController.clear();
+    otpError('');
+    _startTimer();
+    AppToast.success('OTP resent successfully.');
   }
 
   Future<void> verifyOtp() async {
@@ -118,6 +152,12 @@ class PropertyEnquiryScreenController extends GetxController {
     nameController.text = user?.name ?? '';
     emailController.text = user?.email ?? '';
     phoneController.text = user?.phone ?? '';
+  }
+
+  @override
+  void onClose() {
+    _timer?.cancel();
+    super.onClose();
   }
 }
 
