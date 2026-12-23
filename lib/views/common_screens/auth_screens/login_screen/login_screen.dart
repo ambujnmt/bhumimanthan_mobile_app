@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:bhumi_manthan/shared_prefs/storage/auth_prefs.dart';
 import 'package:bhumi_manthan/utils/app_imports.dart';
 
+import '../widgets/account_type_selector.dart';
 import 'login_screen_controller.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -21,23 +22,35 @@ class _LoginScreenState extends State<LoginScreen> {
         padding: EdgeInsets.all(AppDimentions.defaultScreenPadding),
         children: [
           SizedBox(height: Get.mediaQuery.padding.top + 80),
-          CustomText.kText(
-            'Welcome!',
-            size: 30,
-            weight: FontWeight.w800,
-            family: CustomFonts.outfit,
+          Obx(
+            () => CustomText.kText(
+              '${_con.typeLabel} Login',
+              size: 30,
+              weight: FontWeight.w800,
+              family: CustomFonts.outfit,
+            ),
           ),
           CustomText.kText(
             'Login to Continue',
             size: 16,
             color: AppColors.subtitle,
           ),
-          heightSpace40,
+          if (_con.isTypeLocked)
+            heightSpace40
+          else ...[
+            heightSpace30,
+            AccountTypeSelector(
+              title: 'Login as',
+              types: LoginScreenController.types,
+              selected: _con.type,
+            ),
+            heightSpace20,
+          ],
           AppTextfield(
-            hintText: 'Email address',
+            hintText: 'Enter your email or phone number',
             inputType: TextInputType.emailAddress,
-            controller: _con.emailController,
-            errorText: _con.emailError,
+            controller: _con.loginController,
+            errorText: _con.loginError,
             maxLines: 1,
           ),
           AppTextfield(
@@ -63,7 +76,10 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               CustomText.kText('Don’t have an Account? '),
               InkWell(
-                onTap: () => Get.toNamed(AppRoutes.registerScreen),
+                onTap: () => Get.toNamed(
+                  AppRoutes.registerScreen,
+                  arguments: _con.type.value,
+                ),
                 child: CustomText.kText(
                   'Sign up',
                   color: AppColors.primary,
@@ -73,63 +89,72 @@ class _LoginScreenState extends State<LoginScreen> {
             ],
           ),
 
-          heightSpace40,
+          if (!_con.isTypeLocked) ...[
+            heightSpace40,
 
-          TextButton.icon(
-            style: ButtonStyle(
-              shape: WidgetStatePropertyAll(
-                RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(
-                    AppDimentions.boxRadiusXS,
+            TextButton.icon(
+              style: ButtonStyle(
+                shape: WidgetStatePropertyAll(
+                  RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(
+                      AppDimentions.boxRadiusXS,
+                    ),
                   ),
                 ),
-              ),
 
-              backgroundColor: WidgetStatePropertyAll(
-                blueAccent.withValues(alpha: .08),
+                backgroundColor: WidgetStatePropertyAll(
+                  blueAccent.withValues(alpha: .08),
+                ),
+              ),
+              iconAlignment: IconAlignment.end,
+              onPressed: () async {
+                await AuthPrefs.markLoginWithoutLogin();
+                Get.offAllNamed(AppRoutes.mainScreen);
+              },
+              label: CustomText.kText(
+                'Countinue without login',
+                color: blueAccent,
+                weight: FontWeight.bold,
+              ),
+              icon: Icon(
+                Icons.keyboard_arrow_right,
+                color: blueAccent,
+                size: 24,
               ),
             ),
-            iconAlignment: IconAlignment.end,
-            onPressed: () async {
-              await AuthPrefs.markLoginWithoutLogin();
-              Get.offAllNamed(AppRoutes.mainScreen);
-            },
-            label: CustomText.kText(
-              'Countinue without login',
-              color: blueAccent,
-              weight: FontWeight.bold,
-            ),
-            icon: Icon(Icons.keyboard_arrow_right, color: blueAccent, size: 24),
-          ),
-          heightSpace40,
-          Row(
-            children: [
-              Expanded(child: Divider(color: grey[400])),
-              widthSpace10,
-              CustomText.kText('Or continue with', size: 16, color: grey),
-              widthSpace10,
-              Expanded(child: Divider(color: grey[400])),
-            ],
-          ),
-          heightSpace20,
-          Center(
-            child: Platform.isAndroid
-                ? GestureDetector(
-                    onTap: () => _con.signInWithGoogle(),
-                    child: Image.asset(
-                      height: 70,
-                      width: 70,
-                      Images.googleIcon,
-                    ),
-                  )
-                : GestureDetector(
-                    onTap: () => AppToast.warning('Coming soon!'),
-                    child: Image.asset(height: 70, width: 70, Images.appleIcon),
-                  ),
-          ),
+          ],
+          // Social login is only for buyers.
+          Obx(() => _con.isBuyer ? _socialLogin() : const SizedBox.shrink()),
           heightSpace40,
         ],
       ),
+    );
+  }
+
+  Widget _socialLogin() {
+    return Column(
+      children: [
+        heightSpace40,
+        Row(
+          children: [
+            Expanded(child: Divider(color: grey[400])),
+            widthSpace10,
+            CustomText.kText('Or continue with', size: 16, color: grey),
+            widthSpace10,
+            Expanded(child: Divider(color: grey[400])),
+          ],
+        ),
+        heightSpace20,
+        Platform.isAndroid
+            ? GestureDetector(
+                onTap: () => _con.signInWithGoogle(),
+                child: Image.asset(height: 70, width: 70, Images.googleIcon),
+              )
+            : GestureDetector(
+                onTap: () => AppToast.warning('Coming soon!'),
+                child: Image.asset(height: 70, width: 70, Images.appleIcon),
+              ),
+      ],
     );
   }
 }

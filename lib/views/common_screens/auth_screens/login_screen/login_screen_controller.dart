@@ -4,32 +4,56 @@ import 'package:bhumi_manthan/shared_prefs/storage/auth_prefs.dart';
 import 'package:bhumi_manthan/utils/app_imports.dart';
 
 class LoginScreenController extends GetxController {
-  final emailController = TextEditingController();
+  /// Account types to log in to: value sent to the API, and its label.
+  static const types = {
+    'buyer': 'Buyer',
+    'seller': 'Seller',
+    'broker': 'Broker',
+  };
+
+  /// True when the menu has already picked the account type. It can not be
+  /// changed then, and the login without account option is hidden.
+  final bool isTypeLocked = types.containsKey(Get.arguments);
+
+  final RxString type = RxString(
+    types.containsKey(Get.arguments) ? Get.arguments : 'buyer',
+  );
+
+  bool get isBuyer => type.value == 'buyer';
+
+  String get typeLabel => types[type.value]!;
+
+  /// Email or phone number.
+  final loginController = TextEditingController();
   final passController = TextEditingController();
 
-  final emailError = ''.obs;
+  final loginError = ''.obs;
   final passError = ''.obs;
 
   Future<void> onSubmit() async {
     if (!_validateForm()) return;
     closeKeyboard();
-    AuthController.login(emailController.text, passController.text);
+    AuthController.login(
+      loginController.text.trim(),
+      passController.text,
+      type: type.value,
+    );
   }
 
   bool _validateForm() {
     bool isValid = true;
 
-    // Email
-    final email = emailController.text.trim();
+    // Email or phone
+    final login = loginController.text.trim();
 
-    if (email.isEmpty) {
-      emailError.value = 'Please enter your email';
+    if (login.isEmpty) {
+      loginError.value = 'Please enter your email or phone number';
       isValid = false;
-    } else if (!GetUtils.isEmail(email)) {
-      emailError.value = 'Please enter a valid email';
+    } else if (!GetUtils.isEmail(login) && !GetUtils.isPhoneNumber(login)) {
+      loginError.value = 'Please enter a valid email or phone number';
       isValid = false;
     } else {
-      emailError.value = '';
+      loginError.value = '';
     }
 
     // Password
@@ -52,7 +76,6 @@ class LoginScreenController extends GetxController {
 
   Future<void> signInWithGoogle() async {
     final idToken = await GoogleAuthService().signIn();
-    // emailController.text = idToken ?? '';
     debugPrint('id token:$idToken');
     if (idToken == null) {
       AppToast.error('Something went wrong.');

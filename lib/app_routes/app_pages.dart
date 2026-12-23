@@ -12,6 +12,7 @@ import 'package:bhumi_manthan/views/common_screens/auth_screens/welcome_screen/w
 import 'package:bhumi_manthan/views/customer_app/screens/blog_details_screen/blog_details_screen.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/chat_history_screen/chat_history_screen.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/compare_screen/compare_screen.dart';
+import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/menu_screen/widgets/seller_tab_page.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/broker_seller_details_screen/broker_seller_details_screen.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/category_details/category_details.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/chat_screens/user_to_agent_chat_screen/user_to_agent_chat_screen.dart';
@@ -30,9 +31,13 @@ import 'package:bhumi_manthan/views/customer_app/zz_main_screen/main_screen.dart
 import 'package:bhumi_manthan/views/seller_broker_app/screens/add_event_screen/add_event_screen.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/screens/add_project_screen/add_project_screen.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/screens/add_property_screen/add_property_screen.dart';
+import 'package:bhumi_manthan/views/seller_broker_app/screens/dashboard_screen/seller_dashboard_screen.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/screens/details_screens/seller_event_details.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/screens/details_screens/seller_project_details.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/screens/details_screens/seller_property_details.dart';
+import 'package:bhumi_manthan/views/seller_broker_app/screens/my_events_screen/my_events_screen.dart';
+import 'package:bhumi_manthan/views/seller_broker_app/screens/my_projects_screen/my_projects_screen.dart';
+import 'package:bhumi_manthan/views/seller_broker_app/screens/my_properties_screen/my_properties_screen.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/screens/seller_enquiries_screen/seller_enquiries_screen.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/screens/seller_enquiries_screen/seller_enquiry_details_screen.dart';
 import 'package:bhumi_manthan/views/seller_broker_app/screens/plans_screen/plan_details_screen.dart';
@@ -157,6 +162,24 @@ class AppPages {
     GetPage(
       name: AppRoutes.deleteAccountScreen,
       page: () => DeleteAccountScreen(),
+    ),
+
+    // Tabs of the seller app, opened from the customer menu.
+    GetPage(
+      name: AppRoutes.sellerDashboard,
+      page: () => const SellerTabPage(child: SellerDashboardScreen()),
+    ),
+    GetPage(
+      name: AppRoutes.sellerProperties,
+      page: () => const SellerTabPage(child: MyPropertiesScreen()),
+    ),
+    GetPage(
+      name: AppRoutes.sellerProjects,
+      page: () => const SellerTabPage(child: MyProjectsScreen()),
+    ),
+    GetPage(
+      name: AppRoutes.sellerEvents,
+      page: () => const SellerTabPage(child: MyEventsScreen()),
     ),
 
     //////////////////////////////////////////////

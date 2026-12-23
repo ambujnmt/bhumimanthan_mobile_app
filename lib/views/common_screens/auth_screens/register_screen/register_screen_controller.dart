@@ -20,13 +20,21 @@ class RegisterScreenController extends GetxController {
 
   final terms = false.obs;
 
-  /// Roles a user can sign up as: value sent to the API, and its label.
+  /// Roles a user can sign up as: value sent to the API, and its label. A buyer
+  /// is still "customer" for the register API.
   static const roles = {
-    'customer': 'Customer',
+    'customer': 'Buyer',
     'seller': 'Seller',
     'broker': 'Broker',
   };
-  final role = 'customer'.obs;
+  final role = roleFromArguments().obs;
+
+  /// Role sent as the route argument, or customer. A buyer from the login screen
+  /// registers as a customer.
+  static String roleFromArguments() {
+    final role = Get.arguments;
+    return role is String && roles.containsKey(role) ? role : 'customer';
+  }
 
   Future<void> onSubmit() async {
     if (!_validateForm()) return;
@@ -64,7 +72,11 @@ class RegisterScreenController extends GetxController {
     await AppLoader.close();
     if (!success) return;
     Get.until((route) => route.settings.name == AppRoutes.registerScreen);
-    AuthController.login(emailController.text, passController.text);
+    AuthController.login(
+      emailController.text,
+      passController.text,
+      type: AuthController.loginType(role.value),
+    );
   }
 
   bool _validateForm() {

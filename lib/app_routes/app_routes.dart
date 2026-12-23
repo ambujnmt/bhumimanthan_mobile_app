@@ -40,6 +40,12 @@ abstract class AppRoutes {
   // static const agentContactDetailsScreen = '/agent-contact-details';
   static const brokerSellerDetailsScreen = '/agent-details';
   static const deleteAccountScreen = '/delete-account';
+
+  // Tabs of the seller app, opened from the customer menu.
+  static const sellerDashboard = '/menu-seller-dashboard';
+  static const sellerProperties = '/menu-seller-properties';
+  static const sellerProjects = '/menu-seller-projects';
+  static const sellerEvents = '/menu-seller-events';
 }
 
 //////////////////////////////////////////////

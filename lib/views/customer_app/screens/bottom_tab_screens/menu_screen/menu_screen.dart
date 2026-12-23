@@ -2,6 +2,7 @@ import '../../../../../utils/app_imports.dart';
 import '../../../../widgets/social_links.dart';
 import 'menu_screen_controller.dart';
 import 'widgets/customer_profile_card.dart';
+import 'widgets/seller_menu_options.dart';
 import 'widgets/without_user.dart';
 
 class MenuScreen extends StatefulWidget {
@@ -40,6 +41,9 @@ class _MenuScreenState extends State<MenuScreen>
                     onEdit: () => navigate(AppRoutes.editProfileScreen),
                   ),
                   const SizedBox(height: 24),
+
+                  if (UserController.isSeller())
+                    SellerMenuOptions(user: _con.user.value!),
 
                   menuSectionTitle('INFORMATION & SUPPORT'),
                   menuCard([

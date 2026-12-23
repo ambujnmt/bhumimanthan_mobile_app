@@ -22,18 +22,7 @@ class UserController {
       return;
     }
     getUser();
-    if (user.value?.role == 'customer') {
-      Get.offAllNamed(AppRoutes.mainScreen);
-      return;
-    } else if (isSeller()) {
-      Get.offAllNamed(SellerRoutes.sellerMainScreen);
-      return;
-    }
-    AppToast.error('You can not login to the app.');
-    AppLoader.show();
-    await _clearUserData();
-    AppLoader.close();
-    Get.offAllNamed(AppRoutes.loginScreen);
+    Get.offAllNamed(AppRoutes.mainScreen);
   }
 
   static Future<bool> getUser() async {

@@ -1,5 +1,17 @@
 import '../../utils/app_imports.dart';
 
+/// Shows the back button of every [CustomAppbar] below it, even when that app
+/// bar has "showLeading: false". For a tab that is opened as a page.
+class AppbarBackScope extends InheritedWidget {
+  const AppbarBackScope({super.key, required super.child});
+
+  static bool isIn(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<AppbarBackScope>() != null;
+
+  @override
+  bool updateShouldNotify(AppbarBackScope oldWidget) => false;
+}
+
 class CustomAppbar extends StatefulWidget implements PreferredSizeWidget {
   final ScrollController? scrollController;
   final String? title;
@@ -70,7 +82,7 @@ class _CustomAppbarState extends State<CustomAppbar> {
       surfaceTintColor: AppColors.backgroundColor,
       elevation: 0,
       automaticallyImplyLeading: false,
-      leading: widget.showLeading
+      leading: widget.showLeading || AppbarBackScope.isIn(context)
           ? Align(
               alignment: Alignment.centerRight,
               child: CustomCircleIconButton(

@@ -27,11 +27,21 @@ class AuthController {
     return res.success;
   }
 
-  static Future<void> login(String email, String password) async {
+  /// Login type of a register role. Login calls a customer "buyer", register
+  /// still uses "customer".
+  static String loginType(String role) => role == 'customer' ? 'buyer' : role;
+
+  /// [login] is an email or a phone number.
+  /// [type] is the kind of account to log in to: buyer, seller or broker.
+  static Future<void> login(
+    String login,
+    String password, {
+    required String type,
+  }) async {
     AppLoader.show();
     final res = await _api.post(
       '/login',
-      payload: {"login": email, "password": password},
+      payload: {"login": login, "password": password, "type": type},
     );
 
     if (res.code == 403) {
@@ -39,8 +49,17 @@ class AuthController {
 
       if (res.data['message'] ==
           'Please verify your email with OTP before login.') {
-        final success = await _verifyEmail(email);
-        if (success) login(email, password);
+        // The OTP is sent to an email, so a phone number is not enough here.
+        if (!GetUtils.isEmail(login)) {
+          AppDialog.error(
+            'Your email is not verified yet. Please login with your email '
+            'address to verify it.',
+            title: 'Verify Your Email',
+          );
+          return;
+        }
+        final success = await _verifyEmail(login);
+        if (success) AuthController.login(login, password, type: type);
         return;
       }
 

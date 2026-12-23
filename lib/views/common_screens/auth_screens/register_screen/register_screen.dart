@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 
 import '../../../../utils/app_imports.dart';
+import '../widgets/account_type_selector.dart';
 import 'register_screen_controller.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -31,41 +32,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
             color: AppColors.subtitle,
           ),
           heightSpace30,
-          CustomText.kText('Register as', size: 14, weight: FontWeight.w600),
-          heightSpace8,
-          Obx(
-            () => Row(
-              children: [
-                for (final MapEntry(key: value, value: label)
-                    in RegisterScreenController.roles.entries) ...[
-                  if (value != RegisterScreenController.roles.keys.first)
-                    widthSpace8,
-                  Expanded(
-                    child: ChoiceChip(
-                      label: SizedBox(
-                        width: double.infinity,
-                        child: Text(label, textAlign: TextAlign.center),
-                      ),
-                      selected: _con.role.value == value,
-                      showCheckmark: false,
-                      selectedColor: AppColors.primary.withValues(alpha: .12),
-                      side: BorderSide(
-                        color: _con.role.value == value
-                            ? AppColors.primary
-                            : grey.shade300,
-                      ),
-                      labelStyle: TextStyle(
-                        color: _con.role.value == value
-                            ? AppColors.primary
-                            : Colors.black87,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      onSelected: (_) => _con.role(value),
-                    ),
-                  ),
-                ],
-              ],
-            ),
+          AccountTypeSelector(
+            title: 'Register as',
+            types: RegisterScreenController.roles,
+            selected: _con.role,
           ),
           heightSpace20,
           AppTextfield(

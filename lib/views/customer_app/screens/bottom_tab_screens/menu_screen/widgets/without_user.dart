@@ -1,6 +1,7 @@
 import '../../../../../../utils/app_imports.dart';
 import '../../../../../widgets/social_links.dart';
 import '../menu_screen.dart';
+import 'login_register_box.dart';
 
 class WithoutUser extends StatelessWidget {
   final ScrollController sc;
@@ -12,17 +13,7 @@ class WithoutUser extends StatelessWidget {
       controller: sc,
       padding: const EdgeInsets.all(16),
       children: [
-        menuSectionTitle('ACCOUNT'),
-        menuCard([
-          MenuItem(
-            icon: Icons.login_outlined,
-            title: 'Login/Register',
-            iconColor: Colors.red.shade600,
-            titleColor: Colors.red.shade600,
-            showArrow: false,
-            onTap: () => Get.toNamed(AppRoutes.loginScreen),
-          ),
-        ]),
+        const LoginRegisterBox(),
         const SizedBox(height: 24),
         menuSectionTitle('INFORMATION & SUPPORT'),
         menuCard([
