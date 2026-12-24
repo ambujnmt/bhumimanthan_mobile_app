@@ -11,6 +11,8 @@ import 'package:bhumi_manthan/views/customer_app/screens/property_details_screen
 import '../../../../utils/app_imports.dart';
 import '../../../widgets/top_agents_slider.dart';
 import 'property_details_screen_controller.dart';
+import '../../models/propertiy_details_model.dart';
+import 'widgets/pds_header_widget.dart';
 import 'widgets/pds_image_widget.dart';
 
 class PropertyDetailsScreen extends StatefulWidget {
@@ -80,9 +82,7 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                   padding: EdgeInsets.zero,
                   children: [
                     PdsImageWidget(
-                      images: _con.data.value!.galleryImages.isNotEmpty
-                          ? _con.data.value!.galleryImages
-                          : [_con.data.value?.mainImage ?? ''],
+                      images: _images(_con.data.value!),
                       onPlayVideo: _con.data.value!.hasVideo
                           ? () => openPropertyVideo(_con.data.value!)
                           : null,
@@ -102,209 +102,7 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            heightSpace17,
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: CustomText.kText(
-                                    [
-                                      _con.data.value!.listingType.isEmpty
-                                          ? ''
-                                          : 'For ${_con.data.value!.listingType}',
-                                      _con.data.value!.configuration,
-                                      _con.data.value!.propertyType,
-                                    ].where((e) => e.isNotEmpty).join(' • '),
-                                    size: 12,
-                                    weight: FontWeight.bold,
-                                    color: AppColors.primary,
-                                  ),
-                                ),
-                                widthSpace3,
-                                GestureDetector(
-                                  onTap: () => copyToClipboard(
-                                    _con.data.value?.propertyId,
-                                  ),
-                                  child: AppContainer(
-                                    borderRadius: AppDimentions.boxRadiusXXS,
-                                    padding: EdgeInsets.symmetric(
-                                      vertical: AppDimentions.screenPaddingXXS,
-                                      horizontal: AppDimentions.screenPaddingXS,
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        CustomText.kText(
-                                          _con.data.value!.propertyId,
-                                          size: 13,
-                                          weight: FontWeight.bold,
-                                          color: AppColors.secondary,
-                                        ),
-                                        widthSpace5,
-                                        Icon(
-                                          Icons.copy,
-                                          size: 16,
-                                          color: AppColors.secondary,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            heightSpace5,
-                            CustomText.kText(
-                              _con.data.value!.title,
-                              size: 25,
-                              family: CustomFonts.outfit,
-                            ),
-                            heightSpace10,
-                            Row(
-                              children: [
-                                Image.asset(
-                                  Images.mapPinIcon,
-                                  height: 15,
-                                  width: 15,
-                                  color: AppColors.subtitle,
-                                ),
-                                widthSpace2,
-                                Expanded(
-                                  child: CustomText.kText(
-                                    [
-                                      _con.data.value!.location,
-                                      _con.data.value!.city,
-                                      _con.data.value!.state,
-                                    ].where((e) => e.isNotEmpty).join(', '),
-                                    size: 14,
-                                    color: AppColors.subtitle,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            heightSpace10,
-                            Text.rich(
-                              TextSpan(
-                                text: formatShortPrice(_con.data.value!.price),
-                                children: [
-                                  if (_con.data.value!.listingType == 'Rent')
-                                    TextSpan(
-                                      text: ' /month',
-                                      style: CustomText.kTextStyle(
-                                        size: 14,
-                                        color: AppColors.subtitle,
-                                      ),
-                                    ),
-                                ],
-                              ),
-                              style: CustomText.kTextStyle(
-                                size: 25,
-                                color: AppColors.primary,
-                                weight: FontWeight.w800,
-                                family: CustomFonts.outfit,
-                              ),
-                            ),
-                            if ((num.tryParse(_con.data.value!.pricePerSqft) ??
-                                    0) >
-                                0)
-                              CustomText.kText(
-                                '${formatShortPrice(_con.data.value!.pricePerSqft)} per sq.ft',
-                                size: 13,
-                                weight: FontWeight.w600,
-                                color: AppColors.subtitle,
-                              ),
-                            CustomText.kText(
-                              'Posted ${timeAgo(_con.data.value!.createdAt)}',
-                              size: 12,
-                              color: AppColors.subtitle,
-                            ),
-                            heightSpace15,
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: CustomText.kText(
-                                    _con.data.value!.status,
-                                    size: 13,
-                                    weight: FontWeight.w600,
-                                    color: AppColors.subtitle,
-                                    align: TextAlign.center,
-                                  ),
-                                ),
-                                SizedBox(
-                                  height: 40,
-                                  child: VerticalDivider(
-                                    color: AppColors.hint,
-                                    thickness: 1.5,
-                                    width: 15,
-                                  ),
-                                ),
-                                Expanded(
-                                  child: CustomText.kText(
-                                    _con.data.value!.furnishing,
-                                    size: 13,
-                                    weight: FontWeight.w600,
-                                    color: AppColors.subtitle,
-                                    align: TextAlign.center,
-                                  ),
-                                ),
-                                if (_con.data.value!.ownership != null) ...[
-                                  SizedBox(
-                                    height: 40,
-                                    child: VerticalDivider(
-                                      color: AppColors.hint,
-                                      thickness: 1.5,
-                                      width: 15,
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: CustomText.kText(
-                                      _con.data.value!.ownership ?? 'N/A',
-                                      size: 13,
-                                      weight: FontWeight.w600,
-                                      color: AppColors.subtitle,
-                                      align: TextAlign.center,
-                                    ),
-                                  ),
-                                ],
-                              ],
-                            ),
-                            heightSpace20,
-                            Row(
-                              children: [
-                                Expanded(
-                                  flex: 6,
-                                  child: CustomButton(
-                                    text: _con.addedToCompare.value
-                                        ? 'Remove Compare'
-                                        : 'Add to Compare',
-                                    textColor: AppColors.secondary,
-                                    loaderColor: AppColors.secondary,
-                                    color: transparent,
-                                    border: Border.all(
-                                      color: AppColors.secondary,
-                                    ),
-                                    onTap: () =>
-                                        UserController.user.value == null
-                                        ? Get.toNamed(AppRoutes.loginScreen)
-                                        : _con.toggleCompare(),
-                                  ),
-                                ),
-                                widthSpace10,
-                                Expanded(
-                                  flex: 4,
-                                  child: CustomButton(
-                                    text: 'Enquiry',
-                                    onTap: () => Get.toNamed(
-                                      AppRoutes.propertyEnquiryScreen,
-                                      arguments: {
-                                        "lead_type": "property",
-                                        "source": "property_detail",
-                                        "property_id": _con.data.value!.id,
-                                        "message":
-                                            "I am interested in this property. Please call me.",
-                                      },
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
+                            PdsHeaderWidget(con: _con),
                             heightSpace20,
                             PdsAboutWidget(con: _con),
                             heightSpace14,
@@ -317,6 +115,13 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                             ],
                             heightSpace10,
                             PdsLocationWidget(con: _con),
+                            if (_con.data.value!.locationImage
+                                    ?.trim()
+                                    .isNotEmpty ??
+                                false) ...[
+                              heightSpace10,
+                              _locationImage(_con.data.value!.locationImage!),
+                            ],
                             // AppContainer(
                             //   height: 200,
                             //   child: AppNetworkImage(
@@ -346,4 +151,35 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
             ),
     );
   }
+}
+
+/// Main image, the two extra images and the gallery, without repeats.
+List<String> _images(PropertyDetailsModel p) {
+  final images = {
+    p.mainImage,
+    p.image2,
+    p.image3,
+    ...p.galleryImages,
+  }.where((e) => e.trim().isNotEmpty).toList();
+  return images.isEmpty ? [''] : images;
+}
+
+/// Location picture uploaded with the property, opened full screen on tap.
+Widget _locationImage(String url) {
+  return SectionWidget(
+    title: 'Location Map',
+    padding: EdgeInsets.zero,
+    content: GestureDetector(
+      onTap: () => Get.toNamed(AppRoutes.imageViewScreen, arguments: url),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: AppNetworkImage(
+          imgUrl: url,
+          height: 200,
+          width: Get.width,
+          fit: BoxFit.cover,
+        ),
+      ),
+    ),
+  );
 }

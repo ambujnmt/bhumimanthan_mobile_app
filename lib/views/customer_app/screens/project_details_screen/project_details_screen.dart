@@ -1,5 +1,6 @@
 import 'package:bhumi_manthan/utils/app_imports.dart';
 
+import '../property_details_screen/widgets/pds_image_widget.dart';
 import 'project_details_screen_controller.dart';
 import 'widgets/prjctds_panel_widget.dart';
 
@@ -50,11 +51,16 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                           //         )
                           //       : PdsImageWidget(con: _con),
                           // ),
-                          AppNetworkImage(
-                            height: Get.height * .4,
-                            width: Get.width,
-                            imgUrl: _con.data.value?.image ?? '',
-                            fit: BoxFit.cover,
+                          // Main image and gallery, swipeable.
+                          PdsImageWidget(
+                            images: () {
+                              final project = _con.data.value!;
+                              final images = {
+                                project.image,
+                                ...project.galleryImages,
+                              }.where((e) => e.trim().isNotEmpty).toList();
+                              return images.isEmpty ? [''] : images;
+                            }(),
                           ),
                           Transform.translate(
                             offset: const Offset(0, -AppDimentions.boxRadiusXL),

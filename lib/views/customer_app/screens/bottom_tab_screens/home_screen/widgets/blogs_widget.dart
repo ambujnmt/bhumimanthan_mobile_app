@@ -1,5 +1,14 @@
 import '../../../../../../utils/app_imports.dart';
+import '../../../../models/blog_model.dart';
 import '../home_screen_controller.dart';
+
+/// "Dec 10, 2026" from the published date, else the created date.
+String _blogDate(BlogModel blog) {
+  final date =
+      DateTime.tryParse(blog.publishedAt ?? '') ??
+      DateTime.tryParse(blog.createdAt);
+  return date == null ? '' : formatDate(date.toLocal());
+}
 
 class BlogsWidget extends StatelessWidget {
   BlogsWidget({super.key});
@@ -58,7 +67,7 @@ class BlogsWidget extends StatelessWidget {
                                       children: [
                                         Expanded(
                                           child: CustomText.kText(
-                                            'Jan 12, 2025',
+                                            _blogDate(item),
                                             size: 12,
                                             lines: 1,
                                             weight: FontWeight.bold,
