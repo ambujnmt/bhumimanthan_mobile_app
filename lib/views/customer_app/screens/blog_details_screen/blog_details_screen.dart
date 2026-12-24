@@ -216,7 +216,7 @@ class _BlogDetailsScreenState extends State<BlogDetailsScreen> {
                                             const SizedBox(width: 12),
                                             Expanded(
                                               child: Text(
-                                                'Stay informed with Bhoomi Manthan for '
+                                                'Stay informed with Bhumi Manthan for '
                                                 'more real estate news, property guides, '
                                                 'and expert insights.',
                                                 style: theme
