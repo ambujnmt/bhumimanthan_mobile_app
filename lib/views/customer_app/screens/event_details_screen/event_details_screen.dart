@@ -114,7 +114,7 @@ class _EventDetailsContent extends StatelessWidget {
                 Obx(
                   () => _con.eventOrganizer.value == null
                       ? CustomButton(
-                          text: 'Get Number',
+                          text: 'Get Organizer Number',
                           onTap: () => Get.to(
                             () => GetOrganizerNumberScreen(
                               eventId: event.id.toString(),
