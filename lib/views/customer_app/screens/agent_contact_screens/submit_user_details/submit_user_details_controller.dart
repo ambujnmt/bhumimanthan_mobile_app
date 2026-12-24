@@ -163,6 +163,8 @@ class SubmitUserDetailsController extends GetxController {
   void onInit() {
     super.onInit();
     nameController.text = user?.name ?? '';
+    emailController.text = user?.email ?? '';
+    phoneController.text = user?.phone ?? '';
   }
 
   @override
