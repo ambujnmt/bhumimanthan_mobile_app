@@ -116,28 +116,28 @@ class SrsItemsWidget extends StatelessWidget {
                         ),
                       ),
 
-                      const SizedBox(width: 12),
+                      // const SizedBox(width: 12),
 
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(
-                            'Listed by',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Colors.grey.shade600,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            item.ownership ?? 'N/A',
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
+                      // Column(
+                      //   crossAxisAlignment: CrossAxisAlignment.end,
+                      //   children: [
+                      //     Text(
+                      //       'Listed by',
+                      //       style: TextStyle(
+                      //         fontSize: 12,
+                      //         color: Colors.grey.shade600,
+                      //       ),
+                      //     ),
+                      //     const SizedBox(height: 4),
+                      //     Text(
+                      //       item.ownership ?? 'N/A',
+                      //       style: const TextStyle(
+                      //         fontSize: 14,
+                      //         fontWeight: FontWeight.w600,
+                      //       ),
+                      //     ),
+                      //   ],
+                      // ),
                     ],
                   ),
                   heightSpace2,
