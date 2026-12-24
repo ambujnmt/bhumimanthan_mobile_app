@@ -7,6 +7,7 @@ import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/home
 import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/home_screen/widgets/luxury_perperties.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/home_screen/widgets/popular_cities_widget.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/home_screen/widgets/premium_projects.dart';
+import 'package:bhumi_manthan/views/seller_broker_app/screens/dashboard_screen/widgets/add_property_floating.dart';
 import '../../../../widgets/top_agents_slider.dart';
 import 'widgets/video_section.dart';
 
@@ -157,12 +158,39 @@ class _HomeScreenState extends State<HomeScreen>
                           heightSpace20,
                           VideoSection(videos: _con.videos),
                           heightSpace100,
+                          heightSpace70,
                         ],
                       ),
               ),
             ),
           ),
         ],
+      ),
+      floatingActionButton: Obx(
+        () => UserController.isSeller() || UserController.user.value == null
+            ? IntrinsicHeight(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    if (UserController.user.value == null)
+                      CustomFloating(
+                        text: 'Login',
+                        icon: Icons.login_outlined,
+                        onTap: () => Get.toNamed(AppRoutes.loginScreen),
+                      ),
+                    heightSpace10,
+                    CustomFloating(
+                      text: 'Post Property Free',
+                      onTap: () => Get.toNamed(
+                        UserController.isSeller()
+                            ? SellerRoutes.addPropertyScreen
+                            : AppRoutes.loginScreen,
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            : SizedBox.shrink(),
       ),
     );
   }

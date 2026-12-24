@@ -24,14 +24,14 @@ class _LoginScreenState extends State<LoginScreen> {
           SizedBox(height: Get.mediaQuery.padding.top + 80),
           Obx(
             () => CustomText.kText(
-              '${_con.typeLabel} Login',
+              'Sign in to your account',
               size: 30,
               weight: FontWeight.w800,
               family: CustomFonts.outfit,
             ),
           ),
           CustomText.kText(
-            'Login to Continue',
+            'Enter your details to continue to Bhumi Manthan.',
             size: 16,
             color: AppColors.subtitle,
           ),
