@@ -68,7 +68,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                     padding: EdgeInsets.all(AppDimentions.screenPaddingXL),
                     child: CustomButton(
                       text: 'Get Started',
-                      onTap: () => Get.toNamed(AppRoutes.loginScreen),
+                      onTap: () => Get.offNamed(AppRoutes.loginScreen),
                     ),
                   ),
                 ],
