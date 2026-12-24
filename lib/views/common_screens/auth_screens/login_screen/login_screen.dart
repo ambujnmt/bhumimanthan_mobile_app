@@ -17,22 +17,24 @@ class _LoginScreenState extends State<LoginScreen> {
   final _con = Get.put(LoginScreenController());
   @override
   Widget build(BuildContext context) {
+    // No screen to go back to when login is the first screen, e.g. after logout.
+    final canGoBack = ModalRoute.of(context)?.canPop ?? false;
     return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: canGoBack ? const CustomAppbar(title: '') : null,
       body: ListView(
         padding: EdgeInsets.all(AppDimentions.defaultScreenPadding),
         children: [
-          SizedBox(height: Get.mediaQuery.padding.top + 80),
-          Obx(
-            () => CustomText.kText(
-              'Sign in to your account',
-              size: 30,
-              weight: FontWeight.w800,
-              family: CustomFonts.outfit,
-            ),
+          SizedBox(height: Get.mediaQuery.padding.top + 50),
+          CustomText.kText(
+            'Sign in to your account',
+            size: 28,
+            weight: FontWeight.w800,
+            family: CustomFonts.outfit,
           ),
           CustomText.kText(
             'Enter your details to continue to Bhumi Manthan.',
-            size: 16,
+            size: 15,
             color: AppColors.subtitle,
           ),
           if (_con.isTypeLocked)
@@ -68,7 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: CustomText.kText('Forgot Password?', color: blue),
             ),
           ),
-          heightSpace50,
+          heightSpace20,
           CustomButton(text: 'Login', onTap: () => _con.onSubmit()),
           heightSpace30,
           Row(

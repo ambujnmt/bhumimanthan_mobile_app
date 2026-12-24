@@ -113,6 +113,46 @@ void main() {
     expect(con.role.value, 'customer');
   });
 
+  testWidgets('register from login can go back to login', (tester) async {
+    await _openLogin(tester);
+    await tester.tap(find.text('Sign up'));
+    await tester.pumpAndSettle();
+    expect(find.text('Already have an Account? '), findsOneWidget);
+    expect(find.byType(CustomAppbar), findsOneWidget);
+    await tester.tap(find.text('Login'));
+    await tester.pumpAndSettle();
+    expect(find.byType(RegisterScreen), findsNothing);
+    expect(find.byType(LoginScreen), findsOneWidget);
+  });
+
+  testWidgets('register from the menu has an app bar, not login', (
+    tester,
+  ) async {
+    await _openLogin(tester);
+    Get.back();
+    await tester.pumpAndSettle();
+    Get.toNamed(AppRoutes.registerScreen);
+    await tester.pumpAndSettle();
+    expect(find.byType(RegisterScreen), findsOneWidget);
+    expect(find.text('Already have an Account? '), findsNothing);
+    expect(find.text('Login'), findsNothing);
+
+    expect(find.byType(CustomAppbar), findsOneWidget);
+    Get.back();
+    await tester.pumpAndSettle();
+    expect(find.text('menu'), findsOneWidget);
+  });
+
+  testWidgets('login has an app bar only if it can go back', (tester) async {
+    await _openLogin(tester);
+    expect(find.byType(CustomAppbar), findsOneWidget);
+
+    Get.offAllNamed(AppRoutes.loginScreen);
+    await tester.pumpAndSettle();
+    expect(find.byType(LoginScreen), findsOneWidget);
+    expect(find.byType(CustomAppbar), findsNothing);
+  });
+
   for (final (type, label) in [('seller', 'Seller'), ('broker', 'Broker')]) {
     testWidgets('$type login has no social login', (tester) async {
       await _openLogin(tester, type: type);

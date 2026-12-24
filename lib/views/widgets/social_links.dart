@@ -21,8 +21,11 @@ class _SocialLinksState extends State<SocialLinks> {
     ('youtube', 'YouTube', FontAwesomeIcons.youtube, Color(0xFFFF0000)),
   ];
 
-  /// Link of every platform, null when it has none. Empty until loaded.
-  final _links = <String, Uri?>{}.obs;
+  /// Link of every platform, null when it has none. Empty until loaded. Static,
+  /// so it is loaded only once and not again when the widget is rebuilt after
+  /// being scrolled out of view, or shown in another menu.
+  static final _links = <String, Uri?>{}.obs;
+  static bool _isLoading = false;
 
   @override
   void initState() {
@@ -31,6 +34,16 @@ class _SocialLinksState extends State<SocialLinks> {
   }
 
   Future<void> _load() async {
+    if (_links.isNotEmpty || _isLoading) return;
+    _isLoading = true;
+    try {
+      await _fetch();
+    } finally {
+      _isLoading = false;
+    }
+  }
+
+  Future<void> _fetch() async {
     final res = await ApiServices().get('/settings/footer', skipLocation: true);
     final data = res.success && res.data is Map ? res.data['data'] : null;
     final footer = data is Map ? data['footer'] : null;

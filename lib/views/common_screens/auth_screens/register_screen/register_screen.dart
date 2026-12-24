@@ -16,19 +16,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: const CustomAppbar(title: ''),
       body: ListView(
         padding: EdgeInsets.all(AppDimentions.defaultScreenPadding),
         children: [
-          SizedBox(height: Get.mediaQuery.padding.top + 80),
+          SizedBox(height: Get.mediaQuery.padding.top + 50),
           CustomText.kText(
-            'Welcome!',
-            size: 30,
+            'Create your account',
+            size: 28,
             weight: FontWeight.w800,
             family: CustomFonts.outfit,
           ),
           CustomText.kText(
-            'Enter your details to Continue',
-            size: 16,
+            'Join our real estate platform and get started today.',
+            size: 15,
             color: AppColors.subtitle,
           ),
           heightSpace30,
@@ -68,6 +70,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             hintText: 'Password',
             controller: _con.passController,
             errorText: _con.passError,
+            bottomPad: 10,
           ),
           // AppTextfield(
           //   isRequired: true,
@@ -77,7 +80,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
           //   controller: _con.cPassController,
           //   errorText: _con.cPassError,
           // ),
-          heightSpace10,
           Obx(
             () => Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -127,23 +129,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ],
             ),
           ),
-          heightSpace15,
+          heightSpace20,
           CustomButton(text: 'Sign up', onTap: () => _con.onSubmit()),
-          heightSpace30,
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              CustomText.kText('Already have an Account? '),
-              InkWell(
-                onTap: Get.back,
-                child: CustomText.kText(
-                  'Login',
-                  color: AppColors.primary,
-                  weight: FontWeight.w700,
+          if (_con.isFromLogin) ...[
+            heightSpace30,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CustomText.kText('Already have an Account? '),
+                InkWell(
+                  onTap: Get.back,
+                  child: CustomText.kText(
+                    'Login',
+                    color: AppColors.primary,
+                    weight: FontWeight.w700,
+                  ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
+          ],
 
           heightSpace40,
         ],

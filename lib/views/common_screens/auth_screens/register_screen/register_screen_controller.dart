@@ -29,6 +29,10 @@ class RegisterScreenController extends GetxController {
   };
   final role = roleFromArguments().obs;
 
+  /// True when opened from the login screen. The login option is shown
+  /// only then.
+  final bool isFromLogin = Get.previousRoute == AppRoutes.loginScreen;
+
   /// Role sent as the route argument, or customer. A buyer from the login screen
   /// registers as a customer.
   static String roleFromArguments() {
