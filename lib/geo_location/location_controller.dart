@@ -53,9 +53,9 @@ class LocationController {
       return;
     }
 
-    final old = currentLocation;
+    final old = currentLocation.value;
     await _getCityFromIp();
-    if (old.value?.city == currentLocation.value?.city) return;
+    if (old?.city == currentLocation.value?.city) return;
 
     findController<HomeScreenController>()?.refreshData();
   }
@@ -68,7 +68,7 @@ class LocationController {
       LatLng(l.latitude, l.longitude),
     );
 
-    final old = currentLocation;
+    final old = currentLocation.value;
 
     await setLocation(
       SavedLocation(
@@ -78,7 +78,7 @@ class LocationController {
       ),
     );
 
-    if (old.value?.city == currentLocation.value?.city) return;
+    if (old?.city == currentLocation.value?.city) return;
 
     findController<HomeScreenController>()?.refreshData();
   }

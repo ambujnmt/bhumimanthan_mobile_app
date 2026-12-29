@@ -1,3 +1,4 @@
+import 'package:bhumi_manthan/helpers/app_dialog.dart';
 import 'package:bhumi_manthan/utils/app_imports.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
@@ -23,7 +24,6 @@ class LocationHelper {
     // Handle permanently denied permission.
     if (permission == LocationPermission.deniedForever) {
       final openSettings = await _showDialog(
-        Get.context!,
         title: 'Location permission required',
         message:
             'Location permission is permanently denied. '
@@ -41,7 +41,6 @@ class LocationHelper {
     // Handle denied permission.
     if (permission == LocationPermission.denied) {
       final retry = await _showDialog(
-        Get.context!,
         title: 'Allow location access',
         message:
             'We need your location to find nearby services. '
@@ -70,7 +69,6 @@ class LocationHelper {
 
     if (!serviceEnabled) {
       final enable = await _showDialog(
-        Get.context!,
         title: 'Location is disabled',
         message: 'Please enable your device location to continue.',
         confirmText: 'Enable location',
@@ -98,40 +96,21 @@ class LocationHelper {
     }
   }
 
-  static Future<bool> _showDialog(
-    BuildContext context, {
+  static Future<bool> _showDialog({
     required String title,
     required String message,
     required String confirmText,
   }) async {
-    if (!context.mounted) return false;
-
-    final result = await showDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogContext) {
-        return AlertDialog(
-          title: Text(title),
-          content: Text(message),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(dialogContext).pop(false);
-              },
-              child: const Text('Cancel'),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.of(dialogContext).pop(true);
-              },
-              child: Text(confirmText),
-            ),
-          ],
-        );
-      },
+    final result = await AppDialog.confirm(
+      title: title,
+      message: message,
+      cancelText: 'Cancel',
+      negativeButtonColor: red,
+      confirmText: confirmText,
+      positiveButtonColor: AppColors.primary,
     );
 
-    return result ?? false;
+    return result;
   }
 
   static Future<String> getCityFromLatLng(LatLng latLng) async {

@@ -27,7 +27,12 @@ class AppDialog {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (icon != null) ...[icon, heightSpace10],
-                CustomText.kText(title, size: 18, color: titleColor),
+                CustomText.kText(
+                  title,
+                  size: 17,
+                  color: titleColor,
+                  weight: FontWeight.w700,
+                ),
                 heightSpace5,
                 CustomText.kText(
                   message,

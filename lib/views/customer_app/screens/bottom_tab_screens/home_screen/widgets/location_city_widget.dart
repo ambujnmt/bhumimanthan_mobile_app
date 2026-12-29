@@ -1,6 +1,4 @@
 import 'package:bhumi_manthan/geo_location/location_helper.dart';
-import 'package:bhumi_manthan/views/customer_app/screens/bottom_tab_screens/home_screen/home_screen_controller.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import '../../../../../../utils/app_imports.dart';
 
