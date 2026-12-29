@@ -49,7 +49,7 @@ class _PrjctdsPanelWidgetState extends State<PrjctdsPanelWidget> {
               _Pill(
                 icon: Icons.rocket_launch_rounded,
                 text: status,
-                color: _statusColor(status),
+                color: projectStatusColor(status),
               ),
             if (configuration != null)
               _Pill(
@@ -332,15 +332,6 @@ class _PrjctdsPanelWidgetState extends State<PrjctdsPanelWidget> {
 String? _text(String? value) {
   final text = value?.trim();
   return text == null || text.isEmpty ? null : text;
-}
-
-Color _statusColor(String status) {
-  final value = status.toLowerCase();
-  if (value.contains('ready')) return Colors.green.shade700;
-  if (value.contains('pre')) return Colors.deepPurple;
-  if (value.contains('construction')) return Colors.amber.shade800;
-  if (value.contains('new')) return Colors.teal.shade700;
-  return AppColors.secondary;
 }
 
 /// Null when the API has no usable latitude and longitude.

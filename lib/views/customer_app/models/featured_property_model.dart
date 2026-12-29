@@ -17,6 +17,8 @@ class FeaturedProperty {
   final String state;
   final String description;
   final String superArea;
+  final String carpetArea;
+  final String plotArea;
   final int bedrooms;
   final int bathrooms;
   final String parking;
@@ -71,6 +73,8 @@ class FeaturedProperty {
     required this.state,
     required this.description,
     required this.superArea,
+    this.carpetArea = '0',
+    this.plotArea = '0',
     required this.bedrooms,
     required this.bathrooms,
     required this.parking,
@@ -107,6 +111,17 @@ class FeaturedProperty {
     required this.distanceKm,
   });
 
+  /// Super area, else carpet area, else plot area. 0 when none is set.
+  num get area => [
+    superArea,
+    carpetArea,
+    plotArea,
+  ].map((e) => num.tryParse(e) ?? 0).firstWhere((e) => e > 0, orElse: () => 0);
+
+  /// Location and city, without the missing ones.
+  String get address =>
+      [location, city].where((e) => e.trim().isNotEmpty).join(', ');
+
   factory FeaturedProperty.fromJson(Map<String, dynamic> json) {
     return FeaturedProperty(
       id: json['id'] ?? 0,
@@ -127,6 +142,8 @@ class FeaturedProperty {
       state: json['state'] ?? '',
       description: json['description'] ?? '',
       superArea: json['super_area']?.toString() ?? '0',
+      carpetArea: json['carpet_area']?.toString() ?? '0',
+      plotArea: json['plot_area']?.toString() ?? '0',
       bedrooms: json['bedrooms'] ?? 0,
       bathrooms: json['bathrooms'] ?? 0,
       parking: json['parking'] ?? '',

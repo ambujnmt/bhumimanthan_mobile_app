@@ -1,4 +1,4 @@
-import 'package:bhumi_manthan/views/customer_app/models/project_details_model.dart';
+import 'package:bhumi_manthan/views/customer_app/models/project_model.dart';
 import 'package:bhumi_manthan/views/customer_app/screens/all_projects/widgets/aps_card_widget.dart';
 
 import '../../../../utils/app_imports.dart';
@@ -18,14 +18,14 @@ class _AllProjectsState extends State<AllProjects> {
   final sc = ScrollController();
 
   final isLoading = true.obs;
-  final items = <ProjectDetailsModel>[].obs;
+  final items = <ProjectsModel>[].obs;
 
   Future<void> _getData() async {
     final res = await _api.get('/projects');
     if (!res.success) return;
     items.value = JsonParser.parseList(
       res.data['data']['projects'],
-      (json) => ProjectDetailsModel.fromJson(json),
+      (json) => ProjectsModel.fromJson(json),
     );
   }
 

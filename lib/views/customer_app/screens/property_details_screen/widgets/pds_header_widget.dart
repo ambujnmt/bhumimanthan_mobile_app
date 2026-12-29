@@ -61,6 +61,10 @@ class PdsHeaderWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         heightSpace17,
+        if (tags.isNotEmpty) ...[
+          Wrap(spacing: 8, runSpacing: 8, children: tags),
+          heightSpace10,
+        ],
         CustomText.kText(
           p.title,
           size: 24,
@@ -302,12 +306,6 @@ class PdsHeaderWidget extends StatelessWidget {
           ),
         ),
 
-        // Tags of the listing.
-        if (tags.isNotEmpty) ...[
-          heightSpace15,
-          Wrap(spacing: 8, runSpacing: 8, children: tags),
-        ],
-
         // Key facts at a glance, three in a row.
         if (facts.isNotEmpty) ...[
           heightSpace15,
@@ -425,7 +423,7 @@ class _FactChip extends StatelessWidget {
   Widget build(BuildContext context) {
     // Same height for every chip, so that the rows line up.
     return Container(
-      height: 100,
+      height: 108,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: white,

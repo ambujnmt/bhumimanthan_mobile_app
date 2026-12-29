@@ -61,6 +61,16 @@ String formatProjectPrice(dynamic value) {
   return price > 0 ? formatShortPrice(price) : priceOnRequest;
 }
 
+/// Colour of the launch status of a project.
+Color projectStatusColor(String status) {
+  final value = status.toLowerCase();
+  if (value.contains('ready')) return Colors.green.shade700;
+  if (value.contains('pre')) return Colors.deepPurple;
+  if (value.contains('construction')) return Colors.amber.shade800;
+  if (value.contains('new')) return Colors.teal.shade700;
+  return AppColors.secondary;
+}
+
 String formatNumber(dynamic value, {int decimalDigits = 2}) {
   if (value == null) return '0';
 
