@@ -99,45 +99,47 @@ class _HomeScreenState extends State<HomeScreen>
                               ),
                             ),
                           ),
-                          heightSpace15,
                           HomeBannerSlider(),
                           if (_con.categories.isNotEmpty)
-                            SectionWidget(
-                              title: 'Categories',
-                              content: Padding(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal:
-                                      AppDimentions.defaultScreenPadding,
-                                ),
-                                child: SizedBox(
-                                  width: Get.width,
-                                  child: SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    child: Row(
-                                      spacing: 10,
-                                      children: _con.categories
-                                          .map(
-                                            (c) => InkWell(
-                                              onTap: () => Get.toNamed(
-                                                AppRoutes.categoryDetails,
-                                                arguments: {'data': c},
-                                              ),
-                                              child: AppContainer(
-                                                borderColor: grey.shade300,
-                                                padding: EdgeInsets.symmetric(
-                                                  vertical: AppDimentions
-                                                      .screenPaddingXS,
-                                                  horizontal: AppDimentions
-                                                      .screenPaddingS,
+                            Padding(
+                              padding: const EdgeInsets.only(top: 5.0),
+                              child: SectionWidget(
+                                title: 'Categories',
+                                content: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal:
+                                        AppDimentions.defaultScreenPadding,
+                                  ),
+                                  child: SizedBox(
+                                    width: Get.width,
+                                    child: SingleChildScrollView(
+                                      scrollDirection: Axis.horizontal,
+                                      child: Row(
+                                        spacing: 10,
+                                        children: _con.categories
+                                            .map(
+                                              (c) => InkWell(
+                                                onTap: () => Get.toNamed(
+                                                  AppRoutes.categoryDetails,
+                                                  arguments: {'data': c},
                                                 ),
-                                                child: CustomText.kText(
-                                                  c.name,
-                                                  weight: FontWeight.w600,
+                                                child: AppContainer(
+                                                  borderColor: grey.shade300,
+                                                  padding: EdgeInsets.symmetric(
+                                                    vertical: AppDimentions
+                                                        .screenPaddingXS,
+                                                    horizontal: AppDimentions
+                                                        .screenPaddingS,
+                                                  ),
+                                                  child: CustomText.kText(
+                                                    c.name,
+                                                    weight: FontWeight.w600,
+                                                  ),
                                                 ),
                                               ),
-                                            ),
-                                          )
-                                          .toList(),
+                                            )
+                                            .toList(),
+                                      ),
                                     ),
                                   ),
                                 ),

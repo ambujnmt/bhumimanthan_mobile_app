@@ -60,98 +60,101 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
     return Obx(
       () => _con.banners.isEmpty
           ? SizedBox.shrink()
-          : Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                CarouselSlider.builder(
-                  // carouselController: controller,
-                  itemCount: _con.banners.length,
-                  options: CarouselOptions(
-                    aspectRatio: 16 / 7,
-                    viewportFraction: 1,
-                    autoPlay: _con.banners.length > 1,
-                    autoPlayInterval: const Duration(seconds: 5),
-                    autoPlayAnimationDuration: const Duration(
-                      milliseconds: 600,
+          : Padding(
+              padding: const EdgeInsets.only(top: 15.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CarouselSlider.builder(
+                    // carouselController: controller,
+                    itemCount: _con.banners.length,
+                    options: CarouselOptions(
+                      aspectRatio: 16 / 7,
+                      viewportFraction: 1,
+                      autoPlay: _con.banners.length > 1,
+                      autoPlayInterval: const Duration(seconds: 5),
+                      autoPlayAnimationDuration: const Duration(
+                        milliseconds: 600,
+                      ),
+                      autoPlayCurve: Curves.easeInOut,
+                      enableInfiniteScroll: _con.banners.length > 1,
+                      onPageChanged: (index, reason) => _currentIndex(index),
                     ),
-                    autoPlayCurve: Curves.easeInOut,
-                    enableInfiniteScroll: _con.banners.length > 1,
-                    onPageChanged: (index, reason) => _currentIndex(index),
-                  ),
-                  itemBuilder: (context, index, realIndex) {
-                    final banner = _con.banners[index];
+                    itemBuilder: (context, index, realIndex) {
+                      final banner = _con.banners[index];
 
-                    return AppContainer(
-                      clip: Clip.hardEdge,
-                      padding: EdgeInsets.zero,
-                      width: double.infinity,
-                      margin: EdgeInsets.symmetric(
-                        horizontal: AppDimentions.defaultScreenPadding,
-                      ),
-                      child: AppNetworkImage(
-                        imgUrl: banner.image,
-                        fit: BoxFit.cover,
-                      ),
-                    );
-                  },
-                ),
-                heightSpace10,
-
-                // Obx(
-                //   () => DotsIndicator(
-                //     dotsCount: _con.banners.length,
-                //     position: _currentIndex.value.toDouble(),
-                //     decorator: DotsDecorator(
-                //       color: AppColors.secondary,
-                //       activeColor: AppColors.primary,
-                //     ),
-                //   ),
-                // ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppDimentions.defaultScreenPadding,
-                  ),
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      final itemWidth =
-                          constraints.maxWidth / _con.banners.length;
-
-                      return Obx(
-                        () => Container(
-                          height: 4,
-                          width: constraints.maxWidth,
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade300,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: AnimatedAlign(
-                            duration: const Duration(milliseconds: 300),
-                            curve: Curves.easeInOut,
-                            alignment: Alignment(
-                              _con.banners.length <= 1
-                                  ? 0
-                                  : -1 +
-                                        (2 *
-                                            _currentIndex.value /
-                                            (_con.banners.length - 1)),
-                              0,
-                            ),
-                            child: Container(
-                              width: itemWidth,
-                              height: 4,
-                              decoration: BoxDecoration(
-                                color: AppColors.secondary,
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                            ),
-                          ),
+                      return AppContainer(
+                        clip: Clip.hardEdge,
+                        padding: EdgeInsets.zero,
+                        width: double.infinity,
+                        margin: EdgeInsets.symmetric(
+                          horizontal: AppDimentions.defaultScreenPadding,
+                        ),
+                        child: AppNetworkImage(
+                          imgUrl: banner.image,
+                          fit: BoxFit.cover,
                         ),
                       );
                     },
                   ),
-                ),
-                heightSpace10,
-              ],
+                  heightSpace10,
+
+                  // Obx(
+                  //   () => DotsIndicator(
+                  //     dotsCount: _con.banners.length,
+                  //     position: _currentIndex.value.toDouble(),
+                  //     decorator: DotsDecorator(
+                  //       color: AppColors.secondary,
+                  //       activeColor: AppColors.primary,
+                  //     ),
+                  //   ),
+                  // ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppDimentions.defaultScreenPadding,
+                    ),
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final itemWidth =
+                            constraints.maxWidth / _con.banners.length;
+
+                        return Obx(
+                          () => Container(
+                            height: 4,
+                            width: constraints.maxWidth,
+                            decoration: BoxDecoration(
+                              color: Colors.grey.shade300,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: AnimatedAlign(
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.easeInOut,
+                              alignment: Alignment(
+                                _con.banners.length <= 1
+                                    ? 0
+                                    : -1 +
+                                          (2 *
+                                              _currentIndex.value /
+                                              (_con.banners.length - 1)),
+                                0,
+                              ),
+                              child: Container(
+                                width: itemWidth,
+                                height: 4,
+                                decoration: BoxDecoration(
+                                  color: AppColors.secondary,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  heightSpace10,
+                ],
+              ),
             ),
     );
   }
