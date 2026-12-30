@@ -11,27 +11,31 @@ class LuxuryPerperties extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SectionWidget(
-      title: 'Premium Luxury',
-      onViewAll: () => Get.toNamed(AppRoutes.allLuxuryPropertiesScreen),
-      content: Obx(
-        () => _con.luxuryItems.isEmpty
-            ? NoDataAvailable(isScrollable: false, height: 80)
-            : SizedBox(
-                height: 330,
-                child: ListView.separated(
-                  itemCount: _con.luxuryItems.length,
-                  scrollDirection: Axis.horizontal,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: AppDimentions.defaultScreenPadding,
-                    vertical: 2,
+    return Obx(
+      () => _con.luxuryItems.isEmpty
+          ? SizedBox.shrink()
+          : Padding(
+              padding: const EdgeInsets.only(top: 20),
+              child: SectionWidget(
+                title: 'Premium Luxury',
+                onViewAll: () =>
+                    Get.toNamed(AppRoutes.allLuxuryPropertiesScreen),
+                content: SizedBox(
+                  height: 330,
+                  child: ListView.separated(
+                    itemCount: _con.luxuryItems.length,
+                    scrollDirection: Axis.horizontal,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: AppDimentions.defaultScreenPadding,
+                      vertical: 2,
+                    ),
+                    itemBuilder: (context, index) =>
+                        LuxuryHomeCard(item: _con.luxuryItems[index]),
+                    separatorBuilder: (context, index) => widthSpace15,
                   ),
-                  itemBuilder: (context, index) =>
-                      LuxuryHomeCard(item: _con.luxuryItems[index]),
-                  separatorBuilder: (context, index) => widthSpace15,
                 ),
               ),
-      ),
+            ),
     );
   }
 }

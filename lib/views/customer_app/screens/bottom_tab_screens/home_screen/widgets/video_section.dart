@@ -10,27 +10,33 @@ class VideoSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final list = videos.where((v) => v.isActive).toList()
-      ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+    return Obx(() {
+      final list = videos.where((v) => v.isActive).toList()
+        ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
 
-    if (list.isEmpty) return const SizedBox.shrink();
-
-    return SectionWidget(
-      title: 'Watch What YouTubers Say About Us',
-      content: SizedBox(
-        height: 280,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.symmetric(
-            horizontal: AppDimentions.defaultScreenPadding,
-            vertical: 2,
-          ),
-          itemCount: list.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 12),
-          itemBuilder: (_, i) => VideoCard(video: list[i]),
-        ),
-      ),
-    );
+      if (list.isEmpty) return const SizedBox.shrink();
+      return list.isEmpty
+          ? SizedBox.shrink()
+          : Padding(
+              padding: const EdgeInsets.only(top: 20),
+              child: SectionWidget(
+                title: 'Watch What YouTubers Say About Us',
+                content: SizedBox(
+                  height: 280,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: AppDimentions.defaultScreenPadding,
+                      vertical: 2,
+                    ),
+                    itemCount: list.length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 12),
+                    itemBuilder: (_, i) => VideoCard(video: list[i]),
+                  ),
+                ),
+              ),
+            );
+    });
   }
 }
 

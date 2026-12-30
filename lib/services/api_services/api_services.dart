@@ -17,15 +17,18 @@ class ApiServices {
 
   final http.Client _httpClient = http.Client();
 
-  final testDomain = 'site2demo.in';
-  final testSubDomain = '/bhoomi-manthan-backend/api';
+  final liveDomain = 'api.bhumimanthan.com';
+  final liveSubDomain = '/api';
+
+  // final testDomain = 'site2demo.in';
+  // final testSubDomain = '/bhoomi-manthan-backend/api';
 
   //   final domain = 'greystaruniform.com';
-  //   final subDomain = '/api';
+  //   final subDomain = '/api'; https://api.bhumimanthan.com/
 
   Uri setUri(String endPoint, {Map<String, String>? queries}) {
-    return Uri.https(testDomain, '$testSubDomain$endPoint', queries);
-    // return Uri.https(domain, '$subDomain$endPoint', queries);
+    return Uri.https(liveDomain, '$liveSubDomain$endPoint', queries);
+    // return Uri.https(testDomain, '$testSubDomain$endPoint', queries);
   }
 
   Future<ApiRes> post(

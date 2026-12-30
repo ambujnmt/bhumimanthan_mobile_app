@@ -39,22 +39,10 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Obx(
-      () => _con.isLoading.value
-          ? Scaffold(
-              appBar: CustomAppbar(title: 'Details'),
-              body: AppLoader.widget(),
-            )
-          : _con.idOrSlug == null || _con.data.value == null
-          ? Scaffold(
-              appBar: CustomAppbar(title: 'Details'),
-              body: AppRefreshIndicator(
-                onRefresh: _con.refreshData,
-                child: ApiErrorWidget(),
-              ),
-            )
-          : Scaffold(
-              extendBodyBehindAppBar: true,
-              appBar: CustomAppbar1(
+      () => Scaffold(
+        extendBodyBehindAppBar: true,
+        appBar: _con.data.value != null && _con.idOrSlug != null
+            ? CustomAppbar1(
                 scrollController: sc,
                 title: _con.data.value!.title,
                 actions: [
@@ -75,81 +63,232 @@ class _PropertyDetailsScreenState extends State<PropertyDetailsScreen> {
                   ),
                   widthSpace12,
                 ],
-              ),
-              body: Obx(
-                () => ListView(
-                  controller: sc,
-                  padding: EdgeInsets.zero,
-                  children: [
-                    PdsImageWidget(
-                      images: _images(_con.data.value!),
-                      onPlayVideo: _con.data.value!.hasVideo
-                          ? () => openPropertyVideo(_con.data.value!)
-                          : null,
-                    ),
-                    Transform.translate(
-                      offset: const Offset(0, -AppDimentions.boxRadiusXL),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: AppDimentions.defaultScreenPadding,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.backgroundColor,
-                          borderRadius: BorderRadius.vertical(
-                            top: Radius.circular(AppDimentions.boxRadiusXL),
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+              )
+            : CustomAppbar(title: ''),
+        body: _con.idOrSlug == null
+            ? ApiErrorWidget()
+            : Obx(
+                () => AppRefreshIndicator(
+                  onRefresh: _con.refreshData,
+                  child: _con.isLoading.value
+                      ? AppLoader.widget()
+                      : _con.data.value == null
+                      ? ApiErrorWidget(onRetry: _con.refreshData)
+                      : ListView(
+                          controller: sc,
+                          padding: EdgeInsets.zero,
                           children: [
-                            PdsHeaderWidget(con: _con),
-                            heightSpace20,
-                            PdsAboutWidget(con: _con),
-                            heightSpace14,
-                            PdsPropertyDetails(con: _con),
-                            heightSpace10,
-                            PdsAmenities(items: _con.data.value!.amenities),
-                            if (_con.data.value!.floorPlanImage.isNotEmpty) ...[
-                              heightSpace10,
-                              PdsFloorPlan(con: _con),
+                            PdsImageWidget(
+                              images: _images(_con.data.value!),
+                              onPlayVideo: _con.data.value!.hasVideo
+                                  ? () => openPropertyVideo(_con.data.value!)
+                                  : null,
+                            ),
+                            Transform.translate(
+                              offset: const Offset(
+                                0,
+                                -AppDimentions.boxRadiusXL,
+                              ),
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal:
+                                      AppDimentions.defaultScreenPadding,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.backgroundColor,
+                                  borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(
+                                      AppDimentions.boxRadiusXL,
+                                    ),
+                                  ),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    PdsHeaderWidget(con: _con),
+                                    heightSpace20,
+                                    PdsAboutWidget(con: _con),
+                                    heightSpace14,
+                                    PdsPropertyDetails(con: _con),
+                                    heightSpace10,
+                                    PdsAmenities(
+                                      items: _con.data.value!.amenities,
+                                    ),
+                                    if (_con
+                                        .data
+                                        .value!
+                                        .floorPlanImage
+                                        .isNotEmpty) ...[
+                                      heightSpace10,
+                                      PdsFloorPlan(con: _con),
+                                    ],
+                                    heightSpace10,
+                                    PdsLocationWidget(con: _con),
+                                    if (_con.data.value!.locationImage
+                                            ?.trim()
+                                            .isNotEmpty ??
+                                        false) ...[
+                                      heightSpace10,
+                                      _locationImage(
+                                        _con.data.value!.locationImage!,
+                                      ),
+                                    ],
+                                    // AppContainer(
+                                    //   height: 200,
+                                    //   child: AppNetworkImage(
+                                    //     imgUrl:
+                                    //         'https://maps.googleapis.com/maps/api/staticmap?center=${_con.data.value!.latitude},${_con.data.value!.longitude}&zoom=15&key=',
+                                    //     fit: BoxFit.cover,
+                                    //   ),
+                                    // ),
+                                    heightSpace17,
+                                    PdsSellerWidget(con: _con),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            // BrokerSellerSlider(items: _brokerSellerList),
+                            // heightSpace17,
+                            PdsSimilarProperties(con: _con),
+                            // Read here so that the list shows once it has loaded.
+                            if (_con.agents.isNotEmpty) ...[
+                              heightSpace20,
+                              TopAgentsSlider(agents: _con.agents.toList()),
                             ],
-                            heightSpace10,
-                            PdsLocationWidget(con: _con),
-                            if (_con.data.value!.locationImage
-                                    ?.trim()
-                                    .isNotEmpty ??
-                                false) ...[
-                              heightSpace10,
-                              _locationImage(_con.data.value!.locationImage!),
-                            ],
-                            // AppContainer(
-                            //   height: 200,
-                            //   child: AppNetworkImage(
-                            //     imgUrl:
-                            //         'https://maps.googleapis.com/maps/api/staticmap?center=${_con.data.value!.latitude},${_con.data.value!.longitude}&zoom=15&key=',
-                            //     fit: BoxFit.cover,
-                            //   ),
-                            // ),
-                            heightSpace17,
-                            PdsSellerWidget(con: _con),
+                            heightSpace100,
                           ],
                         ),
-                      ),
-                    ),
-                    // BrokerSellerSlider(items: _brokerSellerList),
-                    // heightSpace17,
-                    PdsSimilarProperties(con: _con),
-                    // Read here so that the list shows once it has loaded.
-                    if (_con.agents.isNotEmpty) ...[
-                      heightSpace20,
-                      TopAgentsSlider(agents: _con.agents.toList()),
-                    ],
-                    heightSpace100,
-                  ],
                 ),
               ),
-            ),
+      ),
     );
+    // return Material(
+    //   color: white,
+    //   child: Obx(
+    //     () => AppFadeAnimatedSwitcher(
+    //       durationMs: 250,
+    //       child: _con.isLoading.value
+    //           ? Scaffold(
+    //               key: UniqueKey(),
+    //               appBar: CustomAppbar(title: 'Details'),
+    //               body: AppLoader.widget(),
+    //             )
+    //           : _con.idOrSlug == null || _con.data.value == null
+    //           ? Scaffold(
+    //               key: UniqueKey(),
+    //               appBar: CustomAppbar(title: 'Details'),
+    //               body: AppRefreshIndicator(
+    //                 onRefresh: _con.refreshData,
+    //                 child: ApiErrorWidget(),
+    //               ),
+    //             )
+    //           : Scaffold(
+    //               key: UniqueKey(),
+    //               extendBodyBehindAppBar: true,
+    //               appBar: CustomAppbar1(
+    //                 scrollController: sc,
+    //                 title: _con.data.value!.title,
+    //                 actions: [
+    //                   CustomCircleIconButton(
+    //                     onTap: () => UserController.user.value == null
+    //                         ? Get.toNamed(AppRoutes.loginScreen)
+    //                         : _con.toggleFav(),
+    //                     icon: Obx(
+    //                       () => Image.asset(
+    //                         _con.addedToFav.value
+    //                             ? Images.bookmarkIconFilled
+    //                             : Images.bookmarkIcon,
+    //                         height: 22,
+    //                         width: 22,
+    //                         color: black,
+    //                       ),
+    //                     ),
+    //                   ),
+    //                   widthSpace12,
+    //                 ],
+    //               ),
+    //               body: Obx(
+    //                 () => ListView(
+    //                   controller: sc,
+    //                   padding: EdgeInsets.zero,
+    //                   children: [
+    //                     PdsImageWidget(
+    //                       images: _images(_con.data.value!),
+    //                       onPlayVideo: _con.data.value!.hasVideo
+    //                           ? () => openPropertyVideo(_con.data.value!)
+    //                           : null,
+    //                     ),
+    //                     Transform.translate(
+    //                       offset: const Offset(0, -AppDimentions.boxRadiusXL),
+    //                       child: Container(
+    //                         padding: EdgeInsets.symmetric(
+    //                           horizontal: AppDimentions.defaultScreenPadding,
+    //                         ),
+    //                         decoration: BoxDecoration(
+    //                           color: AppColors.backgroundColor,
+    //                           borderRadius: BorderRadius.vertical(
+    //                             top: Radius.circular(AppDimentions.boxRadiusXL),
+    //                           ),
+    //                         ),
+    //                         child: Column(
+    //                           crossAxisAlignment: CrossAxisAlignment.start,
+    //                           children: [
+    //                             PdsHeaderWidget(con: _con),
+    //                             heightSpace20,
+    //                             PdsAboutWidget(con: _con),
+    //                             heightSpace14,
+    //                             PdsPropertyDetails(con: _con),
+    //                             heightSpace10,
+    //                             PdsAmenities(items: _con.data.value!.amenities),
+    //                             if (_con
+    //                                 .data
+    //                                 .value!
+    //                                 .floorPlanImage
+    //                                 .isNotEmpty) ...[
+    //                               heightSpace10,
+    //                               PdsFloorPlan(con: _con),
+    //                             ],
+    //                             heightSpace10,
+    //                             PdsLocationWidget(con: _con),
+    //                             if (_con.data.value!.locationImage
+    //                                     ?.trim()
+    //                                     .isNotEmpty ??
+    //                                 false) ...[
+    //                               heightSpace10,
+    //                               _locationImage(
+    //                                 _con.data.value!.locationImage!,
+    //                               ),
+    //                             ],
+    //                             // AppContainer(
+    //                             //   height: 200,
+    //                             //   child: AppNetworkImage(
+    //                             //     imgUrl:
+    //                             //         'https://maps.googleapis.com/maps/api/staticmap?center=${_con.data.value!.latitude},${_con.data.value!.longitude}&zoom=15&key=',
+    //                             //     fit: BoxFit.cover,
+    //                             //   ),
+    //                             // ),
+    //                             heightSpace17,
+    //                             PdsSellerWidget(con: _con),
+    //                           ],
+    //                         ),
+    //                       ),
+    //                     ),
+    //                     // BrokerSellerSlider(items: _brokerSellerList),
+    //                     // heightSpace17,
+    //                     PdsSimilarProperties(con: _con),
+    //                     // Read here so that the list shows once it has loaded.
+    //                     if (_con.agents.isNotEmpty) ...[
+    //                       heightSpace20,
+    //                       TopAgentsSlider(agents: _con.agents.toList()),
+    //                     ],
+    //                     heightSpace100,
+    //                   ],
+    //                 ),
+    //               ),
+    //             ),
+    //     ),
+    //   ),
+    // );
   }
 }
 

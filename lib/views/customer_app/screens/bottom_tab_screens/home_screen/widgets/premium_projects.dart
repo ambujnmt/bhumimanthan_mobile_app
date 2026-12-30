@@ -11,27 +11,30 @@ class PremiumProjects extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SectionWidget(
-      title: 'New Launch & Premium Projects',
-      onViewAll: () => Get.toNamed(AppRoutes.allProjects),
-      content: Obx(
-        () => _con.projects.isEmpty
-            ? NoDataAvailable(isScrollable: false, height: 80)
-            : SizedBox(
-                height: 300,
-                child: ListView.separated(
-                  itemCount: _con.projects.length,
-                  scrollDirection: Axis.horizontal,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: AppDimentions.defaultScreenPadding,
-                    vertical: 2,
+    return Obx(
+      () => _con.projects.isEmpty
+          ? SizedBox.shrink()
+          : Padding(
+              padding: const EdgeInsets.only(top: 20),
+              child: SectionWidget(
+                title: 'New Launch & Premium Projects',
+                onViewAll: () => Get.toNamed(AppRoutes.allProjects),
+                content: SizedBox(
+                  height: 300,
+                  child: ListView.separated(
+                    itemCount: _con.projects.length,
+                    scrollDirection: Axis.horizontal,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: AppDimentions.defaultScreenPadding,
+                      vertical: 2,
+                    ),
+                    itemBuilder: (context, index) =>
+                        ProjectHomeCard(item: _con.projects[index]),
+                    separatorBuilder: (context, index) => widthSpace15,
                   ),
-                  itemBuilder: (context, index) =>
-                      ProjectHomeCard(item: _con.projects[index]),
-                  separatorBuilder: (context, index) => widthSpace15,
                 ),
               ),
-      ),
+            ),
     );
   }
 }

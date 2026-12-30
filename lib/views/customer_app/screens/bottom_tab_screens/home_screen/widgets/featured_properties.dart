@@ -10,27 +10,31 @@ class FeaturedProperties extends StatelessWidget {
   final _con = Get.find<HomeScreenController>();
   @override
   Widget build(BuildContext context) {
-    return SectionWidget(
-      title: 'Featured Properties',
-      onViewAll: () => Get.toNamed(AppRoutes.allFeaturedPropertiesScreen),
-      content: Obx(
-        () => _con.featuredItems.isEmpty
-            ? NoDataAvailable(isScrollable: false, height: 80)
-            : SizedBox(
-                height: 160,
-                child: ListView.separated(
-                  itemCount: _con.featuredItems.length,
-                  scrollDirection: Axis.horizontal,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: AppDimentions.defaultScreenPadding,
-                    vertical: 2,
+    return Obx(
+      () => _con.featuredItems.isEmpty
+          ? SizedBox.shrink()
+          : Padding(
+              padding: const EdgeInsets.only(top: 20),
+              child: SectionWidget(
+                title: 'Featured Properties',
+                onViewAll: () =>
+                    Get.toNamed(AppRoutes.allFeaturedPropertiesScreen),
+                content: SizedBox(
+                  height: 160,
+                  child: ListView.separated(
+                    itemCount: _con.featuredItems.length,
+                    scrollDirection: Axis.horizontal,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: AppDimentions.defaultScreenPadding,
+                      vertical: 2,
+                    ),
+                    itemBuilder: (context, index) =>
+                        FeaturedHomeCard(item: _con.featuredItems[index]),
+                    separatorBuilder: (context, index) => widthSpace15,
                   ),
-                  itemBuilder: (context, index) =>
-                      FeaturedHomeCard(item: _con.featuredItems[index]),
-                  separatorBuilder: (context, index) => widthSpace15,
                 ),
               ),
-      ),
+            ),
     );
   }
 }
